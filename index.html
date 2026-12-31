@@ -14,29 +14,29 @@
         extend: {
           colors: {
             plum: {
-              DEFAULT: '#4A235A',
-              light: '#633378',
-              soft: '#824B96',
-              deep: '#31143D'
+              DEFAULT: '#3b1d4a',
+              light: '#5b2c6f',
+              soft: '#7d4b91',
+              deep: '#251030'
             },
             blush: {
-              bg: '#FDF6F8',
-              card: '#F5DCE6',
-              border: '#E8C5D4',
-              muted: '#D5A9BC'
+              bg: '#f7e6ee',
+              card: '#f3d5e3',
+              border: '#e5bfd1',
+              muted: '#cfa0b6'
             },
             gold: {
-              DEFAULT: '#C99A3B',
-              light: '#E7C46D',
-              soft: '#FBF1D7'
+              DEFAULT: '#c89b3c',
+              light: '#e6c675',
+              soft: '#fbf1d7'
             },
             emeraldGlow: {
-              DEFAULT: '#10B981',
-              bright: '#34D399',
+              DEFAULT: '#10b981',
+              bright: '#34d399',
               deep: '#047857',
-              soft: '#D1FAE5'
+              soft: '#d1fae5'
             },
-            charcoal: '#2A182B'
+            charcoal: '#241429'
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -48,23 +48,25 @@
   </script>
   <style>
     :root {
-      --plum: #4A235A;
-      --blush: #F5DCE6;
-      --gold: #C99A3B;
-      --emerald: #10B981;
+      --plum: #3b1d4a;
+      --plum-light: #5b2c6f;
+      --blush-bg: #f7e6ee;
+      --blush-card: #f3d5e3;
+      --gold: #c89b3c;
+      --gold-light: #e6c675;
+      --emerald: #10b981;
     }
 
     body {
-      background-color: #FDF6F8;
-      color: #2A182B;
+      background-color: #f7e6ee;
+      color: #241429;
       font-family: 'Inter', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Tactile CSS Animations */
     @keyframes dopaminePop {
       0% { transform: scale(0.92); }
-      55% { transform: scale(1.13); }
+      55% { transform: scale(1.12); }
       100% { transform: scale(1); }
     }
 
@@ -83,18 +85,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .anim-pop {
-      animation: dopaminePop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .anim-pop { animation: dopaminePop 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-fade { animation: fadeSlide 0.25s ease-out forwards; }
 
-    .anim-fade {
-      animation: fadeSlide 0.25s ease-out forwards;
-    }
-
-    .shimmer-bar {
-      position: relative;
-      overflow: hidden;
-    }
+    .shimmer-bar { position: relative; overflow: hidden; }
     .shimmer-bar::after {
       content: "";
       position: absolute;
@@ -104,70 +98,59 @@
       animation: shimmerSweep 2.6s infinite ease-in-out;
     }
 
-    /* 84-Day Dopamine Glow Heatmap Tiles */
     .glow-tile {
       aspect-ratio: 1 / 1;
       border-radius: 6px;
-      transition: transform 0.18s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.16s ease, box-shadow 0.22s ease, background-color 0.22s ease;
       cursor: pointer;
     }
-    .glow-tile:hover {
-      transform: scale(1.18);
-      z-index: 10;
-    }
-    .glow-0 { background-color: #F5DCE6; border: 1px solid #E8C5D4; }
-    .glow-1 { background-color: #D8B4D8; border: 1px solid #B98AC2; }
-    .glow-2 { background-color: #E7C46D; border: 1px solid #C99A3B; }
-    .glow-3 { background-color: #34D399; border: 1px solid #10B981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.35); }
+    .glow-tile:hover { transform: scale(1.18); z-index: 10; }
+    .glow-0 { background-color: #f3d5e3; border: 1px solid #dfb6c9; }
+    .glow-1 { background-color: #cfa9d6; border: 1px solid #ad7bb8; }
+    .glow-2 { background-color: #e6c675; border: 1px solid #c89b3c; }
+    .glow-3 { background-color: #34d399; border: 1px solid #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.35); }
     .glow-4 {
-      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
       border: 1px solid #047857;
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
       animation: emeraldPulse 2.8s infinite ease-in-out;
     }
     .glow-selected {
-      outline: 2.5px solid #4A235A;
+      outline: 2.5px solid #3b1d4a;
       outline-offset: 1px;
     }
 
-    /* Habit Matrix Snap Tiles */
-    .habit-tile {
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .habit-tile:active {
-      transform: scale(0.94);
-    }
+    .habit-tile { transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .habit-tile:active { transform: scale(0.94); }
     .habit-tile.is-done {
-      background: linear-gradient(145deg, #ECFDF5, #D1FAE5);
-      border-color: #10B981;
-      color: #065F46;
+      background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+      border-color: #10b981;
+      color: #065f46;
       box-shadow: 0 6px 18px -4px rgba(16, 185, 129, 0.38);
       animation: dopaminePop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Minimum Day Mode */
     .min-day-active .task-card:not(.is-min-day) {
       opacity: 0.38;
       filter: grayscale(35%);
     }
     .min-day-active .task-card.is-min-day {
-      border-color: #C99A3B;
-      background-color: #FFFDF7;
-      box-shadow: 0 6px 20px rgba(201, 154, 59, 0.18);
+      border-color: #c89b3c;
+      background-color: #fffdf7;
+      box-shadow: 0 6px 20px rgba(200, 155, 60, 0.18);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #FDF6F8; }
-    ::-webkit-scrollbar-thumb { background: #D5A9BC; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #4A235A; }
+    ::-webkit-scrollbar-track { background: #f7e6ee; }
+    ::-webkit-scrollbar-thumb { background: #cfa0b6; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b1d4a; }
 
-    /* Print Stylesheet */
     @media print {
       body { background: #fff !important; color: #111 !important; }
       .no-print { display: none !important; }
       .print-only { display: block !important; }
       main { max-width: 100% !important; padding: 0 !important; }
+      .tab-panel { display: block !important; }
     }
     .print-only { display: none; }
   </style>
@@ -177,9 +160,9 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
 
-  <!-- Header -->
+  <!-- Sticky Header -->
   <header class="bg-white/95 backdrop-blur-md border-b border-blush-border sticky top-0 z-30 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex flex-wrap items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-plum text-gold-light flex items-center justify-center font-serif font-bold text-xl shadow-sm shrink-0">
@@ -190,38 +173,45 @@
               Solve Real Problems With Proof
             </h1>
             <p class="text-xs text-charcoal/70">
-              TIASY Labs &bull; Stuti Chaurasia &bull; 1 Jan – 25 Mar 2027 &bull; 7:00 AM Anchor
+              TIASY Labs &bull; Stuti Chaurasia &bull; 12-Week Year (1 Jan – 25 Mar 2027) &bull; 7:00 AM Anchor
             </p>
           </div>
+          <!-- Visible Active Date Pill (always updated on click) -->
+          <div id="active-date-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-plum text-white shadow-sm border border-gold/50">
+            <span class="w-2 h-2 rounded-full bg-gold-light"></span>
+            <span id="active-date-pill-text">Fri, 1 Jan 2027 &bull; W1 &bull; Score 0/4</span>
+          </div>
           <span id="phase-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-blush-card text-plum border border-blush-border">
-            <span class="w-2 h-2 rounded-full bg-gold"></span>
-            Week 1 &bull; CBT 2 Focus
+            Week 1 &bull; CBT 2 Electronics
           </span>
         </div>
 
         <!-- Toolbar Actions -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
           <button id="btn-min-day" onclick="toggleMinimumDay()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-gold/60 bg-white text-plum hover:bg-gold-soft transition flex items-center gap-1.5">
             <span id="min-day-dot" class="w-2 h-2 rounded-full bg-blush-muted"></span>
             Minimum Day
           </button>
           <button onclick="startVoiceDictation()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush-bg transition flex items-center gap-1">
-            🎙️ <span id="voice-label">Voice Add</span>
+            🎙️ <span id="voice-label">Dictate Task</span>
+          </button>
+          <button onclick="openGeminiHandoffModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-gold/60 bg-gold-soft text-plum-deep hover:bg-gold-light/50 transition">
+            ✦ Gemini Task Link
           </button>
           <button onclick="exportICS()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush-bg transition">
-            📅 .ics
+            📅 .ics + Alarm
           </button>
-          <button onclick="exportJSON()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush-bg transition" title="Backup data as JSON">
+          <button onclick="exportJSON()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush-bg transition">
             💾 Backup
           </button>
-          <label class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush-bg transition cursor-pointer" title="Restore data from JSON">
+          <label class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush-bg transition cursor-pointer">
             📂 Restore
             <input type="file" accept="application/json" onchange="importJSON(event)" class="hidden">
           </label>
           <button onclick="window.print()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush-bg transition">
             🖨️ Print
           </button>
-          <button onclick="openDeployModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gold text-white hover:bg-plum transition shadow-sm">
+          <button onclick="openDeployModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gold text-white hover:bg-plum-light transition shadow-sm">
             🚀 GitHub Actions
           </button>
           <button onclick="openSundayReview()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light transition shadow-sm">
@@ -236,10 +226,13 @@
           Today &amp; Week
         </button>
         <button data-tab="timeline" onclick="switchTab('timeline')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-plum hover:bg-blush-card/70">
-          12-Week Timeline
+          12-Week Timeline (W1–W12)
         </button>
-        <button data-tab="mandala" onclick="switchTab('mandala')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-plum hover:bg-blush-card/70">
-          Mandala Menu (9×9)
+        <button data-tab="report" onclick="switchTab('report')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-plum hover:bg-blush-card/70">
+          Weekly Report
+        </button>
+        <button data-tab="vault" onclick="switchTab('vault')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-plum hover:bg-blush-card/70">
+          Prep Vault &amp; Watch Log
         </button>
         <button data-tab="tiasy" onclick="switchTab('tiasy')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-plum hover:bg-blush-card/70">
           TIASY Labs &amp; Profiles
@@ -257,44 +250,39 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- ==================== 84-DAY DOPAMINE GLOW MATRIX (ALWAYS VISIBLE ON TODAY) ==================== -->
+    <!-- 84-Day Dopamine Glow Matrix -->
     <section id="glow-matrix-section" class="bg-white rounded-2xl p-4 sm:p-5 border border-blush-border shadow-sm no-print">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <h2 class="font-serif text-lg sm:text-xl font-semibold text-plum">84-Day Dopamine Glow Matrix</h2>
             <span id="glow-days-lit" class="text-xs px-2.5 py-0.5 rounded-full bg-emeraldGlow-soft text-emeraldGlow-deep font-semibold border border-emeraldGlow/30">0 / 84 glowing</span>
+            <span id="glow-inspected-date" class="text-xs px-2.5 py-0.5 rounded-full bg-blush-bg text-plum font-medium border border-blush-border">Selected: 2027-01-01</span>
           </div>
           <p class="text-xs text-charcoal/70 mt-0.5">
-            Every square is 1 day (1 Jan – 25 Mar 2027). Tap any tile to jump to that day; watch it glow from blush-plum → warm gold → luminous emerald green.
+            Tap any day tile to see its exact date, week, and glow level; watch it shift from blush-plum → plum → warm gold → emerald green.
           </p>
         </div>
-
-        <!-- Legend -->
-        <div class="flex items-center gap-2 text-[11px] text-charcoal/70 shrink-0">
+        <div class="flex items-center gap-1.5 text-[11px] text-charcoal/70 shrink-0">
           <span>Calm</span>
           <span class="w-3.5 h-3.5 rounded glow-0 inline-block"></span>
           <span class="w-3.5 h-3.5 rounded glow-1 inline-block"></span>
           <span class="w-3.5 h-3.5 rounded glow-2 inline-block"></span>
           <span class="w-3.5 h-3.5 rounded glow-3 inline-block"></span>
           <span class="w-3.5 h-3.5 rounded glow-4 inline-block"></span>
-          <span class="font-semibold text-emeraldGlow-deep">Emerald Glow</span>
+          <span class="font-semibold text-emeraldGlow-deep">Glow</span>
         </div>
       </div>
 
-      <!-- 12 rows x 7 cols matrix -->
-      <div id="glow-matrix-grid" class="grid grid-cols-14 sm:grid-cols-28 lg:grid-cols-42 gap-1.5" style="grid-template-columns: repeat(28, minmax(0, 1fr));">
-        <!-- Rendered dynamically -->
-      </div>
+      <div id="glow-matrix-grid" class="grid gap-1.5" style="grid-template-columns: repeat(28, minmax(0, 1fr));"></div>
 
-      <!-- Shimmer Streak Bar -->
-      <div class="mt-4 pt-3 border-t border-blush-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="mt-3.5 pt-3 border-t border-blush-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-medium text-plum">
           <span>⚡ Dopamine Streak Shimmer</span>
-          <span id="streak-text" class="px-2 py-0.5 rounded-full bg-gold-soft text-plum-deep font-semibold border border-gold/30">0 days active</span>
+          <span id="streak-text" class="px-2 py-0.5 rounded-full bg-gold-soft text-plum-deep font-semibold border border-gold/30">0d glow streak</span>
         </div>
         <div class="w-full sm:w-72 h-2.5 bg-blush-bg rounded-full overflow-hidden border border-blush-border/60">
-          <div id="streak-shimmer-bar" class="h-full bg-gradient-to-r from-plum via-gold to-emeraldGlow shimmer-bar rounded-full transition-all duration-500" style="width: 4%;"></div>
+          <div id="streak-shimmer-bar" class="h-full bg-gradient-to-r from-plum via-gold to-emeraldGlow shimmer-bar rounded-full transition-all duration-500" style="width: 6%;"></div>
         </div>
       </div>
     </section>
@@ -303,57 +291,47 @@
     <section id="tab-today" class="tab-panel anim-fade">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- LEFT: HABIT TILES + TODAY'S TASKS -->
+        <!-- LEFT: HABITS + 45-MIN RITUAL + TODAY'S TASKS -->
         <div class="lg:col-span-7 space-y-4">
 
-          <!-- Habit Matrix Tiles (6 core daily snap boxes) -->
+          <!-- Habit Matrix Tiles -->
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-blush-border shadow-sm no-print">
             <div class="flex items-center justify-between mb-3">
               <div>
                 <h3 class="font-serif text-lg font-semibold text-plum">Daily Habit Matrix</h3>
-                <p class="text-xs text-charcoal/65">Tap a tile to snap it emerald green &amp; boost today's glow.</p>
+                <p id="habit-date-caption" class="text-xs text-charcoal/65">Friday, 1 January 2027 &bull; Tap any box to snap emerald green.</p>
               </div>
               <span id="habit-count-badge" class="text-xs font-semibold text-emeraldGlow-deep bg-emeraldGlow-soft px-2.5 py-1 rounded-full">0 / 7</span>
             </div>
-            <div id="habit-tiles-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <!-- Rendered dynamically -->
-            </div>
+            <div id="habit-tiles-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
           </div>
 
-          <!-- Mandatory 45-Min Mindset & Manifestation Ritual Card -->
-          <div id="mindset-ritual-card" class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-gold/60 shadow-sm relative overflow-hidden">
+          <!-- Mandatory 45-Min Mindset & Manifestation Ritual -->
+          <div id="mindset-ritual-card" class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-gold/60 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs px-2 py-0.5 rounded-full bg-gold-soft text-plum-deep font-bold border border-gold/40 uppercase tracking-wide">Mandatory Daily</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold-soft text-plum-deep font-bold border border-gold/40 uppercase">Mandatory Daily</span>
                   <h3 class="font-serif text-lg font-semibold text-plum">45-Min Mindset &amp; Manifestation Ritual</h3>
                 </div>
-                <p class="text-xs text-charcoal/70 mt-0.5">
-                  15 min Meditation + 15 min Goal / Gold Writing + 15 min Visualization
-                </p>
+                <p class="text-xs text-charcoal/70 mt-0.5">15m Meditation + 15m Goal/Gold Writing + 15m Visualization</p>
               </div>
-              <!-- Morning vs Night Slot Switcher -->
-              <div class="inline-flex rounded-xl bg-blush-bg p-1 border border-blush-border shrink-0 no-print" role="group" aria-label="Ritual time slot">
-                <button id="slot-morning-btn" onclick="setRitualSlot('morning')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">
-                  🌅 Morning (07:00)
-                </button>
-                <button id="slot-night-btn" onclick="setRitualSlot('night')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">
-                  🌙 Night (21:30)
-                </button>
+              <div class="inline-flex rounded-xl bg-blush-bg p-1 border border-blush-border shrink-0 no-print">
+                <button id="slot-morning-btn" onclick="setRitualSlot('morning')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">🌅 Morning (07:00)</button>
+                <button id="slot-night-btn" onclick="setRitualSlot('night')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">🌙 Night (21:30)</button>
               </div>
             </div>
 
-            <!-- Interactive 15 / 15 / 15 Split Timer -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
-              <button onclick="selectRitualPhase(0)" id="ritual-phase-0" class="rounded-xl p-2.5 border text-left transition bg-blush-bg/60 border-blush-border">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
+              <button onclick="selectRitualPhase(0)" id="ritual-phase-0" class="rounded-xl p-2.5 border text-left transition">
                 <div class="text-[11px] font-bold text-plum uppercase">1. Meditation</div>
                 <div class="text-xs text-charcoal/75">15 min calm breath</div>
               </button>
-              <button onclick="selectRitualPhase(1)" id="ritual-phase-1" class="rounded-xl p-2.5 border text-left transition bg-blush-bg/60 border-blush-border">
+              <button onclick="selectRitualPhase(1)" id="ritual-phase-1" class="rounded-xl p-2.5 border text-left transition">
                 <div class="text-[11px] font-bold text-plum uppercase">2. Goal / Gold Writing</div>
                 <div class="text-xs text-charcoal/75">15 min clarity &amp; vision</div>
               </button>
-              <button onclick="selectRitualPhase(2)" id="ritual-phase-2" class="rounded-xl p-2.5 border text-left transition bg-blush-bg/60 border-blush-border">
+              <button onclick="selectRitualPhase(2)" id="ritual-phase-2" class="rounded-xl p-2.5 border text-left transition">
                 <div class="text-[11px] font-bold text-plum uppercase">3. Visualization</div>
                 <div class="text-xs text-charcoal/75">15 min future self</div>
               </button>
@@ -364,26 +342,15 @@
                 <span id="ritual-timer-display" class="font-mono text-2xl font-bold text-plum tabular-nums">15:00</span>
                 <span id="ritual-phase-label" class="text-xs font-medium text-charcoal/80">Phase 1 of 3 &bull; Meditation</span>
               </div>
-              <div class="flex items-center gap-2 no-print">
-                <button id="ritual-start-btn" onclick="toggleRitualTimer()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light transition shadow-sm">
-                  ▶ Start
-                </button>
-                <button onclick="resetRitualTimer()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush-bg transition">
-                  ↺ Reset
-                </button>
-                <button id="ritual-complete-btn" onclick="markRitualComplete()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emeraldGlow text-white hover:bg-emeraldGlow-deep transition shadow-sm">
-                  ✓ Mark 45m Done
-                </button>
+              <div class="flex flex-wrap items-center gap-2 no-print">
+                <button id="ritual-start-btn" onclick="toggleRitualTimer()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">▶ Start</button>
+                <button onclick="resetRitualTimer()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum">↺ Reset</button>
+                <button id="ritual-complete-btn" onclick="markRitualComplete()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emeraldGlow text-white hover:bg-emeraldGlow-deep">✓ Mark 45m Done</button>
               </div>
             </div>
 
-            <!-- Daily Quick Journal Box -->
-            <div>
-              <label for="ritual-journal-input" class="block text-xs font-semibold text-plum mb-1">
-                Today's Written Goal / Visualization Note
-              </label>
-              <textarea id="ritual-journal-input" rows="2" placeholder="Write your core goal, gratitude, or one vivid scene from your future self..." class="w-full rounded-xl border border-blush-border bg-blush-bg/30 px-3 py-2 text-xs text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:ring-2 focus:ring-gold/50"></textarea>
-            </div>
+            <label for="ritual-journal-input" class="block text-xs font-semibold text-plum mb-1">Saved Ritual Journal Note</label>
+            <textarea id="ritual-journal-input" rows="2" placeholder="Write today's gold goal, gratitude, or one scene from your future self..." class="w-full rounded-xl border border-blush-border bg-blush-bg/30 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-gold/50"></textarea>
           </div>
 
           <!-- Day Header Card -->
@@ -397,16 +364,11 @@
                 <p id="selected-day-subtitle" class="text-xs text-charcoal/70 mt-0.5"></p>
               </div>
               <div class="flex flex-wrap items-center gap-2 no-print">
-                <button onclick="rollUnfinishedForward()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-blush-card/80 text-plum hover:bg-blush-card transition">
-                  ↪ Roll Unfinished Forward
-                </button>
-                <button onclick="openTaskModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light transition shadow-sm">
-                  + Add Task
-                </button>
+                <button onclick="rollUnfinishedForward()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-blush-card/80 text-plum hover:bg-blush-card">↪ Roll Unfinished Forward</button>
+                <button onclick="openTaskModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">+ Add Task</button>
               </div>
             </div>
 
-            <!-- Minutes Progress -->
             <div class="mt-4 pt-3.5 border-t border-blush-border/70">
               <div class="flex justify-between text-xs mb-1.5">
                 <span class="font-medium text-charcoal/80">Today's Timed Blocks</span>
@@ -416,25 +378,21 @@
                 <div id="today-minutes-bar" class="h-full bg-gradient-to-r from-plum via-gold to-emeraldGlow transition-all duration-300 rounded-full" style="width: 0%;"></div>
               </div>
               <p id="min-day-note" class="hidden text-[11px] text-plum-deep mt-2 bg-gold-soft/70 px-3 py-1.5 rounded-lg border border-gold/30">
-                💛 Minimum Day: 25-min study block, 5-min walk, regular meals &amp; B12 tablet. Zero guilt.
+                💛 Minimum Day: 25-min study, 5-min walk, meals, B12, and 45-min ritual. Zero guilt.
               </p>
             </div>
           </div>
 
-          <!-- Task List -->
           <div id="today-task-list" class="space-y-2.5"></div>
 
-          <!-- Daily Win -->
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-blush-border shadow-sm">
             <label for="daily-win-input" class="block text-sm font-semibold text-plum mb-1">One Daily Win &amp; Gentle Note</label>
             <textarea id="daily-win-input" rows="2" placeholder="Today I showed up by..." class="w-full rounded-xl border border-blush-border bg-blush-bg/40 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-plum/30"></textarea>
           </div>
         </div>
 
-        <!-- RIGHT: WEEKLY SCORE RING + WEEK STRIP + CATEGORY MINUTES -->
+        <!-- RIGHT: WEEKLY SCORE + WEEK STRIP + CATEGORY MINUTES + DATES -->
         <div class="lg:col-span-5 space-y-5">
-
-          <!-- Weekly Score Ring -->
           <div class="bg-white rounded-2xl p-5 border border-blush-border shadow-sm">
             <div class="flex items-start justify-between">
               <div>
@@ -443,19 +401,17 @@
               </div>
               <span id="target-status-pill" class="text-[11px] px-2.5 py-1 rounded-full bg-blush-bg text-plum font-medium border border-blush-border">Building</span>
             </div>
-
             <div class="flex items-center gap-5 mt-4">
               <div class="relative w-24 h-24 shrink-0">
                 <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="40" fill="none" stroke="#F5DCE6" stroke-width="10" />
-                  <circle id="weekly-score-circle" cx="50" cy="50" r="40" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="transition-all duration-500" />
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#f3d5e3" stroke-width="10" />
+                  <circle id="weekly-score-circle" cx="50" cy="50" r="40" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="transition-all duration-500" />
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center">
                   <span id="weekly-score-pct" class="text-lg font-bold text-plum leading-none">0%</span>
                   <span id="weekly-score-frac" class="text-[11px] text-charcoal/65 mt-0.5">0/20</span>
                 </div>
               </div>
-
               <div class="flex-1 space-y-2.5 text-xs">
                 <div>
                   <div class="flex justify-between mb-1"><span>Study Blocks</span><span id="score-study-label" class="font-semibold text-plum">0 / 12</span></div>
@@ -473,7 +429,6 @@
             </div>
           </div>
 
-          <!-- 7-Day Strip -->
           <div class="bg-white rounded-2xl p-5 border border-blush-border shadow-sm">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-serif text-lg font-semibold text-plum">This Week</h3>
@@ -486,20 +441,18 @@
             <div id="week-strip" class="grid grid-cols-7 gap-1.5"></div>
           </div>
 
-          <!-- Category Minutes -->
           <div class="bg-white rounded-2xl p-5 border border-blush-border shadow-sm">
             <h3 class="font-serif text-lg font-semibold text-plum mb-3">Minutes by Category (Today)</h3>
             <div id="category-chart" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
           </div>
 
-          <!-- Key Dates & Tele-MANAS -->
           <div class="bg-white rounded-2xl p-5 border border-blush-border shadow-sm">
             <h3 class="font-serif text-lg font-semibold text-plum mb-3">Key Dates &amp; Support</h3>
             <ul class="space-y-2 text-xs">
-              <li class="flex justify-between pb-1.5 border-b border-blush-border/60"><span class="font-medium text-plum">RRB JE CBT 2 (Electronics)</span><span class="font-semibold">~19 Jan 2027</span></li>
-              <li class="flex justify-between pb-1.5 border-b border-blush-border/60"><span class="font-medium text-plum">GATE CSE</span><span class="font-semibold">6 Feb 2027</span></li>
-              <li class="flex justify-between pb-1.5 border-b border-blush-border/60"><span class="font-medium text-plum">WorldSkills Age Check</span><span class="text-charcoal/70">≥ 1 Jan 2003</span></li>
-              <li class="flex justify-between pb-1.5 border-b border-blush-border/60"><span class="font-medium text-plum">Teach For India</span><span class="text-charcoal/70">May 2027 (₹30k)</span></li>
+              <li class="flex justify-between pb-1.5 border-b border-blush-border/60"><span class="font-medium text-plum">RRB JE CBT 2 (RRV JESM / CEN 04/2026)</span><span class="font-semibold">~19 Jan 2027</span></li>
+              <li class="flex justify-between pb-1.5 border-b border-blush-border/60"><span class="font-medium text-plum">Recovery Day</span><span class="font-semibold">20 Jan 2027</span></li>
+              <li class="flex justify-between pb-1.5 border-b border-blush-border/60"><span class="font-medium text-plum">GATE CSE (Overlap-First Push)</span><span class="font-semibold">6 Feb 2027</span></li>
+              <li class="flex justify-between pb-1.5 border-b border-blush-border/60"><span class="font-medium text-plum">Roboflow Proof &amp; Demo</span><span class="text-charcoal/70">7 Feb – 25 Mar</span></li>
               <li class="flex justify-between items-center"><span class="font-medium text-plum">Tele-MANAS Counsellor</span><a href="tel:14416" class="px-2.5 py-0.5 rounded-full bg-plum text-white font-semibold">14416</a></li>
             </ul>
           </div>
@@ -507,54 +460,88 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: 12-WEEK TIMELINE ==================== -->
-    <section id="tab-timeline" class="tab-panel hidden anim-fade space-y-6">
-      <div class="bg-white rounded-2xl p-6 border border-blush-border shadow-sm">
-        <h2 class="font-serif text-2xl font-semibold text-plum mb-4">12-Week Phase Timeline (1 Jan – 25 Mar 2027)</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="rounded-2xl border border-blush-border bg-blush-bg/50 p-5">
-            <span class="text-xs font-bold uppercase text-plum">Weeks 1–3 &bull; 1–21 Jan</span>
-            <h3 class="font-serif text-lg font-semibold text-plum mt-1">RRB JE CBT 2 Focus</h3>
-            <p class="text-xs text-charcoal/75 mt-1.5">Syllabus marked, 4 mocks, 2 study blocks/day, water kept to 20 min/day, walks 5→15 min.</p>
+    <!-- ==================== TAB 2: 12-WEEK TIMELINE (ALL W1-W12 VISIBLE) ==================== -->
+    <section id="tab-timeline" class="tab-panel hidden anim-fade space-y-5">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-border shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-serif text-2xl font-semibold text-plum">12-Week Year Roadmap (W1–W12)</h2>
+            <p class="text-xs sm:text-sm text-charcoal/70">
+              1–19 Jan RRB JE CBT 2 Electronics &bull; 20 Jan Recovery &bull; 20 Jan–6 Feb GATE CSE &bull; 7 Feb–25 Mar Roboflow Demo, Policy Brief &amp; TIASY Labs (1 hr/wk).
+            </p>
           </div>
-          <div class="rounded-2xl border border-blush-border bg-blush-bg/50 p-5">
-            <span class="text-xs font-bold uppercase text-gold">Weeks 4–6 &bull; 22 Jan–11 Feb</span>
-            <h3 class="font-serif text-lg font-semibold text-plum mt-1">GATE CSE (6 Feb) &amp; Roboflow</h3>
-            <p class="text-xs text-charcoal/75 mt-1.5">Sit GATE CSE, rest after exam, then secure &amp; reopen Roboflow dataset (13,611 images, RF-DETR 83.9% mAP@50).</p>
-          </div>
-          <div class="rounded-2xl border border-blush-border bg-blush-bg/50 p-5">
-            <span class="text-xs font-bold uppercase text-plum-soft">Weeks 7–9 &bull; 12 Feb–4 Mar</span>
-            <h3 class="font-serif text-lg font-semibold text-plum mt-1">Water Foundations &amp; Data</h3>
-            <p class="text-xs text-charcoal/75 mt-1.5">Pumps, valves, control loops, treatment, Bajaj lab recall; collect local photos, relabel, train baseline model.</p>
-          </div>
-          <div class="rounded-2xl border border-blush-border bg-blush-bg/50 p-5">
-            <span class="text-xs font-bold uppercase text-emeraldGlow-deep">Weeks 10–12 &bull; 5–25 Mar</span>
-            <h3 class="font-serif text-lg font-semibold text-plum mt-1">Demo &amp; Proof</h3>
-            <p class="text-xs text-charcoal/75 mt-1.5">Upload-a-photo demo tested by 3 people, share it, 9 written answers, 1 town floating-waste policy brief, ~9 LinkedIn posts, 1 public video.</p>
-          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-gold-soft text-plum-deep border border-gold/40 font-semibold">Every week visible</span>
         </div>
+        <div id="timeline-weeks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: MANDALA LIBRARY (9x9) ==================== -->
-    <section id="tab-mandala" class="tab-panel hidden anim-fade">
-      <div class="bg-white rounded-2xl p-6 border border-blush-border shadow-sm space-y-5">
+    <!-- ==================== TAB 3: WEEKLY REPORT ==================== -->
+    <section id="tab-report" class="tab-panel hidden anim-fade space-y-5">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-border shadow-sm space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="font-serif text-2xl font-semibold text-plum">9×9 Mandala Library</h2>
-            <p class="text-xs text-charcoal/70">Pick 3 small boxes at a time. Click <strong>+ Today</strong> to add any micro-step.</p>
+            <h2 id="report-week-title" class="font-serif text-2xl font-semibold text-plum">Weekly Report — Week 1</h2>
+            <p class="text-xs text-charcoal/70">Consolidated minutes, 85% score, glow streak, roll-forwards, and ritual journal highlights.</p>
           </div>
-          <input id="mandala-search" type="text" placeholder="Search 512 items..." oninput="renderMandalaSubgrid()" class="px-3.5 py-2 rounded-xl border border-blush-border bg-blush-bg/40 text-xs sm:text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-plum/30">
+          <div class="flex items-center gap-2 no-print">
+            <select id="report-week-select" onchange="renderWeeklyReport()" class="rounded-xl border border-blush-border px-3 py-1.5 text-xs font-semibold text-plum bg-blush-bg/40"></select>
+            <button onclick="copyWeeklyReport()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">📋 Copy Report</button>
+            <button onclick="window.print()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border text-plum">🖨️ Print</button>
+          </div>
         </div>
-        <div id="mandala-main-grid" class="grid grid-cols-3 gap-2.5 max-w-2xl mx-auto"></div>
-        <div class="pt-4 border-t border-blush-border">
-          <h3 id="mandala-active-title" class="font-serif text-xl font-semibold text-plum mb-3">EXAMS</h3>
-          <div id="mandala-subgrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div id="report-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="rounded-2xl border border-blush-border bg-blush-bg/35 p-4">
+            <h3 class="font-serif text-base font-semibold text-plum mb-2.5">Minutes by Category</h3>
+            <div id="report-category-bars" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="rounded-2xl border border-blush-border bg-blush-bg/35 p-4">
+            <h3 class="font-serif text-base font-semibold text-plum mb-2.5">Daily Wins &amp; Ritual Highlights</h3>
+            <div id="report-highlights" class="space-y-2 text-xs max-h-64 overflow-y-auto"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: TIASY LABS & PROFILES ==================== -->
+    <!-- ==================== TAB 4: PREP VAULT & WATCH LOG ==================== -->
+    <section id="tab-vault" class="tab-panel hidden anim-fade space-y-5">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blush-border shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif text-2xl font-semibold text-plum">Prep Vault &amp; Watch-Later Log</h2>
+            <p class="text-xs text-charcoal/70">RRB JE CBT 2 Electronics (Chapters 1–10 + non-tech top-ups) first, then GATE CSE. Save links, track status, and send to Today.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button id="vault-track-cbt2" onclick="setVaultTrack('cbt2')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white">1. RRB JE CBT 2 Electronics</button>
+            <button id="vault-track-gate" onclick="setVaultTrack('gate')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-blush-border text-plum bg-blush-bg/50">2. GATE CSE</button>
+          </div>
+        </div>
+
+        <!-- Add Resource Form -->
+        <form onsubmit="addVaultItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3.5 rounded-2xl bg-blush-bg/45 border border-blush-border no-print">
+          <input id="vault-title" type="text" required placeholder="Resource title (e.g., Ch. 3 FM/PM marathon PDF)" class="sm:col-span-4 rounded-xl border border-blush-border bg-white px-3 py-2 text-xs">
+          <input id="vault-url" type="url" placeholder="https://youtube.com/... or PDF link" class="sm:col-span-4 rounded-xl border border-blush-border bg-white px-3 py-2 text-xs">
+          <select id="vault-type" class="sm:col-span-2 rounded-xl border border-blush-border bg-white px-2.5 py-2 text-xs">
+            <option value="Book/Notes">Book/Notes</option>
+            <option value="YouTube">YouTube</option>
+            <option value="PDF">PDF</option>
+            <option value="Mock/PYQ">Mock/PYQ</option>
+          </select>
+          <button type="submit" class="sm:col-span-2 rounded-xl bg-plum text-white text-xs font-semibold py-2 hover:bg-plum-light">+ Save to Vault</button>
+        </form>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div id="vault-items-list" class="lg:col-span-8 space-y-2.5"></div>
+          <div class="lg:col-span-4 rounded-2xl border border-blush-border bg-blush-bg/35 p-4">
+            <h3 class="font-serif text-base font-semibold text-plum mb-2">Saved Watch / Study Log</h3>
+            <div id="vault-watch-log" class="space-y-2 text-xs max-h-96 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: TIASY LABS & PROFILES ==================== -->
     <section id="tab-tiasy" class="tab-panel hidden anim-fade">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-blush-border shadow-sm space-y-5">
@@ -594,14 +581,14 @@
     </section>
   </main>
 
-  <!-- ==================== MODAL: ADD / EDIT TASK ==================== -->
+  <!-- ==================== MODALS ==================== -->
   <div id="task-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/40 p-4 no-print">
     <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-xl border border-blush-border anim-fade">
       <div class="flex items-center justify-between mb-4">
         <h3 id="task-modal-title" class="font-serif text-xl font-semibold text-plum">Add Task</h3>
-        <button onclick="closeTaskModal()" class="w-8 h-8 rounded-full hover:bg-blush-bg text-plum">✕</button>
+        <button onclick="closeModal('task-modal')" class="w-8 h-8 rounded-full hover:bg-blush-bg text-plum">✕</button>
       </div>
-      <form id="task-form" onsubmit="saveTaskFromModal(event)" class="space-y-3 text-sm">
+      <form onsubmit="saveTaskFromModal(event)" class="space-y-3 text-sm">
         <input type="hidden" id="task-id">
         <div class="grid grid-cols-3 gap-2.5">
           <div><label class="text-xs font-medium">Time</label><input id="task-time" type="time" required class="w-full rounded-xl border border-blush-border px-2.5 py-2 text-xs"></div>
@@ -618,19 +605,35 @@
           <div id="task-links-container" class="space-y-2"></div>
         </div>
         <div class="flex justify-end gap-2 pt-3">
-          <button type="button" onclick="closeTaskModal()" class="px-4 py-2 rounded-xl text-xs border border-blush-border">Cancel</button>
+          <button type="button" onclick="closeModal('task-modal')" class="px-4 py-2 rounded-xl text-xs border border-blush-border">Cancel</button>
           <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-plum text-white">Save Task</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL: SUNDAY REVIEW ==================== -->
+  <div id="gemini-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/40 p-4 no-print">
+    <div class="bg-white rounded-2xl w-full max-w-xl p-6 shadow-xl border border-blush-border anim-fade space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 class="font-serif text-xl font-semibold text-plum">Gemini Tasks Handoff</h3>
+        <button onclick="closeModal('gemini-modal')" class="w-8 h-8 rounded-full hover:bg-blush-bg text-plum">✕</button>
+      </div>
+      <p class="text-xs text-charcoal/75">
+        Static GitHub Pages sites cannot write directly into Gemini Tasks in the background. Copy this ready-to-paste prompt (or use your latest dictated task) and open Gemini to schedule it.
+      </p>
+      <textarea id="gemini-handoff-text" rows="5" class="w-full rounded-xl border border-blush-border bg-blush-bg/35 p-3 text-xs font-mono"></textarea>
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-plum text-plum hover:bg-blush-bg">Open Gemini ↗</a>
+        <button onclick="copyGeminiHandoff()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">Copy Task Prompt</button>
+      </div>
+    </div>
+  </div>
+
   <div id="sunday-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/40 p-4 no-print">
     <div class="bg-white rounded-2xl w-full max-w-lg p-6 shadow-xl border border-blush-border anim-fade">
       <div class="flex justify-between items-center mb-3">
         <h3 class="font-serif text-xl font-semibold text-plum">Sunday Review</h3>
-        <button onclick="closeSundayReview()" class="w-8 h-8 rounded-full hover:bg-blush-bg text-plum">✕</button>
+        <button onclick="closeModal('sunday-modal')" class="w-8 h-8 rounded-full hover:bg-blush-bg text-plum">✕</button>
       </div>
       <div class="space-y-3 text-xs">
         <div><label class="font-semibold text-plum block mb-1">What went well?</label><textarea id="sr-well" rows="2" class="w-full rounded-xl border border-blush-border p-2.5"></textarea></div>
@@ -638,22 +641,18 @@
         <div><label class="font-semibold text-plum block mb-1">One small thing to change next week</label><textarea id="sr-change" rows="2" class="w-full rounded-xl border border-blush-border p-2.5"></textarea></div>
       </div>
       <div class="flex justify-end gap-2 mt-4">
-        <button onclick="closeSundayReview()" class="px-3.5 py-2 rounded-xl text-xs border border-blush-border">Close</button>
+        <button onclick="closeModal('sunday-modal')" class="px-3.5 py-2 rounded-xl text-xs border border-blush-border">Close</button>
         <button onclick="saveSundayReview()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-plum text-white">Save Review</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: GITHUB ACTIONS DEPLOY ==================== -->
   <div id="deploy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/40 p-4 no-print">
     <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-xl border border-blush-border anim-fade">
       <div class="flex justify-between items-center mb-3">
-        <h3 class="font-serif text-xl font-semibold text-plum">Deploy via GitHub Actions (Pages)</h3>
-        <button onclick="closeDeployModal()" class="w-8 h-8 rounded-full hover:bg-blush-bg text-plum">✕</button>
+        <h3 class="font-serif text-xl font-semibold text-plum">GitHub Actions Workflow (.github/workflows/deploy-planner.yml)</h3>
+        <button onclick="closeModal('deploy-modal')" class="w-8 h-8 rounded-full hover:bg-blush-bg text-plum">✕</button>
       </div>
-      <p class="text-xs text-charcoal/75 mb-3">
-        Save this file as <code class="bg-blush-bg px-1.5 py-0.5 rounded text-plum">index.html</code> in <strong>stutichaurasia238/12-week-planner</strong>, add the workflow below at <code class="bg-blush-bg px-1.5 py-0.5 rounded text-plum">.github/workflows/deploy-planner.yml</code>, and enable GitHub Pages → GitHub Actions.
-      </p>
       <pre id="workflow-code" class="bg-plum-deep text-gold-soft text-[11px] p-4 rounded-xl overflow-x-auto leading-relaxed">name: Deploy 12-Week Planner to GitHub Pages
 on:
   push:
@@ -676,36 +675,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: "."
       - id: deployment
         uses: actions/deploy-pages@v4</pre>
       <div class="flex justify-between items-center mt-4">
-        <span class="text-[11px] text-charcoal/60">Live URL: https://stutichaurasia238.github.io/12-week-planner/</span>
-        <button onclick="copyWorkflow()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">Copy Workflow YAML</button>
+        <span class="text-[11px] text-charcoal/65">https://stutichaurasia238.github.io/12-week-planner/</span>
+        <button onclick="copyWorkflow()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">Copy YAML</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'tiasy_12week_glow_v1';
+    const STORAGE_KEY = 'tiasy_12week_glow_v2';
     const START_DATE = new Date('2027-01-01T00:00:00');
     const CATEGORIES = ['Exams', 'Reading', 'Water', 'Job Search', 'Resources', 'Product Building', 'Marketing', 'Sales', 'LinkedIn', 'Networking', 'Health', 'Voice', 'Planning', 'Evaluation'];
     const CATEGORY_COLORS = {
-      'Exams': '#4A235A', 'Reading': '#633378', 'Water': '#0F766E', 'Job Search': '#824B96',
-      'Resources': '#9D6B9F', 'Product Building': '#C99A3B', 'Marketing': '#D97706', 'Sales': '#B45309',
-      'LinkedIn': '#5B21B6', 'Networking': '#7C3AED', 'Health': '#10B981', 'Voice': '#DB2777',
-      'Planning': '#31143D', 'Evaluation': '#6B7280'
+      'Exams': '#3b1d4a', 'Reading': '#5b2c6f', 'Water': '#0f766e', 'Job Search': '#7d4b91',
+      'Resources': '#9d6b9f', 'Product Building': '#c89b3c', 'Marketing': '#d97706', 'Sales': '#b45309',
+      'LinkedIn': '#5b21b6', 'Networking': '#7c3aed', 'Health': '#10b981', 'Voice': '#db2777',
+      'Planning': '#251030', 'Evaluation': '#6b7280'
     };
     const HABIT_DEFS = [
       { key: 'mindset45', label: 'Mindset 45m', icon: '🧘‍♀️' },
-      { key: 'walk', label: 'Morning Walk', icon: '🚶‍♀️' },
+      { key: 'walk', label: 'Walk', icon: '🚶‍♀️' },
       { key: 'study1', label: 'Deep Study 1', icon: '📘' },
       { key: 'study2', label: 'Deep Study 2', icon: '📗' },
       { key: 'b12', label: 'B12 + Meals', icon: '💊' },
       { key: 'water', label: 'Water 20m', icon: '💧' },
-      { key: 'voice', label: 'Voice / Outing', icon: '🎙️' }
+      { key: 'voice', label: 'Voice/Outing', icon: '🎙️' }
     ];
     const ROTATING_FOCUS = {
       0: { label: 'Weekly Planning & Review', cat: 'Planning', min: 45 },
@@ -716,100 +715,54 @@ jobs:
       5: { label: 'Writing / Policy Brief', cat: 'Reading', min: 45 },
       6: { label: 'TIASY Labs (1 hr max)', cat: 'Product Building', min: 60 }
     };
-    const MANDALA_THEMES = ['EXAMS', 'WATER SKILLS', 'WATER PROJECT', 'HEALTH', 'CENTER', 'COURAGE', 'WRITING', 'VOICE', 'TIASY LABS'];
-    const MANDALA_DATA = {
-      'EXAMS': {
-        'Basic electricity': ['Circuit laws', 'AC basics', 'Network theorems', 'Capacitors', 'Inductors', 'Transformers', 'Solve numericals', 'Formula sheet'],
-        'Electronics core': ['Diodes', 'Transistors', 'Amplifiers', 'Op-amps', 'Logic gates', 'Flip-flops', 'Microprocessors', 'Communication basics'],
-        'Control & measure': ['Open and closed loop', 'Transfer functions', 'Stability basics', 'Sensors', 'Transducers', 'Meters', 'Measurement errors', 'Practice set'],
-        'Computer': ['Hardware basics', 'Operating systems', 'Office tools', 'Networking', 'Internet and email', 'Virus safety', 'Python revision', '20 MCQs'],
-        'Science & environment': ['Physics basics', 'Chemistry basics', 'Pollution types', 'Ecosystems', 'Climate basics', 'Waste management', 'Water quality', '20 MCQs'],
-        'General awareness': ['Current affairs', 'Indian polity', 'History', 'Geography', 'Economy', 'Railway facts', 'Science news', 'Weekly revision'],
-        'Mocks & review': ['Take 4 mocks', 'Time each section', 'Mistake notebook', 'Mark weak topics', 'Retry wrong ones', 'Watch negative marks', 'Set question order', 'Rest after mock'],
-        'GATE & admin': ['Check city slip', 'Get call letter', 'Check ID proof', 'Plan travel', 'Sleep before exam', 'Algorithms revision', 'One past paper', 'Sit GATE 6 Feb']
-      },
-      'WATER SKILLS': {
-        'Safety': ['PPE use', 'Electrical safety', 'Chemical labels', 'Spill response', 'Lockout basics', 'Lifting safely', 'First aid basics', 'Tidy workspace'],
-        'Pumps & valves': ['Pump types', 'Pump parts', 'Priming', 'Cavitation', 'Pump curves', 'Valve types', 'Leak checks', 'Maintenance steps'],
-        'Electrical': ['Wiring diagrams', 'Multimeter use', 'Relays', 'Contactors', 'Motor starters', 'Protection devices', 'Fault finding', 'Ask for lab practice'],
-        'Sensors & control': ['Level sensors', 'Flow meters', 'Pressure gauges', 'pH sensor', 'Control loops', 'PID basics', 'PLC basics', 'SCADA basics'],
-        'Treatment': ['Screening', 'Coagulation', 'Flocculation', 'Sedimentation', 'Filtration', 'Disinfection', 'Wastewater stages', 'Draw process flow'],
-        'Lab & chemistry': ['pH testing', 'Turbidity', 'Jar test', 'Chlorine residual', 'Dosing maths', 'Solution strength', 'Record readings', 'Explain results'],
-        'Drawings': ['P&ID symbols', 'Read a P&ID', 'Sketch a loop', 'Pipe fittings', 'Tank layout', 'Flow direction', 'Tag numbers', 'Redraw Bajaj lab'],
-        'Contest readiness': ['Save syllabus', 'Ask round date', 'Ask round format', 'Check age rule', 'Keep documents', 'Travel plan', 'Timed practice', 'Notes after round']
-      },
-      'WATER PROJECT': {
-        'Problem': ['Pick one site type', 'Name the user', 'Ask their problem', 'Define waste', 'Define living things', 'Set success test', 'Note limits', 'Write one page'],
-        'Data': ['Find dataset', 'Back up data', 'Check licence', 'Collect photos', 'Get permission', 'Vary lighting', 'Add reflections', 'Add hard cases'],
-        'Labelling': ['Write label rules', 'Check classes', 'Fix wrong boxes', 'Fix missed objects', 'Remove duplicates', 'Review small items', 'Version dataset', 'Log changes'],
-        'Model': ['Check old mAP', 'Set test set', 'Stop data leaks', 'Train baseline', 'Compare models', 'Read confusion', 'Check life class', 'Save weights if allowed'],
-        'Testing': ['QR preview', 'New photos', 'Low light', 'Glare', 'Partly submerged', 'Time each result', 'List failures', 'Retest fixes'],
-        'Demo': ['Upload photo', 'Show boxes', 'Show confidence', 'Clear errors', 'Phone layout', 'Hide keys', 'Free hosting check', 'Record 1 minute'],
-        'Users': ['Find 3 testers', 'Give one task', 'Watch quietly', 'Ask what confused', 'Ask what helps', 'Fix top issue', 'Get quote permission', 'Thank testers'],
-        'Proof': ['Write README', 'Add screenshots', 'State my role', 'State accuracy', 'State limits', 'Update GitHub', 'Share post', 'Plan next step']
-      },
-      'HEALTH': {
-        'Sleep': ['Fixed wake time', 'Fixed bedtime', '7-8 hours', 'Morning light', 'Phone away', 'Calm wind-down', 'Dark room', 'Note energy'],
-        'Food': ['Regular breakfast', 'Balanced lunch', 'Light dinner', 'Vegetables daily', 'Protein each meal', 'Fruit daily', 'Plan home meals', 'No crash diets'],
-        'Walking': ['Comfortable shoes', '5 minutes', '10 minutes', '15 minutes', '20 minutes', '25 minutes', '30 minutes', 'Indoor backup'],
-        'Strength & stretch': ['Neck stretch', 'Shoulder rolls', 'Wall push-ups', 'Chair squats', 'Glute bridges', 'Calf raises', 'Gentle yoga', 'Rest day'],
-        'Medical': ['Take B12', 'Follow dose', 'Keep reports', 'Ask follow-up date', 'Note symptoms', 'Ask a doctor', 'Eye check if due', 'Dental check if due'],
-        'Skin & hair': ['Gentle cleanse', 'Moisturise', 'Sunscreen', 'Clean pillowcase', 'Gentle hair removal', 'Patch test first', 'Avoid harsh mixes', 'Ask dermatologist'],
-        'Screen & posture': ['Chair height', 'Screen height', 'Hourly break', 'Look far away', 'Stand and stretch', 'Phone-free meal', 'Fewer alerts', 'Night limit'],
-        'Water & rest': ['Bottle nearby', 'Water on waking', 'Water with meals', 'Quiet ten minutes', 'Deep breaths', 'One hobby', 'Sunday rest', 'Kind self-talk']
-      },
-      'COURAGE': {
-        'Going out': ['Stand at door', 'Walk the lane', 'Visit a shop', 'Buy one item', 'Go with someone', 'Short trip alone', 'Visit a mall', 'Note what happened'],
-        'People': ['Greet a neighbour', 'Call a friend', 'Message a senior', 'Ask one question', 'Say thank you', 'Join one group', 'Ask for help', 'Meet one person'],
-        'Support': ['Tell family', 'Call Tele-MANAS', 'Find a counsellor', 'Book a session', 'List safe people', 'Daily check-in', 'Share a worry', 'Follow up'],
-        'Calm skills': ['Slow exhale', 'Name 5 things', 'Relax shoulders', 'Plan exit route', 'Take small step', 'Pause when needed', 'Rate worry', 'Praise the attempt'],
-        'Camera': ['Open camera', '5-second clip', '30-second clip', '1-minute clip', 'Watch once kindly', 'Fix one thing', 'Show trusted person', 'Publish when ready'],
-        'Speaking': ['Read aloud', 'Introduce myself', 'Answer first', 'Three reasons', 'Explain project', 'Speak slowly', 'Practise a question', 'End clearly'],
-        'Self-trust': ['Keep one promise', 'List past wins', 'Read my certificates', 'Start before ready', 'Finish small task', 'Accept mistakes', 'Stop comparing', 'Restart next day'],
-        'Small joys': ['Park visit', 'Library visit', 'Temple visit', 'Cafe with someone', 'Watch a film', 'Draw something', 'Cook one dish', 'Plan an outing']
-      },
-      'WRITING': {
-        'Reading': ['Pick one topic', 'Read a primary source', 'Read a news report', 'Note key terms', 'Check the date', 'Compare two views', 'Save links', 'Summarise'],
-        'Recall': ['Close the book', 'Write 5 points', 'Make a mind map', 'Teach it aloud', 'Make flashcards', 'Revise next day', 'Revise weekly', 'Fill gaps'],
-        'Answers': ['Read question', 'Plan 3 points', 'Short intro', 'Clear headings', 'Give examples', 'Balanced view', 'Short ending', 'Time myself'],
-        'Policy': ['Name the problem', 'Name who is hurt', 'Find causes', 'Three options', 'Cost each', 'Check risks', 'Recommend one', 'Measure success'],
-        'Data': ['Find official data', 'Note source', 'Check units', 'Make a table', 'Make one chart', 'State gaps', 'Avoid overclaims', 'Cite properly'],
-        'Clarity': ['Simple words', 'Short sentences', 'One idea per para', 'Cut repeats', 'Answer first', 'Define jargon', 'Read aloud', 'Proofread'],
-        'Feedback': ['Choose a reader', 'Ask one question', 'Listen fully', 'Note patterns', 'Rewrite once', 'Compare drafts', 'Thank reader', 'Track progress'],
-        'Portfolio': ['3 January answers', '3 February answers', '3 March answers', 'Draft brief', 'Final brief', 'One best sample', 'Plain titles', 'Share link']
-      },
-      'VOICE': {
-        'Profile': ['Clear headline', 'Honest summary', 'Clear photo', 'Add projects', 'Add experience', 'Add education', 'Feature one work', 'Check links'],
-        'Content': ['Pick 3 themes', 'Keep idea list', 'Draft weekly', 'Strong first line', 'One lesson', 'One question', 'Post once', 'Reply kindly'],
-        'AI art stories': ['Choose a moment', 'Write the message', 'Generate image', 'Add simple frame', 'Label AI art', 'Check rights', 'Write short story', 'Save in one place'],
-        'Water learning': ['One concept', 'One diagram', 'One lab memory', 'One news story', 'One model failure', 'One fix', 'One field photo', 'One progress note'],
-        'Network': ['List 10 people', 'Follow their work', 'Comment usefully', 'Send short note', 'Ask one question', 'Thank them', 'Keep a log', 'Follow up once'],
-        'Video': ['Write 3 lines', 'Quiet spot', 'Good light', 'Practice once', 'Record', 'Trim', 'Add captions', 'Publish one'],
-        'Resume': ['Fix iOS line', 'Check dates', 'Check numbers', 'Prove each claim', 'Shorten summary', 'One page if possible', 'Role-specific copy', 'Get review'],
-        'GitHub': ['Profile intro', 'Pin best work', 'Clear README', 'Remove secrets', 'Add screenshots', 'Setup steps', 'Credit team', 'Update monthly']
-      },
-      'TIASY LABS': {
-        'Identity': ['One-line promise', 'Pick buyer', 'Keep colours', 'Keep fonts', 'Clear bio', 'Honest claims', 'Working links', 'One main offer'],
-        'Pins': ['Sunday batch', 'Clear title', 'Readable image', '2-3 a day', 'New Year theme', 'Wallpaper pins', 'Link correctly', 'Try two designs'],
-        'Search words': ['List buyer words', 'Check Trends', 'Use in title', 'Use in description', 'Name boards well', 'Match product page', 'Avoid stuffing', 'Review monthly'],
-        'Savings product': ['Test every file', 'Simplify pages', 'Add rupee version', 'Show previews', 'Clear contents', 'Fix print size', 'Fair price', 'Ask one buyer'],
-        'Shop page': ['Plain headline', 'Who it helps', 'What is inside', 'How to use', 'File formats', 'Refund terms', 'Test checkout', 'Test on phone'],
-        'Free sample': ['Pick one page', 'Make it useful', 'Deliver it', 'Add paid link', 'Ask permission', 'Ask feedback', 'Count downloads', 'Improve it'],
-        'Parent test': ['Ask 5 parents', 'Pick age group', 'Make puzzle set', 'Check answers', 'Original artwork', 'Safety note', 'Free sample', 'Offer near 3 USD'],
-        'Results': ['Track views', 'Track clicks', 'Track saves', 'Track downloads', 'Track sales', 'Note costs', 'Pick best item', 'Decide 25 March']
-      }
+
+    const WEEKS_12_PLAN = [
+      { w: 1, range: '1–3 Jan', phase: 'CBT 2 Electronics', tasks: ['Baseline timed check & formula sheet', 'Ch. 1 Devices/Circuits + Ch. 2 Digital', 'Log misses for 2-day retry'] },
+      { w: 2, range: '4–10 Jan', phase: 'CBT 2 Electronics', tasks: ['Ch. 3–6 (Comm, Meas, uP/uC, Materials)', 'Verify RRB city slip; 20m/day water cap', '5 walks + 45m daily ritual'] },
+      { w: 3, range: '11–17 Jan', phase: 'CBT 2 Electronics', tasks: ['Ch. 7–10 + Physics/Chem/Env/CA top-ups', '3–4 timed 150-Q mocks & mistake log', 'Download e-call letter & check ID'] },
+      { w: 4, range: '18–24 Jan', phase: 'Cutoff & GATE Bridge', tasks: ['Sit CBT 2 (~19 Jan) & 20 Jan recovery', 'Overlap warmup: Digital, C, Networks', 'Confirm GATE admit card & travel'] },
+      { w: 5, range: '25–31 Jan', phase: 'GATE CSE Sprint', tasks: ['DSA, OS, DBMS, COA, TOC/Compiler blocks', 'Past-paper sets & error notebook', 'TIASY Labs 1 hr cap'] },
+      { w: 6, range: '1–11 Feb', phase: 'GATE & Roboflow Reset', tasks: ['Sit GATE CSE (6 Feb) + rest day', 'Secure & back up Roboflow (13,611 imgs)', 'Verify iOS QR preview'] },
+      { w: 7, range: '12–18 Feb', phase: 'Water Foundations', tasks: ['WorldSkills syllabus & age rule check', 'Pumps, valves, P&ID + local photos', '3 written answers draft'] },
+      { w: 8, range: '19–25 Feb', phase: 'Water & Data', tasks: ['Controls, sensors, treatment stages', 'Label rules & relabel new images', 'LinkedIn learning post'] },
+      { w: 9, range: '26 Feb–4 Mar', phase: 'Baseline Model', tasks: ['Bajaj lab recall & jar/pH/turbidity', 'Baseline model check & error classes', '3 written answers draft'] },
+      { w: 10, range: '5–11 Mar', phase: 'Upload Demo', tasks: ['Build photo-upload demo (phone-ready)', 'Outline town floating-waste policy brief', 'AI-art story post'] },
+      { w: 11, range: '12–18 Mar', phase: '3-User Test & Video', tasks: ['3 people test demo; fix top issue', 'Record & publish 1 public video', 'Finish policy brief & 3 answers'] },
+      { w: 12, range: '19–25 Mar', phase: 'Proof & Review', tasks: ['GitHub README + accuracy/limits', 'TIASY review (200 clicks/20 dl/3 sales)', '12-week closeout & Tele-MANAS check'] }
+    ];
+
+    const DEFAULT_VAULT = {
+      cbt2: [
+        { id: 'c1', title: 'Ch. 1 Electronic Devices & Circuits (Est. 14 Qs, Days 1–3)', type: 'Book/Notes', url: 'https://testbook.com/rrb-je-electronics/previous-year-papers', status: 'To Watch', notes: 'Diodes, rectifiers, BJT, SCR, amplifiers, oscillators.', logged: false },
+        { id: 'c2', title: 'Ch. 2 Digital Electronics (Est. 13 Qs, Days 4–5)', type: 'Book/Notes', url: 'https://akafoxfire.github.io/RRB-JE-CBT2/', status: 'To Watch', notes: 'Number systems, K-maps, flip-flops, ADC/DAC.', logged: false },
+        { id: 'c3', title: 'Ch. 3 Communication Engineering (Est. 13 Qs, Days 6–8)', type: 'Book/Notes', url: 'https://www.adda247.com/engineering-jobs/rrb-je-previous-year-papers/', status: 'To Watch', notes: 'AM/FM, PCM, transmission lines, OFC, radar, satellite.', logged: false },
+        { id: 'c4', title: 'Ch. 4 Electronic Measurements (Est. 10 Qs, Days 9–10)', type: 'Book/Notes', url: '', status: 'To Watch', notes: 'PMMC/MI, bridges, CRO, transducers, CT secondary rule.', logged: false },
+        { id: 'c5', title: 'Ch. 5 Microprocessor & Microcontroller (Est. 10 Qs, Days 11–12)', type: 'Book/Notes', url: '', status: 'To Watch', notes: '8085 interrupts/T-states, 8086, 8051.', logged: false },
+        { id: 'c6', title: 'Ch. 6 Components & Materials (Est. 10 Qs, Days 13–14)', type: 'Book/Notes', url: '', status: 'To Watch', notes: 'Colour codes, OFC splicing, cells, relays, MCB/RCCB.', logged: false },
+        { id: 'c7', title: 'Ch. 7 Basic Electrical Engineering (Est. 9 Qs, Days 15–16)', type: 'Book/Notes', url: '', status: 'To Watch', notes: 'Theorems, AC/resonance, 3-phase, earthing.', logged: false },
+        { id: 'c8', title: 'Ch. 8–10 Programming, LIC & Networks (Days 17–19)', type: 'Book/Notes', url: '', status: 'To Watch', notes: 'C/C++/DBMS, 741/555/PLL, OSI/IP/ports.', logged: false },
+        { id: 'c9', title: 'Non-Tech Top-Ups: Physics/Chem, Env, Computers & CA', type: 'PDF', url: 'https://rrb.indianrailways.gov.in/', status: 'To Watch', notes: '50 marks; finish in ~30 min during mocks.', logged: false }
+      ],
+      gate: [
+        { id: 'g1', title: 'Overlap Warmup: Digital Logic, C & Networks', type: 'Book/Notes', url: 'https://www.madeeasy.in/blog/gate-cse-notes', status: 'To Watch', notes: 'Start 20 Jan after CBT 2 cutoff.', logged: false },
+        { id: 'g2', title: 'Core CS: Algorithms, OS, DBMS & COA', type: 'PDF', url: 'https://gate.nptel.ac.in', status: 'To Watch', notes: 'Short notes + past paper error log.', logged: false },
+        { id: 'g3', title: 'TOC, Compiler, Discrete Math & Aptitude', type: 'Mock/PYQ', url: '', status: 'To Watch', notes: 'Timed 3-hour runs before 6 Feb.', logged: false }
+      ]
     };
 
     let state = {
       selectedDate: '2027-01-01',
       minimumDay: false,
-      activeMandalaTheme: 'EXAMS',
+      activeVaultTrack: 'cbt2',
       ritualSlot: 'morning',
       ritualNotesByDate: {},
       tasksByDate: {},
       habitsByDate: {},
       winsByDate: {},
       sundayReviews: {},
+      vault: DEFAULT_VAULT,
+      watchLog: [],
+      lastDictation: '',
       tiasy: {
         clicks: 34, downloads: 0, sales: 0,
         puzzleChecklist: [
@@ -825,33 +778,34 @@ jobs:
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) state = { ...state, ...JSON.parse(raw) };
+        if (raw) {
+          const p = JSON.parse(raw);
+          state = { ...state, ...p };
+          if (!state.vault || !state.vault.cbt2) state.vault = DEFAULT_VAULT;
+        }
       } catch (e) { console.error(e); }
     }
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.error(e); }
     }
-
     function fmtISO(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
-
     function getWeekInfo(iso) {
       const d = new Date(iso + 'T00:00:00');
       const diff = Math.floor((d - START_DATE) / 86400000);
       const week = Math.max(1, Math.min(12, Math.floor(diff / 7) + 1));
-      const phase = week <= 3 ? 'CBT 2 Focus' : week <= 6 ? 'GATE & Reset' : week <= 9 ? 'Water Foundations' : 'Demo & Proof';
+      const phase = week <= 3 ? 'CBT 2 Electronics' : week <= 6 ? 'GATE & Reset' : week <= 9 ? 'Water Foundations' : 'Demo & Proof';
       return { week, phase };
     }
-
     function getDefaultTasks(iso) {
       const d = new Date(iso + 'T00:00:00');
       const { week } = getWeekInfo(iso);
       const walkMin = week === 1 ? 5 : week === 2 ? 10 : week === 3 ? 15 : week === 4 ? 20 : week === 5 ? 25 : 30;
       const rot = ROTATING_FOCUS[d.getDay()];
       const preCBT2 = iso <= '2027-01-19';
-      const examLabel = preCBT2 ? 'RRB JE CBT 2 (Electronics)' : iso <= '2027-02-06' ? 'GATE CSE' : 'Water Skills';
-      const examCat = iso <= '2027-02-06' ? 'Exams' : 'Water';
+      const examLabel = iso === '2027-01-20' ? 'Recovery Day (Post-CBT 2)' : preCBT2 ? 'RRB JE CBT 2 Electronics (RRV JESM)' : iso <= '2027-02-06' ? 'GATE CSE (Overlap-First)' : 'Water Skills & Roboflow';
+      const examCat = iso === '2027-01-20' ? 'Health' : iso <= '2027-02-06' ? 'Exams' : 'Water';
       const ritualTime = state.ritualSlot === 'night' ? '21:30' : '07:00';
       const ritualTitle = state.ritualSlot === 'night'
         ? 'Mandatory 45m Mindset Ritual (Meditation + Gold Writing + Visualization) — Night'
@@ -863,33 +817,29 @@ jobs:
         { id: `${iso}-3`, time: '08:45', title: `Deep Study 1 — ${examLabel}`, category: examCat, minutes: 90, done: false, minDay: true, deadline: preCBT2 ? '2027-01-19' : '', links: [] },
         { id: `${iso}-4`, time: '11:00', title: `Deep Study 2 — ${examLabel}`, category: examCat, minutes: 75, done: false, minDay: false, deadline: '', links: [] },
         { id: `${iso}-5`, time: '13:00', title: 'Regular lunch & screen break', category: 'Health', minutes: 45, done: false, minDay: true, deadline: '', links: [] },
-        { id: `${iso}-6`, time: '14:30', title: preCBT2 ? 'Reading & GK (+ 20m Water)' : 'Reading & Policy Writing', category: 'Reading', minutes: 60, done: false, minDay: false, deadline: '', links: [{ name: 'WorldSkills', url: 'https://worldskillsindia.co.in/downloads.php' }] },
+        { id: `${iso}-6`, time: '14:30', title: preCBT2 ? 'Reading & Non-Tech Top-Ups (+ 20m Water)' : 'Reading & Policy Brief', category: 'Reading', minutes: 60, done: false, minDay: false, deadline: '', links: [{ name: 'WorldSkills', url: 'https://worldskillsindia.co.in/downloads.php' }] },
         { id: `${iso}-7`, time: '17:00', title: `Rotating Focus: ${rot.label}`, category: rot.cat, minutes: rot.min, done: false, minDay: false, deadline: '', links: [] },
         { id: `${iso}-8`, time: '20:30', title: 'Evening Review & 3-box pick', category: 'Evaluation', minutes: 20, done: false, minDay: false, deadline: '', links: [] }
       ];
     }
-
     function getTasks(iso) {
       if (!state.tasksByDate[iso]) state.tasksByDate[iso] = getDefaultTasks(iso);
       return state.tasksByDate[iso];
     }
-
     function getHabits(iso) {
       if (!state.habitsByDate[iso]) state.habitsByDate[iso] = { mindset45: false, walk: false, study1: false, study2: false, b12: false, water: false, voice: false };
       return state.habitsByDate[iso];
     }
-
     function getGlowLevel(iso) {
-      const habits = Object.values(getHabits(iso)).filter(Boolean).length;
-      const tasksDone = getTasks(iso).filter(t => t.done).length;
-      const score = habits + Math.min(2, Math.floor(tasksDone / 3));
+      const h = Object.values(getHabits(iso)).filter(Boolean).length;
+      const t = getTasks(iso).filter(x => x.done).length;
+      const score = h + Math.min(2, Math.floor(t / 3));
       if (score === 0) return 0;
       if (score <= 2) return 1;
       if (score <= 4) return 2;
       if (score <= 6) return 3;
       return 4;
     }
-
     function showToast(msg, tone = 'plum') {
       const c = document.getElementById('toast-container');
       const d = document.createElement('div');
@@ -902,13 +852,18 @@ jobs:
 
     function renderAll() {
       const { week, phase } = getWeekInfo(state.selectedDate);
-      document.getElementById('phase-pill').innerHTML = `<span class="w-2 h-2 rounded-full bg-gold"></span> Week ${week} &bull; ${phase}`;
-
       const d = new Date(state.selectedDate + 'T00:00:00');
+      const shortDate = d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
       const pretty = d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const level = getGlowLevel(state.selectedDate);
+
+      document.getElementById('active-date-pill-text').textContent = `${shortDate} • W${week} • Glow ${level}/4`;
+      document.getElementById('glow-inspected-date').textContent = `Selected: ${state.selectedDate} (Glow ${level}/4)`;
+      document.getElementById('phase-pill').textContent = `Week ${week} • ${phase}`;
       document.getElementById('selected-day-title').textContent = pretty;
       document.getElementById('print-subtitle').textContent = `Stuti Chaurasia | ${pretty} | Week ${week}: ${phase}`;
       document.getElementById('selected-day-subtitle').innerHTML = `Week ${week} (${phase}) &bull; 5:00 PM Focus: <strong class="text-plum">${ROTATING_FOCUS[d.getDay()].label}</strong>`;
+      document.getElementById('habit-date-caption').textContent = `${pretty} • Tap any box to snap emerald green.`;
 
       document.body.classList.toggle('min-day-active', state.minimumDay);
       document.getElementById('min-day-badge').classList.toggle('hidden', !state.minimumDay);
@@ -922,255 +877,133 @@ jobs:
       renderWeekAndScore();
       renderCategoryChart();
       renderDailyWin();
-      renderMandala();
+      renderTimelineWeeks();
+      renderVault();
       renderTiasy();
     }
 
     function renderGlowMatrix() {
-      const grid = document.getElementById('glow-matrix-grid');
-      let html = '';
-      let glowingCount = 0;
-      let streak = 0;
-      let streakBroken = false;
-
+      let html = '', glowing = 0, streak = 0, broken = false;
       for (let i = 0; i < 84; i++) {
-        const cur = new Date(START_DATE);
-        cur.setDate(START_DATE.getDate() + i);
+        const cur = new Date(START_DATE); cur.setDate(START_DATE.getDate() + i);
         const iso = fmtISO(cur);
         const level = getGlowLevel(iso);
-        if (level >= 3) glowingCount++;
-        if (!streakBroken && level >= 1) streak++;
-        else if (i > 0 && level === 0 && iso <= state.selectedDate) streakBroken = true;
-
-        const sel = iso === state.selectedDate ? 'glow-selected' : '';
-        html += `<button onclick="selectDate('${iso}')" class="glow-tile glow-${level} ${sel}" title="${iso} — Glow Level ${level}/4"></button>`;
+        if (level >= 3) glowing++;
+        if (!broken && level >= 1) streak++;
+        else if (i > 0 && level === 0 && iso <= state.selectedDate) broken = true;
+        html += `<button onclick="selectDate('${iso}')" class="glow-tile glow-${level} ${iso === state.selectedDate ? 'glow-selected' : ''}" title="${iso} — Glow ${level}/4"></button>`;
       }
-      grid.innerHTML = html;
-      document.getElementById('glow-days-lit').textContent = `${glowingCount} / 84 glowing`;
+      document.getElementById('glow-matrix-grid').innerHTML = html;
+      document.getElementById('glow-days-lit').textContent = `${glowing} / 84 glowing`;
       document.getElementById('streak-text').textContent = `${streak}d glow streak`;
       document.getElementById('streak-shimmer-bar').style.width = `${Math.max(6, Math.min(100, (streak / 21) * 100))}%`;
     }
 
     function renderHabits() {
       const habits = getHabits(state.selectedDate);
-      const doneCount = Object.values(habits).filter(Boolean).length;
-      document.getElementById('habit-count-badge').textContent = `${doneCount} / ${HABIT_DEFS.length}`;
-
+      const done = Object.values(habits).filter(Boolean).length;
+      document.getElementById('habit-count-badge').textContent = `${done} / ${HABIT_DEFS.length}`;
       document.getElementById('habit-tiles-grid').innerHTML = HABIT_DEFS.map(h => {
         const active = !!habits[h.key];
-        return `
-          <button onclick="toggleHabit('${h.key}')" class="habit-tile p-3 rounded-xl border text-left flex items-center gap-2.5 ${active ? 'is-done' : 'bg-blush-bg/50 border-blush-border text-plum hover:bg-blush-card/60'}">
-            <span class="text-lg">${h.icon}</span>
-            <div class="min-w-0">
-              <div class="text-xs font-semibold truncate">${h.label}</div>
-              <div class="text-[10px] opacity-75">${active ? 'Glowing ✓' : 'Tap to glow'}</div>
-            </div>
-          </button>
-        `;
+        return `<button onclick="toggleHabit('${h.key}')" class="habit-tile p-3 rounded-xl border text-left flex items-center gap-2.5 ${active ? 'is-done' : 'bg-blush-bg/50 border-blush-border text-plum hover:bg-blush-card/60'}"><span class="text-lg">${h.icon}</span><div class="min-w-0"><div class="text-xs font-semibold truncate">${h.label}</div><div class="text-[10px] opacity-75">${active ? 'Glowing ✓' : 'Tap to glow'}</div></div></button>`;
       }).join('');
     }
 
-    // ---------- 45-MIN MINDSET & MANIFESTATION RITUAL ----------
     const RITUAL_PHASES = [
-      { name: 'Meditation', seconds: 15 * 60 },
-      { name: 'Goal / Gold Writing', seconds: 15 * 60 },
-      { name: 'Visualization', seconds: 15 * 60 }
+      { name: 'Meditation', seconds: 900 },
+      { name: 'Goal / Gold Writing', seconds: 900 },
+      { name: 'Visualization', seconds: 900 }
     ];
-    let ritualPhaseIdx = 0;
-    let ritualRemaining = RITUAL_PHASES[0].seconds;
-    let ritualTimerId = null;
+    let ritualPhaseIdx = 0, ritualRemaining = 900, ritualTimerId = null;
 
     function renderRitualCard() {
-      const slot = state.ritualSlot || 'morning';
-      const mBtn = document.getElementById('slot-morning-btn');
-      const nBtn = document.getElementById('slot-night-btn');
-      if (slot === 'morning') {
-        mBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-plum text-white shadow-sm';
-        nBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition text-plum hover:bg-blush-card/70';
-      } else {
-        nBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-plum text-white shadow-sm';
-        mBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition text-plum hover:bg-blush-card/70';
-      }
-
+      const mBtn = document.getElementById('slot-morning-btn'), nBtn = document.getElementById('slot-night-btn');
+      const isM = state.ritualSlot !== 'night';
+      mBtn.className = `px-2.5 py-1 rounded-lg text-xs font-semibold transition ${isM ? 'bg-plum text-white shadow-sm' : 'text-plum hover:bg-blush-card/70'}`;
+      nBtn.className = `px-2.5 py-1 rounded-lg text-xs font-semibold transition ${!isM ? 'bg-plum text-white shadow-sm' : 'text-plum hover:bg-blush-card/70'}`;
       RITUAL_PHASES.forEach((_, idx) => {
-        const el = document.getElementById(`ritual-phase-${idx}`);
-        if (idx === ritualPhaseIdx) {
-          el.className = 'rounded-xl p-2.5 border-2 text-left transition bg-gold-soft/70 border-gold shadow-sm';
-        } else {
-          el.className = 'rounded-xl p-2.5 border text-left transition bg-blush-bg/60 border-blush-border hover:bg-blush-card/50';
-        }
+        document.getElementById(`ritual-phase-${idx}`).className = `rounded-xl p-2.5 border text-left transition ${idx === ritualPhaseIdx ? 'bg-gold-soft/75 border-2 border-gold shadow-sm' : 'bg-blush-bg/60 border-blush-border'}`;
       });
-
-      const mm = String(Math.floor(ritualRemaining / 60)).padStart(2, '0');
-      const ss = String(ritualRemaining % 60).padStart(2, '0');
-      document.getElementById('ritual-timer-display').textContent = `${mm}:${ss}`;
+      document.getElementById('ritual-timer-display').textContent = `${String(Math.floor(ritualRemaining / 60)).padStart(2, '0')}:${String(ritualRemaining % 60).padStart(2, '0')}`;
       document.getElementById('ritual-phase-label').textContent = `Phase ${ritualPhaseIdx + 1} of 3 • ${RITUAL_PHASES[ritualPhaseIdx].name}`;
       document.getElementById('ritual-start-btn').textContent = ritualTimerId ? '⏸ Pause' : '▶ Start';
-
-      const habits = getHabits(state.selectedDate);
-      const card = document.getElementById('mindset-ritual-card');
-      const compBtn = document.getElementById('ritual-complete-btn');
-      if (habits.mindset45) {
-        card.classList.add('border-emeraldGlow', 'bg-emeraldGlow-soft/20');
-        card.classList.remove('border-gold/60');
-        compBtn.textContent = '✓ Completed Today';
-      } else {
-        card.classList.remove('border-emeraldGlow', 'bg-emeraldGlow-soft/20');
-        card.classList.add('border-gold/60');
-        compBtn.textContent = '✓ Mark 45m Done';
-      }
-
+      const done = !!getHabits(state.selectedDate).mindset45;
+      document.getElementById('ritual-complete-btn').textContent = done ? '✓ Completed Today' : '✓ Mark 45m Done';
       const jEl = document.getElementById('ritual-journal-input');
       jEl.value = (state.ritualNotesByDate && state.ritualNotesByDate[state.selectedDate]) || '';
-      jEl.oninput = () => {
-        if (!state.ritualNotesByDate) state.ritualNotesByDate = {};
-        state.ritualNotesByDate[state.selectedDate] = jEl.value;
-        saveState();
-      };
+      jEl.oninput = () => { state.ritualNotesByDate[state.selectedDate] = jEl.value; saveState(); };
     }
-
     function setRitualSlot(slot) {
       state.ritualSlot = slot;
       const tasks = getTasks(state.selectedDate);
-      const ritualTask = tasks.find(t => t.isRitual || t.id.endsWith('-ritual'));
-      const newTime = slot === 'night' ? '21:30' : '07:00';
-      const newTitle = slot === 'night'
-        ? 'Mandatory 45m Mindset Ritual (Meditation + Gold Writing + Visualization) — Night'
-        : 'Mandatory 45m Mindset Ritual (Meditation + Gold Writing + Visualization) — Morning';
-      if (ritualTask) {
-        ritualTask.time = newTime;
-        ritualTask.title = newTitle;
-        ritualTask.minDay = true;
-      } else {
-        tasks.push({ id: `${state.selectedDate}-ritual`, time: newTime, title: newTitle, category: 'Health', minutes: 45, done: false, minDay: true, isRitual: true, deadline: '', links: [] });
+      const rt = tasks.find(t => t.isRitual || t.id.endsWith('-ritual'));
+      if (rt) {
+        rt.time = slot === 'night' ? '21:30' : '07:00';
+        rt.title = `Mandatory 45m Mindset Ritual (Meditation + Gold Writing + Visualization) — ${slot === 'night' ? 'Night' : 'Morning'}`;
       }
-      saveState();
-      renderAll();
-      showToast(`Ritual moved to ${slot === 'night' ? 'Night (21:30–22:15)' : 'Morning (07:00–07:45)'}`, 'gold');
+      saveState(); renderAll(); showToast(`Ritual set to ${slot === 'night' ? 'Night (21:30)' : 'Morning (07:00)'}`, 'gold');
     }
-
-    function selectRitualPhase(idx) {
-      if (ritualTimerId) { clearInterval(ritualTimerId); ritualTimerId = null; }
-      ritualPhaseIdx = idx;
-      ritualRemaining = RITUAL_PHASES[idx].seconds;
-      renderRitualCard();
-    }
-
+    function selectRitualPhase(idx) { if (ritualTimerId) { clearInterval(ritualTimerId); ritualTimerId = null; } ritualPhaseIdx = idx; ritualRemaining = RITUAL_PHASES[idx].seconds; renderRitualCard(); }
     function toggleRitualTimer() {
-      if (ritualTimerId) {
-        clearInterval(ritualTimerId);
-        ritualTimerId = null;
-        renderRitualCard();
-        return;
-      }
+      if (ritualTimerId) { clearInterval(ritualTimerId); ritualTimerId = null; renderRitualCard(); return; }
       ritualTimerId = setInterval(() => {
         if (ritualRemaining > 0) {
           ritualRemaining--;
-          const mm = String(Math.floor(ritualRemaining / 60)).padStart(2, '0');
-          const ss = String(ritualRemaining % 60).padStart(2, '0');
-          document.getElementById('ritual-timer-display').textContent = `${mm}:${ss}`;
+          document.getElementById('ritual-timer-display').textContent = `${String(Math.floor(ritualRemaining / 60)).padStart(2, '0')}:${String(ritualRemaining % 60).padStart(2, '0')}`;
         } else {
-          clearInterval(ritualTimerId);
-          ritualTimerId = null;
-          if (ritualPhaseIdx < 2) {
-            showToast(`${RITUAL_PHASES[ritualPhaseIdx].name} complete! Moving to next 15m.`, 'gold');
-            ritualPhaseIdx++;
-            ritualRemaining = RITUAL_PHASES[ritualPhaseIdx].seconds;
-            renderRitualCard();
-          } else {
-            markRitualComplete();
-          }
+          clearInterval(ritualTimerId); ritualTimerId = null;
+          if (ritualPhaseIdx < 2) { ritualPhaseIdx++; ritualRemaining = RITUAL_PHASES[ritualPhaseIdx].seconds; renderRitualCard(); }
+          else markRitualComplete();
         }
       }, 1000);
       renderRitualCard();
     }
-
-    function resetRitualTimer() {
-      if (ritualTimerId) { clearInterval(ritualTimerId); ritualTimerId = null; }
-      ritualRemaining = RITUAL_PHASES[ritualPhaseIdx].seconds;
-      renderRitualCard();
-    }
-
+    function resetRitualTimer() { if (ritualTimerId) { clearInterval(ritualTimerId); ritualTimerId = null; } ritualRemaining = RITUAL_PHASES[ritualPhaseIdx].seconds; renderRitualCard(); }
     function markRitualComplete() {
-      const habits = getHabits(state.selectedDate);
-      habits.mindset45 = true;
-      const ritualTask = getTasks(state.selectedDate).find(t => t.isRitual || t.id.endsWith('-ritual'));
-      if (ritualTask) ritualTask.done = true;
-      saveState();
-      renderAll();
-      showToast('45-Min Mindset Ritual complete — emerald glow lit! ✨', 'emerald');
+      getHabits(state.selectedDate).mindset45 = true;
+      const rt = getTasks(state.selectedDate).find(t => t.isRitual || t.id.endsWith('-ritual'));
+      if (rt) rt.done = true;
+      saveState(); renderAll(); showToast('45-Min Mindset Ritual complete — glow lit! ✨', 'emerald');
     }
-
     function toggleHabit(key) {
-      const habits = getHabits(state.selectedDate);
-      habits[key] = !habits[key];
-      saveState();
-      renderAll();
-      if (habits[key]) showToast('Dopamine snap! Tile lit emerald green ✨', 'emerald');
+      const h = getHabits(state.selectedDate);
+      h[key] = !h[key];
+      saveState(); renderAll();
+      if (h[key]) showToast('Dopamine snap! Tile lit emerald green ✨', 'emerald');
     }
 
     function renderTasks() {
       const tasks = getTasks(state.selectedDate).sort((a, b) => a.time.localeCompare(b.time));
-      let totalMin = 0, doneMin = 0;
-
+      let total = 0, done = 0;
       document.getElementById('today-task-list').innerHTML = tasks.map(t => {
-        totalMin += Number(t.minutes) || 0;
-        if (t.done) doneMin += Number(t.minutes) || 0;
-        const color = CATEGORY_COLORS[t.category] || '#4A235A';
+        total += Number(t.minutes) || 0;
+        if (t.done) done += Number(t.minutes) || 0;
+        const color = CATEGORY_COLORS[t.category] || '#3b1d4a';
         const links = (t.links || []).filter(l => l.url).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] px-2 py-0.5 rounded bg-blush-bg border border-blush-border text-plum">🔗 ${esc(l.name || 'Link')}</a>`).join('');
-        return `
-          <div class="task-card bg-white rounded-2xl p-3.5 border border-blush-border shadow-sm ${t.minDay ? 'is-min-day' : ''} ${t.done ? 'bg-emeraldGlow-soft/35 border-emeraldGlow/40' : ''}">
-            <div class="flex items-start gap-3">
-              <button onclick="toggleTask('${t.id}')" class="mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${t.done ? 'bg-emeraldGlow border-emeraldGlow text-white anim-pop' : 'border-blush-muted bg-white'}">
-                ${t.done ? '✓' : ''}
-              </button>
-              <div class="flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                  <span class="text-xs font-semibold text-plum tabular-nums">${t.time}</span>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full text-white font-medium" style="background:${color}">${esc(t.category)}</span>
-                  <span class="text-[11px] text-charcoal/65">${t.minutes} min</span>
-                  ${t.minDay ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-gold-soft text-plum-deep font-semibold">Min Day</span>' : ''}
-                </div>
-                <p class="text-sm font-medium ${t.done ? 'line-through text-charcoal/55' : 'text-charcoal'}">${esc(t.title)}</p>
-                ${links ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${links}</div>` : ''}
-              </div>
-              <div class="flex gap-1 no-print">
-                <button onclick="openTaskModal('${t.id}')" class="p-1 text-xs text-charcoal/50 hover:text-plum">✎</button>
-                <button onclick="deleteTask('${t.id}')" class="p-1 text-xs text-charcoal/40 hover:text-plum">✕</button>
-              </div>
-            </div>
-          </div>
-        `;
+        return `<div class="task-card bg-white rounded-2xl p-3.5 border border-blush-border shadow-sm ${t.minDay ? 'is-min-day' : ''} ${t.done ? 'bg-emeraldGlow-soft/35 border-emeraldGlow/40' : ''}"><div class="flex items-start gap-3"><button onclick="toggleTask('${t.id}')" class="mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${t.done ? 'bg-emeraldGlow border-emeraldGlow text-white anim-pop' : 'border-blush-muted bg-white'}">${t.done ? '✓' : ''}</button><div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="text-xs font-semibold text-plum tabular-nums">${t.time}</span><span class="text-[10px] px-2 py-0.5 rounded-full text-white font-medium" style="background:${color}">${esc(t.category)}</span><span class="text-[11px] text-charcoal/65">${t.minutes} min</span>${t.minDay ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-gold-soft text-plum-deep font-semibold">Min Day</span>' : ''}</div><p class="text-sm font-medium ${t.done ? 'line-through text-charcoal/55' : 'text-charcoal'}">${esc(t.title)}</p>${links ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${links}</div>` : ''}</div><div class="flex gap-1 no-print"><button onclick="openTaskModal('${t.id}')" class="p-1 text-xs text-charcoal/50 hover:text-plum">✎</button><button onclick="deleteTask('${t.id}')" class="p-1 text-xs text-charcoal/40 hover:text-plum">✕</button></div></div></div>`;
       }).join('');
-
-      const pct = totalMin ? Math.round((doneMin / totalMin) * 100) : 0;
-      document.getElementById('today-minutes-label').textContent = `${doneMin} / ${totalMin} min (${pct}%)`;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('today-minutes-label').textContent = `${done} / ${total} min (${pct}%)`;
       document.getElementById('today-minutes-bar').style.width = `${pct}%`;
     }
 
     function renderWeekAndScore() {
       const d = new Date(state.selectedDate + 'T00:00:00');
-      const diff = (d.getDay() === 0 ? -6 : 1 - d.getDay());
-      const monday = new Date(d); monday.setDate(d.getDate() + diff);
+      const monday = new Date(d); monday.setDate(d.getDate() + (d.getDay() === 0 ? -6 : 1 - d.getDay()));
       const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
-      let study = 0, water = 0, walk = 0, stripHtml = '';
+      let study = 0, water = 0, walk = 0, strip = '';
       for (let i = 0; i < 7; i++) {
         const cur = new Date(monday); cur.setDate(monday.getDate() + i);
         const iso = fmtISO(cur);
-        const tasks = getTasks(iso);
-        const habits = getHabits(iso);
+        const tasks = getTasks(iso), habits = getHabits(iso);
         tasks.forEach(t => { if (t.done && (t.category === 'Exams' || t.category === 'Reading')) study++; if (t.done && t.category === 'Water') water++; });
         if (habits.walk) walk++;
         const level = getGlowLevel(iso);
-        const sel = iso === state.selectedDate ? 'bg-plum text-white border-plum' : 'bg-blush-bg/60 text-charcoal border-blush-border';
-        stripHtml += `<button onclick="selectDate('${iso}')" class="flex flex-col items-center p-2 rounded-xl border ${sel}"><span class="text-[10px] opacity-75">${days[i]}</span><span class="text-sm font-bold">${cur.getDate()}</span><span class="w-2 h-2 rounded-full mt-1 glow-${level}"></span></button>`;
+        strip += `<button onclick="selectDate('${iso}')" class="flex flex-col items-center p-2 rounded-xl border ${iso === state.selectedDate ? 'bg-plum text-white border-plum' : 'bg-blush-bg/60 text-charcoal border-blush-border'}"><span class="text-[10px] opacity-75">${days[i]}</span><span class="text-sm font-bold">${cur.getDate()}</span><span class="w-2 h-2 rounded-full mt-1 glow-${level}"></span></button>`;
       }
-      document.getElementById('week-strip').innerHTML = stripHtml;
+      document.getElementById('week-strip').innerHTML = strip;
       document.getElementById('week-range-label').textContent = `W${getWeekInfo(state.selectedDate).week}`;
-
-      const sCap = Math.min(12, study), wCap = Math.min(3, water), wkCap = Math.min(5, walk);
-      const total = sCap + wCap + wkCap;
+      const total = Math.min(12, study) + Math.min(3, water) + Math.min(5, walk);
       const pct = Math.round((total / 20) * 100);
       document.getElementById('weekly-score-pct').textContent = `${pct}%`;
       document.getElementById('weekly-score-frac').textContent = `${total}/20`;
@@ -1178,26 +1011,20 @@ jobs:
       document.getElementById('score-study-label').textContent = `${study} / 12`;
       document.getElementById('score-water-label').textContent = `${water} / 3`;
       document.getElementById('score-walk-label').textContent = `${walk} / 5`;
-      document.getElementById('score-study-bar').style.width = `${(sCap / 12) * 100}%`;
-      document.getElementById('score-water-bar').style.width = `${(wCap / 3) * 100}%`;
-      document.getElementById('score-walk-bar').style.width = `${(wkCap / 5) * 100}%`;
+      document.getElementById('score-study-bar').style.width = `${(Math.min(12, study) / 12) * 100}%`;
+      document.getElementById('score-water-bar').style.width = `${(Math.min(3, water) / 3) * 100}%`;
+      document.getElementById('score-walk-bar').style.width = `${(Math.min(5, walk) / 5) * 100}%`;
       const pill = document.getElementById('target-status-pill');
-      if (pct >= 85) { pill.textContent = '85% Target Hit ✨'; pill.className = 'text-[11px] px-2.5 py-1 rounded-full bg-emeraldGlow-soft text-emeraldGlow-deep font-semibold'; }
-      else { pill.textContent = 'Building'; pill.className = 'text-[11px] px-2.5 py-1 rounded-full bg-blush-bg text-plum font-medium'; }
+      pill.textContent = pct >= 85 ? '85% Target Hit ✨' : 'Building';
+      pill.className = `text-[11px] px-2.5 py-1 rounded-full font-semibold ${pct >= 85 ? 'bg-emeraldGlow-soft text-emeraldGlow-deep' : 'bg-blush-bg text-plum border border-blush-border'}`;
     }
 
     function renderCategoryChart() {
-      const tasks = getTasks(state.selectedDate);
       const map = {};
-      tasks.forEach(t => { map[t.category] = (map[t.category] || 0) + (Number(t.minutes) || 0); });
+      getTasks(state.selectedDate).forEach(t => { map[t.category] = (map[t.category] || 0) + (Number(t.minutes) || 0); });
       const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
       const max = Math.max(1, ...entries.map(e => e[1]));
-      document.getElementById('category-chart').innerHTML = entries.map(([cat, min]) => `
-        <div class="text-xs">
-          <div class="flex justify-between mb-0.5"><span>${cat}</span><span class="font-semibold">${min}m</span></div>
-          <div class="w-full h-2 bg-blush-bg rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${(min / max) * 100}%;background:${CATEGORY_COLORS[cat] || '#4A235A'}"></div></div>
-        </div>
-      `).join('');
+      document.getElementById('category-chart').innerHTML = entries.map(([cat, min]) => `<div class="text-xs"><div class="flex justify-between mb-0.5"><span>${cat}</span><span class="font-semibold">${min}m</span></div><div class="w-full h-2 bg-blush-bg rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${(min / max) * 100}%;background:${CATEGORY_COLORS[cat] || '#3b1d4a'}"></div></div></div>`).join('');
     }
 
     function renderDailyWin() {
@@ -1206,35 +1033,102 @@ jobs:
       el.oninput = () => { state.winsByDate[state.selectedDate] = el.value; saveState(); };
     }
 
-    function renderMandala() {
-      document.getElementById('mandala-main-grid').innerHTML = MANDALA_THEMES.map(theme => {
-        if (theme === 'CENTER') return `<div class="rounded-xl bg-plum text-white p-3 flex flex-col items-center justify-center text-center border border-gold"><span class="text-[10px] text-gold-light uppercase">Core</span><span class="font-serif text-xs font-semibold">Solve real problems with proof</span></div>`;
-        const active = state.activeMandalaTheme === theme;
-        return `<button onclick="selectMandala('${theme}')" class="rounded-xl p-3 border text-xs font-semibold ${active ? 'bg-gold-soft border-gold text-plum-deep' : 'bg-blush-bg/50 border-blush-border text-plum'}">${theme}</button>`;
+    function renderTimelineWeeks() {
+      const curW = getWeekInfo(state.selectedDate).week;
+      document.getElementById('timeline-weeks-grid').innerHTML = WEEKS_12_PLAN.map(wk => {
+        const wStart = new Date(START_DATE); wStart.setDate(START_DATE.getDate() + (wk.w - 1) * 7);
+        const iso = fmtISO(wStart);
+        return `<div class="rounded-2xl border p-4 flex flex-col justify-between ${wk.w === curW ? 'border-gold bg-gold-soft/35 shadow-sm' : 'border-blush-border bg-blush-bg/35'}"><div><div class="flex justify-between items-center mb-1"><span class="text-xs font-bold text-plum uppercase">Week ${wk.w} &bull; ${wk.range}</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-plum text-white">${wk.phase}</span></div><ul class="space-y-1 text-xs text-charcoal/85 mt-2">${wk.tasks.map(x => `<li>• ${esc(x)}</li>`).join('')}</ul></div><button onclick="loadWeekIntoToday(${wk.w}, '${iso}')" class="mt-3 w-full py-1.5 rounded-xl text-xs font-semibold border border-plum text-plum bg-white hover:bg-plum hover:text-white transition no-print">Load Week ${wk.w} into Today</button></div>`;
       }).join('');
-      renderMandalaSubgrid();
     }
 
-    function selectMandala(theme) { state.activeMandalaTheme = theme; saveState(); renderMandala(); }
-
-    function renderMandalaSubgrid() {
-      const theme = state.activeMandalaTheme || 'EXAMS';
-      document.getElementById('mandala-active-title').textContent = `${theme} — 64 Micro-Steps`;
-      const q = (document.getElementById('mandala-search').value || '').trim().toLowerCase();
-      const catMap = { 'EXAMS': 'Exams', 'WATER SKILLS': 'Water', 'WATER PROJECT': 'Water', 'HEALTH': 'Health', 'COURAGE': 'Voice', 'WRITING': 'Reading', 'VOICE': 'LinkedIn', 'TIASY LABS': 'Product Building' };
-      const cat = catMap[theme] || 'Planning';
-      let html = '';
-      Object.entries(MANDALA_DATA[theme] || {}).forEach(([group, items]) => {
-        const list = q ? items.filter(i => i.toLowerCase().includes(q) || group.toLowerCase().includes(q)) : items;
-        if (!list.length) return;
-        html += `<div class="rounded-xl border border-blush-border bg-blush-bg/40 p-3"><h4 class="text-xs font-bold text-plum mb-2">${esc(group)}</h4><ul class="space-y-1">${list.map(it => `<li class="flex justify-between items-center gap-1 text-xs bg-white rounded px-2 py-1 border border-blush-border/60"><span>${esc(it)}</span><button onclick="addMandalaToToday('${escAttr(group + ': ' + it)}','${cat}')" class="text-[10px] font-semibold text-plum hover:bg-gold-soft px-1.5 py-0.5 rounded">+ Today</button></li>`).join('')}</ul></div>`;
-      });
-      document.getElementById('mandala-subgrid').innerHTML = html;
+    function loadWeekIntoToday(weekNum, startISO) {
+      const wk = WEEKS_12_PLAN.find(x => x.w === weekNum);
+      state.selectedDate = startISO;
+      const tasks = getTasks(startISO);
+      if (wk) {
+        wk.tasks.forEach((txt, i) => {
+          tasks.push({ id: `${startISO}-w${weekNum}-${i}-${Date.now()}`, time: `${16 + (i % 2)}:00`, title: `[W${weekNum}] ${txt}`, category: weekNum <= 3 ? 'Exams' : weekNum <= 6 ? 'Exams' : 'Water', minutes: 30, done: false, minDay: false, deadline: '', links: [] });
+        });
+      }
+      saveState(); switchTab('today'); renderAll();
+      showToast(`Loaded Week ${weekNum} anchors into ${startISO}`, 'gold');
     }
 
-    function addMandalaToToday(title, category) {
-      getTasks(state.selectedDate).push({ id: `${state.selectedDate}-${Date.now()}`, time: '16:00', title, category, minutes: 25, done: false, minDay: false, deadline: '', links: [] });
-      saveState(); renderAll(); showToast(`Added "${title}" to Today`, 'gold');
+    function renderWeeklyReport() {
+      const sel = document.getElementById('report-week-select');
+      const curW = getWeekInfo(state.selectedDate).week;
+      if (!sel.options.length) sel.innerHTML = WEEKS_12_PLAN.map(w => `<option value="${w.w}">Week ${w.w} (${w.range})</option>`).join('');
+      const week = Number(sel.value) || curW;
+      sel.value = String(week);
+      document.getElementById('report-week-title').textContent = `Weekly Report — Week ${week}`;
+
+      const catTotals = {};
+      let totalMin = 0, doneTasks = 0, glowingDays = 0, highlights = '';
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(START_DATE); d.setDate(START_DATE.getDate() + (week - 1) * 7 + i);
+        const iso = fmtISO(d);
+        const tasks = getTasks(iso);
+        if (getGlowLevel(iso) >= 3) glowingDays++;
+        tasks.forEach(t => {
+          const m = Number(t.minutes) || 0;
+          if (t.done) { catTotals[t.category] = (catTotals[t.category] || 0) + m; totalMin += m; doneTasks++; }
+        });
+        const win = state.winsByDate[iso] || '';
+        const j = (state.ritualNotesByDate && state.ritualNotesByDate[iso]) || '';
+        if (win || j) highlights += `<div class="p-2 rounded-lg bg-white border border-blush-border/70"><strong>${iso}:</strong> ${esc(win || '—')} ${j ? `<div class="text-plum-soft mt-0.5">Ritual: ${esc(j)}</div>` : ''}</div>`;
+      }
+      const scorePct = Math.round((Math.min(20, doneTasks) / 20) * 100);
+      document.getElementById('report-summary-cards').innerHTML = `
+        <div class="p-3 rounded-xl bg-blush-bg border border-blush-border text-center"><div class="text-xl font-bold text-plum">${totalMin}m</div><div class="text-[11px]">Completed Minutes</div></div>
+        <div class="p-3 rounded-xl bg-blush-bg border border-blush-border text-center"><div class="text-xl font-bold text-plum">${doneTasks}</div><div class="text-[11px]">Tasks Checked</div></div>
+        <div class="p-3 rounded-xl bg-emeraldGlow-soft border border-emeraldGlow/30 text-center"><div class="text-xl font-bold text-emeraldGlow-deep">${glowingDays}/7</div><div class="text-[11px]">Emerald Glow Days</div></div>
+        <div class="p-3 rounded-xl bg-gold-soft border border-gold/40 text-center"><div class="text-xl font-bold text-plum-deep">${scorePct}%</div><div class="text-[11px]">vs 85% Goal</div></div>
+      `;
+      const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+      const max = Math.max(1, ...entries.map(e => e[1]));
+      document.getElementById('report-category-bars').innerHTML = entries.length
+        ? entries.map(([c, m]) => `<div><div class="flex justify-between"><span>${c}</span><strong>${m}m</strong></div><div class="w-full h-2 bg-white rounded-full overflow-hidden"><div class="h-full bg-plum rounded-full" style="width:${(m / max) * 100}%"></div></div></div>`).join('')
+        : '<p class="text-charcoal/60">Check off tasks this week to populate category minutes.</p>';
+      document.getElementById('report-highlights').innerHTML = highlights || '<p class="text-charcoal/60">No daily wins or ritual notes recorded yet for this week.</p>';
+    }
+
+    function copyWeeklyReport() {
+      const w = document.getElementById('report-week-select').value || '1';
+      const cards = Array.from(document.getElementById('report-summary-cards').children).map(c => c.innerText.replace(/\n+/g, ': ')).join(' | ');
+      copyText(`TIASY Labs Weekly Report — Week ${w}\n${cards}`);
+      showToast('Weekly report copied ✓', 'emerald');
+    }
+
+    function setVaultTrack(track) { state.activeVaultTrack = track; saveState(); renderVault(); }
+    function addVaultItem(e) {
+      e.preventDefault();
+      const track = state.activeVaultTrack || 'cbt2';
+      state.vault[track].unshift({ id: `v-${Date.now()}`, title: document.getElementById('vault-title').value.trim(), url: document.getElementById('vault-url').value.trim(), type: document.getElementById('vault-type').value, status: 'To Watch', notes: '', logged: false });
+      document.getElementById('vault-title').value = ''; document.getElementById('vault-url').value = '';
+      saveState(); renderVault(); showToast('Saved to Prep Vault ✓', 'emerald');
+    }
+    function logVaultWatch(track, id) {
+      const item = state.vault[track].find(x => x.id === id);
+      if (!item) return;
+      item.status = 'Done';
+      state.watchLog.unshift({ time: new Date().toLocaleString('en-IN'), title: item.title, track: track.toUpperCase() });
+      saveState(); renderVault(); showToast('Logged to Watch/Study history ✓', 'emerald');
+    }
+    function sendVaultToToday(track, id) {
+      const item = state.vault[track].find(x => x.id === id);
+      if (!item) return;
+      getTasks(state.selectedDate).push({ id: `${state.selectedDate}-vault-${Date.now()}`, time: '15:30', title: `Prep: ${item.title}`, category: 'Exams', minutes: 35, done: false, minDay: false, deadline: '', links: item.url ? [{ name: item.type, url: item.url }] : [] });
+      saveState(); switchTab('today'); renderAll(); showToast('Sent to Today at 15:30 ✓', 'gold');
+    }
+    function renderVault() {
+      const track = state.activeVaultTrack || 'cbt2';
+      document.getElementById('vault-track-cbt2').className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold ${track === 'cbt2' ? 'bg-plum text-white' : 'border border-blush-border text-plum bg-blush-bg/50'}`;
+      document.getElementById('vault-track-gate').className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold ${track === 'gate' ? 'bg-plum text-white' : 'border border-blush-border text-plum bg-blush-bg/50'}`;
+      document.getElementById('vault-items-list').innerHTML = (state.vault[track] || []).map(it => `<div class="rounded-xl border border-blush-border bg-blush-bg/35 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="text-[10px] px-2 py-0.5 rounded-full bg-plum text-white font-semibold">${esc(it.type)}</span><span class="text-[10px] px-2 py-0.5 rounded-full ${it.status === 'Done' ? 'bg-emeraldGlow-soft text-emeraldGlow-deep font-semibold' : 'bg-gold-soft text-plum-deep'}">${esc(it.status)}</span></div><div class="text-sm font-semibold text-plum">${esc(it.title)}</div>${it.notes ? `<div class="text-xs text-charcoal/70">${esc(it.notes)}</div>` : ''}${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-plum underline">Open link ↗</a>` : ''}</div><div class="flex gap-1.5 shrink-0 no-print"><button onclick="sendVaultToToday('${track}','${it.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-gold-soft text-plum-deep border border-gold/40">+ Today</button><button onclick="logVaultWatch('${track}','${it.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emeraldGlow text-white">✓ Watched</button></div></div>`).join('');
+      document.getElementById('vault-watch-log').innerHTML = state.watchLog.length
+        ? state.watchLog.slice(0, 25).map(w => `<div class="p-2 rounded-lg bg-white border border-blush-border/70"><div class="font-semibold text-plum">${esc(w.title)}</div><div class="text-[10px] text-charcoal/60">${esc(w.track)} &bull; ${esc(w.time)}</div></div>`).join('')
+        : '<p class="text-charcoal/60">Tap "✓ Watched" on any resource to save a timestamped log.</p>';
     }
 
     function renderTiasy() {
@@ -1253,6 +1147,7 @@ jobs:
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${id}`).classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(b => b.className = `tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium ${b.dataset.tab === id ? 'bg-plum text-white shadow-sm' : 'text-plum hover:bg-blush-card/70'}`);
+      if (id === 'report') renderWeeklyReport();
     }
     function selectDate(iso) { state.selectedDate = iso; saveState(); renderAll(); }
     function shiftWeek(delta) { const d = new Date(state.selectedDate + 'T00:00:00'); d.setDate(d.getDate() + delta * 7); state.selectedDate = fmtISO(d); saveState(); renderAll(); }
@@ -1260,8 +1155,7 @@ jobs:
     function toggleTask(id) { const t = getTasks(state.selectedDate).find(x => x.id === id); if (t) { t.done = !t.done; saveState(); renderAll(); if (t.done) showToast('Task complete — glow rising ✨', 'emerald'); } }
     function deleteTask(id) { state.tasksByDate[state.selectedDate] = getTasks(state.selectedDate).filter(x => x.id !== id); saveState(); renderAll(); }
     function rollUnfinishedForward() {
-      const tasks = getTasks(state.selectedDate);
-      const pending = tasks.filter(t => !t.done);
+      const tasks = getTasks(state.selectedDate), pending = tasks.filter(t => !t.done);
       if (!pending.length) return showToast('All tasks done today!', 'emerald');
       const next = new Date(state.selectedDate + 'T00:00:00'); next.setDate(next.getDate() + 1);
       const nextISO = fmtISO(next);
@@ -1270,34 +1164,29 @@ jobs:
       state.selectedDate = nextISO; saveState(); renderAll(); showToast('Rolled unfinished tasks forward gently 💛', 'gold');
     }
 
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); document.getElementById(id).classList.add('flex'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); document.getElementById(id).classList.remove('flex'); }
+
     function openTaskModal(id = null) {
       document.getElementById('task-category').innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
       const linksEl = document.getElementById('task-links-container'); linksEl.innerHTML = '';
       if (id) {
         const t = getTasks(state.selectedDate).find(x => x.id === id);
         document.getElementById('task-modal-title').textContent = 'Edit Task';
-        document.getElementById('task-id').value = t.id;
-        document.getElementById('task-time').value = t.time;
-        document.getElementById('task-minutes').value = t.minutes;
-        document.getElementById('task-deadline').value = t.deadline || '';
-        document.getElementById('task-title').value = t.title;
-        document.getElementById('task-category').value = t.category;
+        document.getElementById('task-id').value = t.id; document.getElementById('task-time').value = t.time;
+        document.getElementById('task-minutes').value = t.minutes; document.getElementById('task-deadline').value = t.deadline || '';
+        document.getElementById('task-title').value = t.title; document.getElementById('task-category').value = t.category;
         document.getElementById('task-minday').checked = !!t.minDay;
         (t.links || []).forEach(l => addLinkRow(l.name, l.url));
       } else {
         document.getElementById('task-modal-title').textContent = 'Add Task';
-        document.getElementById('task-id').value = '';
-        document.getElementById('task-time').value = '16:00';
-        document.getElementById('task-minutes').value = 30;
-        document.getElementById('task-deadline').value = '';
-        document.getElementById('task-title').value = '';
-        document.getElementById('task-minday').checked = false;
+        document.getElementById('task-id').value = ''; document.getElementById('task-time').value = '16:00';
+        document.getElementById('task-minutes').value = 30; document.getElementById('task-deadline').value = '';
+        document.getElementById('task-title').value = ''; document.getElementById('task-minday').checked = false;
         addLinkRow();
       }
-      document.getElementById('task-modal').classList.remove('hidden');
-      document.getElementById('task-modal').classList.add('flex');
+      openModal('task-modal');
     }
-    function closeTaskModal() { document.getElementById('task-modal').classList.add('hidden'); document.getElementById('task-modal').classList.remove('flex'); }
     function addLinkRow(name = '', url = '') {
       const r = document.createElement('div');
       r.className = 'flex gap-2 link-row';
@@ -1312,30 +1201,29 @@ jobs:
       const tasks = getTasks(state.selectedDate);
       if (id) { const i = tasks.findIndex(x => x.id === id); if (i !== -1) { payload.done = tasks[i].done; tasks[i] = payload; } }
       else tasks.push(payload);
-      saveState(); closeTaskModal(); renderAll(); showToast('Saved ✓', 'emerald');
+      saveState(); closeModal('task-modal'); renderAll(); showToast('Saved ✓', 'emerald');
     }
+
+    function openGeminiHandoffModal() {
+      const sample = state.lastDictation || `Review RRB JE CBT 2 Electronics notes on ${state.selectedDate} (7:00 AM anchor, 45m mindset ritual).`;
+      document.getElementById('gemini-handoff-text').value = `Create a Gemini Task reminder for ${state.selectedDate} at 07:00 IST: ${sample}`;
+      openModal('gemini-modal');
+    }
+    function copyGeminiHandoff() { copyText(document.getElementById('gemini-handoff-text').value); showToast('Gemini Task prompt copied ✓', 'emerald'); }
 
     function openSundayReview() {
       const { week } = getWeekInfo(state.selectedDate);
       const s = state.sundayReviews[week] || {};
       document.getElementById('sr-well').value = s.well || ''; document.getElementById('sr-heavy').value = s.heavy || ''; document.getElementById('sr-change').value = s.change || '';
-      document.getElementById('sunday-modal').classList.remove('hidden'); document.getElementById('sunday-modal').classList.add('flex');
+      openModal('sunday-modal');
     }
-    function closeSundayReview() { document.getElementById('sunday-modal').classList.add('hidden'); document.getElementById('sunday-modal').classList.remove('flex'); }
     function saveSundayReview() {
       const { week } = getWeekInfo(state.selectedDate);
       state.sundayReviews[week] = { well: document.getElementById('sr-well').value, heavy: document.getElementById('sr-heavy').value, change: document.getElementById('sr-change').value };
-      saveState(); closeSundayReview(); showToast('Sunday review saved 💛', 'gold');
+      saveState(); closeModal('sunday-modal'); showToast('Sunday review saved 💛', 'gold');
     }
-
-    function openDeployModal() { document.getElementById('deploy-modal').classList.remove('hidden'); document.getElementById('deploy-modal').classList.add('flex'); }
-    function closeDeployModal() { document.getElementById('deploy-modal').classList.add('hidden'); document.getElementById('deploy-modal').classList.remove('flex'); }
-    function copyWorkflow() {
-      const ta = document.createElement('textarea');
-      ta.value = document.getElementById('workflow-code').textContent;
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-      showToast('Workflow YAML copied ✓', 'emerald');
-    }
+    function openDeployModal() { openModal('deploy-modal'); }
+    function copyWorkflow() { copyText(document.getElementById('workflow-code').textContent); showToast('Workflow YAML copied ✓', 'emerald'); }
 
     function exportJSON() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -1344,13 +1232,10 @@ jobs:
       showToast('JSON backup downloaded 💾', 'gold');
     }
     function importJSON(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try { state = { ...state, ...JSON.parse(reader.result) }; saveState(); renderAll(); showToast('Backup restored ✓', 'emerald'); }
-        catch { showToast('Invalid JSON file'); }
-      };
-      reader.readAsText(file);
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { state = { ...state, ...JSON.parse(r.result) }; saveState(); renderAll(); showToast('Backup restored ✓', 'emerald'); } catch { showToast('Invalid JSON file'); } };
+      r.readAsText(f);
     }
 
     function exportICS() {
@@ -1361,28 +1246,34 @@ jobs:
         const start = new Date(`${state.selectedDate}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00`);
         const end = new Date(start.getTime() + (Number(t.minutes) || 30) * 60000);
         const f = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
-        ics.push('BEGIN:VEVENT', `UID:${t.id}@tiasylabs`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`, `SUMMARY:${t.title}`, 'END:VEVENT');
+        ics.push('BEGIN:VEVENT', `UID:${t.id}@tiasylabs`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`, `SUMMARY:${t.title}`, 'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', 'DESCRIPTION:Planner Reminder', 'END:VALARM', 'END:VEVENT');
       });
       ics.push('END:VCALENDAR');
       const blob = new Blob([ics.join('\r\n')], { type: 'text/calendar' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = `stuti-${state.selectedDate}.ics`; a.click(); URL.revokeObjectURL(url);
-      showToast('Calendar .ics exported 📅', 'gold');
+      showToast('Exported .ics with 10-min VALARM 📅', 'gold');
     }
 
     function startVoiceDictation() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('Voice dictation unavailable in this browser.');
+      if (!SR) { showToast('Browser speech API unavailable — use Gemini Task Link.'); openGeminiHandoffModal(); return; }
       const r = new SR(); r.lang = 'en-IN';
       document.getElementById('voice-label').textContent = 'Listening...';
       r.onresult = e => {
-        getTasks(state.selectedDate).push({ id: `${state.selectedDate}-v-${Date.now()}`, time: '16:30', title: e.results[0][0].transcript, category: 'Planning', minutes: 25, done: false, minDay: false, deadline: '', links: [] });
-        saveState(); renderAll(); showToast('Voice task added ✨', 'emerald');
+        const text = e.results[0][0].transcript;
+        state.lastDictation = text;
+        getTasks(state.selectedDate).push({ id: `${state.selectedDate}-v-${Date.now()}`, time: '16:30', title: text, category: 'Planning', minutes: 25, done: false, minDay: false, deadline: '', links: [] });
+        saveState(); renderAll(); showToast(`Dictated: "${text}" — tap Gemini Task Link to schedule`, 'gold');
       };
-      r.onend = () => { document.getElementById('voice-label').textContent = 'Voice Add'; };
+      r.onend = () => { document.getElementById('voice-label').textContent = 'Dictate Task'; };
       r.start();
     }
 
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
     function escAttr(s) { return String(s || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 
