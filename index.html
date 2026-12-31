@@ -1,778 +1,737 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solve Real Problems With Proof — 12-Week Planner (TIASY Labs)</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            plum: {
-              DEFAULT: '#4A2344',
-              light: '#64325C',
-              soft: '#854E7C',
-              deep: '#2E132A'
-            },
-            blush: {
-              DEFAULT: '#F7E8EE',
-              card: '#F0D7E1',
-              border: '#E2BFD0',
-              muted: '#CCA0B5'
-            },
-            cream: '#FFF9F5',
-            gold: {
-              DEFAULT: '#C99A3B',
-              light: '#E6C675',
-              soft: '#FBF1D7'
-            },
-            emeraldGlow: {
-              DEFAULT: '#16A34A',
-              bright: '#4ADE80',
-              deep: '#15803D',
-              soft: '#DCFCE7'
-            },
-            charcoal: '#2A1827'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'Georgia', 'serif']
-          }
-        }
-      }
-    }
-  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TIASY Labs · 12-Week Dopamine Glow Planner (1 Jan – 25 Mar 2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    body {
-      background-color: #F7E8EE;
-      color: #2A1827;
-      font-family: 'Inter', system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
+    :root {
+      --plum: #4A2344;
+      --plum-deep: #341730;
+      --plum-soft: #6C3A64;
+      --blush: #F7E8EE;
+      --blush-line: #E8CBD7;
+      --cream: #FFF9F5;
+      --card: #FFFFFF;
+      --gold: #C99A3B;
+      --gold-soft: #FBF3E0;
+      --emerald: #16A34A;
+      --emerald-soft: #DCFCE7;
+      --ink: #2A1B27;
+      --muted: #6F5A6B;
+      --danger: #B91C1C;
+      --shadow: 0 10px 30px rgba(74, 35, 68, 0.08);
+      --radius: 18px;
     }
 
-    @keyframes dopaminePop {
-      0% { transform: scale(0.92); }
-      55% { transform: scale(1.1); }
-      100% { transform: scale(1); }
-    }
-    @keyframes emeraldPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
-      50% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
-    }
-    @keyframes shimmerSweep {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(220%); }
-    }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes floatBurst {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
-      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.25); }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #FCEFF4 0%, var(--cream) 48%, #FFFDFB 100%);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
     }
 
-    .anim-pop { animation: dopaminePop 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-    .anim-fade { animation: fadeSlide 0.25s ease-out forwards; }
-
-    .shimmer-bar { position: relative; overflow: hidden; }
-    .shimmer-bar::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      width: 45%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-      animation: shimmerSweep 2.6s infinite ease-in-out;
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--plum-deep);
+      margin: 0;
     }
 
-    .float-proof {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    /* Sticky Top Header & Active Date Pill */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 249, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--blush-line);
+      padding: 12px 16px;
+      margin: -18px -16px 18px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--plum), var(--plum-soft));
+      color: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
       font-weight: 700;
-      font-size: 0.85rem;
-      color: #15803D;
-      background: #DCFCE7;
-      border: 1.5px solid #16A34A;
-      padding: 4px 10px;
-      border-radius: 9999px;
-      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
-      animation: floatBurst 1.1s ease-out forwards;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(74, 35, 68, 0.25);
+    }
+    .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    .active-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--plum);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(74, 35, 68, 0.2);
+    }
+    .active-date-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
     }
 
-    /* 84-Day Glow Matrix (12 cols x 7 rows or responsive) */
-    .glow-tile {
-      aspect-ratio: 1 / 1;
-      border-radius: 7px;
-      transition: transform 0.16s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    /* Comeback & Proof Anchor Bar */
+    .comeback {
+      background: linear-gradient(135deg, var(--blush), #FFF6EE);
+      border: 1px solid var(--blush-line);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .comeback strong { color: var(--plum-deep); }
+    .anchor-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--blush-line);
+      color: var(--plum);
+      font-weight: 500;
+    }
+    .chip.gold { background: var(--gold-soft); border-color: #E8CF92; color: #6E4F0E; }
+    .chip.green { background: var(--emerald-soft); border-color: #A7F3D0; color: #14532D; }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: 1px solid var(--blush-line);
+      background: var(--card);
+      color: var(--plum);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: var(--blush); }
+    .tab-btn.active {
+      background: var(--plum);
+      color: #fff;
+      border-color: var(--plum);
+      box-shadow: 0 4px 12px rgba(74, 35, 68, 0.22);
+    }
+
+    /* Cards & Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--blush-line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-header h2 { font-size: 20px; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    /* Buttons & Inputs */
+    button, .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--blush-line);
+      background: var(--card);
+      color: var(--plum);
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+    button:hover { background: var(--blush); }
+    .btn-primary {
+      background: var(--plum);
+      color: #fff;
+      border-color: var(--plum);
+    }
+    .btn-primary:hover { background: var(--plum-soft); }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { filter: brightness(0.95); }
+    .btn-green {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+    input[type="text"], input[type="url"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--blush-line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: #FFFCFA;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+
+    /* COMPACT 84-Day Glow Matrix */
+    .glow-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 20px);
+      gap: 5px;
+      justify-content: start;
+      margin-top: 8px;
+    }
+    .glow-cube {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid #E5D4DC;
+      background: #F4ECEF;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      position: relative;
+    }
+    .glow-cube:hover { transform: scale(1.18); z-index: 2; }
+    .glow-cube.lvl-1 { background: #F5E1B8; border-color: #E2BE72; }
+    .glow-cube.lvl-2 { background: #B8E6C6; border-color: #6EE7B7; }
+    .glow-cube.lvl-3 {
+      background: var(--emerald);
+      border-color: #15803D;
+      box-shadow: 0 0 8px rgba(22, 163, 74, 0.35);
+    }
+    .glow-cube.selected {
+      outline: 2px solid var(--plum);
+      outline-offset: 2px;
+    }
+    @media (max-width: 600px) {
+      .glow-grid { grid-template-columns: repeat(12, 16px); gap: 4px; }
+      .glow-cube { width: 16px; height: 16px; border-radius: 4px; }
+    }
+
+    /* Task Rows */
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--blush-line);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #FFFDFB;
+    }
+    .task-item.done {
+      background: var(--emerald-soft);
+      border-color: #A7F3D0;
+    }
+    .task-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+    }
+    .task-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+      margin-top: 2px;
       cursor: pointer;
     }
-    .glow-tile:hover { transform: scale(1.14); z-index: 10; }
-    .glow-0 { background-color: #F0D7E1; border: 1px solid #DFB8C9; }
-    .glow-1 { background-color: #CFA0B5; border: 1px solid #A8708B; }
-    .glow-2 { background-color: #E6C675; border: 1px solid #C99A3B; }
-    .glow-3 { background-color: #4ADE80; border: 1px solid #16A34A; box-shadow: 0 0 8px rgba(22, 163, 74, 0.35); }
-    .glow-4 {
-      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
-      border: 1px solid #15803D;
-      box-shadow: 0 0 12px rgba(22, 163, 74, 0.6);
-      animation: emeraldPulse 2.8s infinite ease-in-out;
+    .task-title { font-weight: 600; font-size: 13.5px; }
+    .task-meta { font-size: 11.5px; color: var(--muted); }
+
+    /* Ritual Timer */
+    .timer-display {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--plum-deep);
+      text-align: center;
+      margin: 10px 0;
+      letter-spacing: 0.04em;
     }
-    .glow-selected {
-      outline: 2.5px solid #4A2344;
-      outline-offset: 1px;
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold-soft);
+      border: 1px solid #EAD29A;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-size: 12.5px;
+    }
+    .audio-bar input[type="range"] { width: 110px; accent-color: var(--plum); }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--blush);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      transition: width 0.3s ease;
     }
 
-    .habit-tile { transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
-    .habit-tile:active { transform: scale(0.94); }
-    .habit-tile.is-done {
-      background: linear-gradient(145deg, #F0FDF4, #DCFCE7);
-      border-color: #16A34A;
-      color: #15803D;
-      box-shadow: 0 6px 18px -4px rgba(22, 163, 74, 0.35);
-      animation: dopaminePop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Tables & Lists */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
     }
+    th, td {
+      border-bottom: 1px solid var(--blush-line);
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--plum); font-weight: 600; background: #FDF6F8; }
 
-    .min-day-active .task-card:not(.is-min-day) {
-      opacity: 0.38;
-      filter: grayscale(35%);
-    }
-    .min-day-active .task-card.is-min-day {
-      border-color: #C99A3B;
-      background-color: #FFFDF8;
-      box-shadow: 0 6px 20px rgba(201, 154, 59, 0.2);
-    }
+    /* Tab Panels */
+    .panel { display: none; }
+    .panel.active { display: block; }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #F7E8EE; }
-    ::-webkit-scrollbar-thumb { background: #CCA0B5; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #4A2344; }
+    /* Floating +1 Proof Badge */
+    .proof-toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--plum);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      box-shadow: 0 8px 24px rgba(74, 35, 68, 0.3);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+    .proof-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 27, 39, 0.55);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--card);
+      border-radius: var(--radius);
+      max-width: 600px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    pre {
+      background: #F7F1F4;
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12px;
+    }
 
     @media print {
-      body { background: #FFFFFF !important; color: #111111 !important; }
-      .no-print { display: none !important; }
-      .print-only { display: block !important; }
-      main { max-width: 100% !important; padding: 0 !important; }
-      .shadow-sm, .shadow-md { box-shadow: none !important; }
+      .topbar, .tabs, .comeback, button, .audio-bar, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border-color: #ddd; break-inside: avoid; }
+      .panel { display: block !important; }
     }
-    .print-only { display: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
-
-  <!-- Sticky Header -->
-  <header class="bg-cream/95 backdrop-blur-md border-b border-blush-border sticky top-0 z-30 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-        <!-- Brand + Active Date Pill -->
-        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <div class="w-10 h-10 rounded-xl bg-plum text-gold-light flex items-center justify-center font-serif font-bold text-xl shadow-sm shrink-0">
-            T
-          </div>
+<body>
+  <div class="wrap">
+    <!-- Sticky Header -->
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">T</div>
           <div>
-            <h1 class="font-serif font-semibold text-plum text-lg sm:text-xl leading-tight">
-              Solve Real Problems With Proof
-            </h1>
-            <p class="text-[11px] sm:text-xs text-charcoal/70">
-              TIASY Labs &bull; Stuti Chaurasia &bull; 1 Jan – 25 Mar 2027 &bull; 7:00 AM Anchor
-            </p>
+            <h1 style="font-size:19px;">12-Week Dopamine Glow Planner</h1>
+            <div class="brand-sub">TIASY Labs · 1 Jan – 25 Mar 2027 · 7:00 AM Anchor</div>
           </div>
-          <!-- Prominent Active Date Pill -->
-          <div id="active-date-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-plum text-white shadow-sm border border-gold/60">
-            <span class="w-2 h-2 rounded-full bg-gold-light"></span>
-            <span id="active-date-pill-text">Friday, 1 January 2027 &bull; W1 &bull; Glow 0/4</span>
-          </div>
-          <span id="phase-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-blush-card text-plum border border-blush-border">
-            CBT 2 Electronics
-          </span>
         </div>
-
-        <!-- Toolbar Actions -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button id="btn-sound-toggle" onclick="toggleSound()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-gold/50 bg-gold-soft text-plum-deep hover:bg-gold-light/50 transition">
-            🔔 Sound On
-          </button>
-          <button id="btn-min-day" onclick="toggleMinimumDay()" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-gold/60 bg-white text-plum hover:bg-gold-soft transition flex items-center gap-1.5">
-            <span id="min-day-dot" class="w-2 h-2 rounded-full bg-blush-muted"></span>
-            Minimum Day
-          </button>
-          <button onclick="startVoiceDictation()" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush transition flex items-center gap-1">
-            🎙️ <span id="voice-label">Voice Add</span>
-          </button>
-          <button onclick="openGeminiHandoffModal()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-gold/60 bg-white text-plum hover:bg-gold-soft transition">
-            ✦ Gemini Task
-          </button>
-          <button onclick="exportICS()" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush transition">
-            📅 .ics
-          </button>
-          <button onclick="exportJSON()" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush transition">
-            💾 Backup
-          </button>
-          <label class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush transition cursor-pointer">
-            📂 Restore
-            <input type="file" accept="application/json" onchange="importJSON(event)" class="hidden">
-          </label>
-          <button onclick="window.print()" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum hover:bg-blush transition">
-            🖨️ Print
-          </button>
-          <button onclick="openDeployModal()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-gold text-white hover:bg-plum-light transition shadow-sm">
-            🚀 GitHub
-          </button>
+        <div class="active-date-pill" id="activeDatePill">
+          <span class="dot"></span>
+          <span id="pillText">Loading date...</span>
         </div>
       </div>
-
-      <!-- Sticky Comeback & Proof Anchor Strip -->
-      <div class="mt-2.5 pt-2 border-t border-blush-border/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 text-[11px]">
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="comeback-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emeraldGlow-soft text-emeraldGlow-deep font-semibold border border-emeraldGlow/30">
-            🌿 Welcome back — let's keep going gently
-          </span>
-          <button onclick="restartToday()" class="px-2.5 py-0.5 rounded-full bg-plum text-white font-semibold hover:bg-plum-light transition">
-            Restart Today
-          </button>
-        </div>
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-charcoal/80">
-          <span><strong>CBT 2 Electronics:</strong> ~19 Jan 2027</span>
-          <span>&bull;</span>
-          <span><strong>GATE CSE:</strong> 6 Feb 2027</span>
-          <span>&bull;</span>
-          <span><strong>Teach For India:</strong> May 2027</span>
-          <span>&bull;</span>
-          <span><strong>WorldSkills Aichi:</strong> 2028</span>
-        </div>
-      </div>
-
-      <!-- Navigation Tabs -->
-      <nav class="flex items-center gap-1.5 mt-2.5 overflow-x-auto pb-1 -mb-1" aria-label="Planner sections">
-        <button data-tab="today" onclick="switchTab('today')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-plum text-white shadow-sm">
-          Planner (Today &amp; Week)
-        </button>
-        <button data-tab="timeline" onclick="switchTab('timeline')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-plum hover:bg-blush-card/70">
-          12-Week Timeline (W1–W12)
-        </button>
-        <button data-tab="report" onclick="switchTab('report')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-plum hover:bg-blush-card/70">
-          Weekly Report
-        </button>
-        <button data-tab="vault" onclick="switchTab('vault')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-plum hover:bg-blush-card/70">
-          Prep Vault
-        </button>
-        <button data-tab="mandala" onclick="switchTab('mandala')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-plum hover:bg-blush-card/70">
-          9×9 Mandala
-        </button>
-        <button data-tab="tiasy" onclick="switchTab('tiasy')" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-plum hover:bg-blush-card/70">
-          TIASY Labs &amp; Links
-        </button>
-      </nav>
     </div>
-  </header>
 
-  <!-- Print-only Header -->
-  <div class="print-only px-4 py-3 border-b-2 border-plum mb-4">
-    <h1 class="text-xl font-serif font-bold text-plum">Solve Real Problems With Proof — 12-Week Planner</h1>
-    <p class="text-xs text-gray-600" id="print-subtitle">Stuti Chaurasia | 1 Jan – 25 Mar 2027</p>
-  </div>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
-
-    <!-- ==================== TAB 1: PLANNER (TODAY / WEEK / GLOW / RITUAL) ==================== -->
-    <section id="tab-today" class="tab-panel anim-fade space-y-5">
-
-      <!-- 84-Day Dopamine Glow Matrix (12 weeks x 7 days) -->
-      <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-blush-border shadow-sm no-print">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="font-serif text-lg sm:text-xl font-semibold text-plum">84-Day Dopamine Glow Matrix (12×7)</h2>
-              <span id="glow-days-lit" class="text-xs px-2.5 py-0.5 rounded-full bg-emeraldGlow-soft text-emeraldGlow-deep font-semibold border border-emeraldGlow/30">0 / 84 glowing</span>
-              <span id="glow-inspected-date" class="text-xs px-2.5 py-0.5 rounded-full bg-blush text-plum font-medium border border-blush-border">2027-01-01</span>
-            </div>
-            <p class="text-xs text-charcoal/70 mt-0.5">
-              Each square is one day from 1 Jan to 25 Mar 2027. Click any tile to jump to that date and update your Active Date Pill.
-            </p>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] text-charcoal/70 shrink-0">
-            <span>Calm</span>
-            <span class="w-3.5 h-3.5 rounded glow-0 inline-block"></span>
-            <span class="w-3.5 h-3.5 rounded glow-1 inline-block"></span>
-            <span class="w-3.5 h-3.5 rounded glow-2 inline-block"></span>
-            <span class="w-3.5 h-3.5 rounded glow-3 inline-block"></span>
-            <span class="w-3.5 h-3.5 rounded glow-4 inline-block"></span>
-            <span class="font-semibold text-emeraldGlow-deep">Glow</span>
-          </div>
-        </div>
-
-        <div id="glow-matrix-grid" class="grid gap-1.5 max-w-4xl" style="grid-template-columns: repeat(12, minmax(0, 1fr));"></div>
-
-        <div class="mt-3.5 pt-3 border-t border-blush-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="flex items-center gap-2 text-xs font-medium text-plum">
-            <span>⚡ Streak Shimmer</span>
-            <span id="streak-text" class="px-2 py-0.5 rounded-full bg-gold-soft text-plum-deep font-semibold border border-gold/30">0d streak</span>
-          </div>
-          <div class="w-full sm:w-72 h-2.5 bg-blush rounded-full overflow-hidden border border-blush-border/60">
-            <div id="streak-shimmer-bar" class="h-full bg-gradient-to-r from-plum via-gold to-emeraldGlow shimmer-bar rounded-full transition-all duration-500" style="width: 6%;"></div>
-          </div>
-        </div>
+    <!-- Sticky Comeback & Proof Anchor Bar -->
+    <div class="comeback" id="comebackBar">
+      <div>
+        <strong>Gentle Restart Floor:</strong> Even if you step away, return with just
+        <em>45-min Ritual · 25-min Study · 5-min Walk · Meals · B12</em>.
+        <span class="muted" id="comebackStatus">Ready for Day 1.</span>
       </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- LEFT COLUMN -->
-        <div class="lg:col-span-7 space-y-4">
-
-          <!-- Habit Matrix Tiles -->
-          <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-blush-border shadow-sm no-print">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <h3 class="font-serif text-lg font-semibold text-plum">Daily Habit Matrix</h3>
-                <p id="habit-date-caption" class="text-xs text-charcoal/65">Tap any tile to snap emerald green + play chime.</p>
-              </div>
-              <span id="habit-count-badge" class="text-xs font-semibold text-emeraldGlow-deep bg-emeraldGlow-soft px-2.5 py-1 rounded-full">0 / 7</span>
-            </div>
-            <div id="habit-tiles-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-          </div>
-
-          <!-- Mandatory 45-Min Mindset & Manifestation Ritual Card -->
-          <div id="mindset-ritual-card" class="bg-cream rounded-2xl p-4 sm:p-5 border-2 border-gold/60 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold-soft text-plum-deep font-bold border border-gold/40 uppercase">Mandatory Daily</span>
-                  <h3 class="font-serif text-lg font-semibold text-plum">45-Min Mindset &amp; Manifestation Ritual</h3>
-                </div>
-                <p class="text-xs text-charcoal/70 mt-0.5">15m Meditation + 15m Goal/Gold Writing + 15m Visualization</p>
-              </div>
-              <div class="inline-flex rounded-xl bg-blush p-1 border border-blush-border shrink-0 no-print">
-                <button id="slot-morning-btn" onclick="setRitualSlot('morning')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">🌅 Morning (07:00)</button>
-                <button id="slot-night-btn" onclick="setRitualSlot('night')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition">🌙 Night (21:30)</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
-              <button onclick="selectRitualPhase(0)" id="ritual-phase-0" class="rounded-xl p-2.5 border text-left transition">
-                <div class="text-[11px] font-bold text-plum uppercase">1. Meditation</div>
-                <div class="text-xs text-charcoal/75">15 min calm breath</div>
-              </button>
-              <button onclick="selectRitualPhase(1)" id="ritual-phase-1" class="rounded-xl p-2.5 border text-left transition">
-                <div class="text-[11px] font-bold text-plum uppercase">2. Goal / Gold Writing</div>
-                <div class="text-xs text-charcoal/75">15 min clarity &amp; vision</div>
-              </button>
-              <button onclick="selectRitualPhase(2)" id="ritual-phase-2" class="rounded-xl p-2.5 border text-left transition">
-                <div class="text-[11px] font-bold text-plum uppercase">3. Visualization</div>
-                <div class="text-xs text-charcoal/75">15 min future self</div>
-              </button>
-            </div>
-
-            <div class="flex flex-col gap-3 p-3 rounded-xl bg-blush/60 border border-blush-border/80 mb-3">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="flex items-center gap-3">
-                  <span id="ritual-timer-display" class="font-mono text-2xl font-bold text-plum tabular-nums">15:00</span>
-                  <span id="ritual-phase-label" class="text-xs font-medium text-charcoal/80">Phase 1 of 3 &bull; Meditation</span>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 no-print">
-                  <button id="ritual-start-btn" onclick="toggleRitualTimer()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">▶ Start</button>
-                  <button onclick="resetRitualTimer()" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-blush-border bg-white text-plum">↺ Reset</button>
-                  <button id="ritual-complete-btn" onclick="markRitualComplete(event)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emeraldGlow text-white hover:bg-emeraldGlow-deep">✓ Mark 45m Done</button>
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-blush-border/60 no-print">
-                <span class="text-[11px] text-charcoal/70 font-medium">Audio Cues:</span>
-                <button onclick="playStartBell()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-gold/50 text-plum hover:bg-gold-soft">♪ Test Bell</button>
-                <button onclick="playKrishnaFlute()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-emeraldGlow/50 text-emeraldGlow-deep hover:bg-emeraldGlow-soft">🪈 Test Flute</button>
-                <span class="text-[10px] text-charcoal/60">Warm bell on Start &bull; Gentle twin bell on Pause/End &bull; Krishna bansuri on achievements</span>
-              </div>
-            </div>
-
-            <label for="ritual-journal-input" class="block text-xs font-semibold text-plum mb-1">Daily Ritual Journal (saved automatically)</label>
-            <textarea id="ritual-journal-input" rows="2" placeholder="Write today's gold goal, gratitude, or one scene from your future self..." class="w-full rounded-xl border border-blush-border bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-gold/50"></textarea>
-          </div>
-
-          <!-- Day Header & Timed Tasks -->
-          <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-blush-border shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h2 id="selected-day-title" class="font-serif text-xl sm:text-2xl font-semibold text-plum">Friday, 1 January 2027</h2>
-                  <span id="min-day-badge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-gold-soft text-plum-deep font-semibold border border-gold/40">Minimum Day</span>
-                </div>
-                <p id="selected-day-subtitle" class="text-xs text-charcoal/70 mt-0.5"></p>
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5 no-print">
-                <button onclick="openReconcileModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gold-soft text-plum-deep border border-gold/50 hover:bg-gold-light/50">⏱ Log Where Time Went</button>
-                <button onclick="rollUnfinishedForward()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-blush-card text-plum hover:bg-blush-border">↪ Roll Forward</button>
-                <button onclick="openTaskModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">+ Add Task</button>
-              </div>
-            </div>
-
-            <div class="mt-4 pt-3.5 border-t border-blush-border/70">
-              <div class="flex justify-between text-xs mb-1.5">
-                <span class="font-medium text-charcoal/80">Planned vs Completed Minutes</span>
-                <span id="today-minutes-label" class="font-semibold text-plum">0 / 0 min</span>
-              </div>
-              <div class="w-full h-2.5 bg-blush rounded-full overflow-hidden">
-                <div id="today-minutes-bar" class="h-full bg-gradient-to-r from-plum via-gold to-emeraldGlow transition-all duration-300 rounded-full" style="width: 0%;"></div>
-              </div>
-              <p id="min-day-note" class="hidden text-[11px] text-plum-deep mt-2 bg-gold-soft/70 px-3 py-1.5 rounded-lg border border-gold/30">
-                💛 Minimum Day: 45-min ritual, 25-min study, 5-min walk, regular meals, and B12 tablet. That counts as a win.
-              </p>
-            </div>
-          </div>
-
-          <div id="today-task-list" class="space-y-2.5"></div>
-
-          <!-- Daily Win -->
-          <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-blush-border shadow-sm">
-            <label for="daily-win-input" class="block text-sm font-semibold text-plum mb-1">One Daily Win &amp; Gentle Note</label>
-            <textarea id="daily-win-input" rows="2" placeholder="Today I showed up by..." class="w-full rounded-xl border border-blush-border bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-plum/30"></textarea>
-          </div>
-        </div>
-
-        <!-- RIGHT COLUMN -->
-        <div class="lg:col-span-5 space-y-5">
-
-          <!-- Weekly Score Ring -->
-          <div class="bg-cream rounded-2xl p-5 border border-blush-border shadow-sm">
-            <div class="flex items-start justify-between">
-              <div>
-                <h3 class="font-serif text-lg font-semibold text-plum">Weekly Score (20 Actions)</h3>
-                <p class="text-xs text-charcoal/70 mt-0.5">Target: <strong>85% (17/20)</strong> &bull; 12 study + 3 water + 5 walks</p>
-              </div>
-              <span id="target-status-pill" class="text-[11px] px-2.5 py-1 rounded-full bg-blush text-plum font-medium border border-blush-border">Building</span>
-            </div>
-            <div class="flex items-center gap-5 mt-4">
-              <div class="relative w-24 h-24 shrink-0">
-                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="40" fill="none" stroke="#F0D7E1" stroke-width="10" />
-                  <circle id="weekly-score-circle" cx="50" cy="50" r="40" fill="none" stroke="#16A34A" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="transition-all duration-500" />
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <span id="weekly-score-pct" class="text-lg font-bold text-plum leading-none">0%</span>
-                  <span id="weekly-score-frac" class="text-[11px] text-charcoal/65 mt-0.5">0/20</span>
-                </div>
-              </div>
-              <div class="flex-1 space-y-2.5 text-xs">
-                <div>
-                  <div class="flex justify-between mb-1"><span>Study Blocks</span><span id="score-study-label" class="font-semibold text-plum">0 / 12</span></div>
-                  <div class="w-full h-1.5 bg-blush rounded-full overflow-hidden"><div id="score-study-bar" class="h-full bg-plum rounded-full" style="width:0%"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between mb-1"><span>Water Sessions</span><span id="score-water-label" class="font-semibold text-plum">0 / 3</span></div>
-                  <div class="w-full h-1.5 bg-blush rounded-full overflow-hidden"><div id="score-water-bar" class="h-full bg-gold rounded-full" style="width:0%"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between mb-1"><span>Morning Walks</span><span id="score-walk-label" class="font-semibold text-plum">0 / 5</span></div>
-                  <div class="w-full h-1.5 bg-blush rounded-full overflow-hidden"><div id="score-walk-bar" class="h-full bg-emeraldGlow rounded-full" style="width:0%"></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Week Strip -->
-          <div class="bg-cream rounded-2xl p-5 border border-blush-border shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-serif text-lg font-semibold text-plum">This Week</h3>
-              <div class="flex items-center gap-1 no-print">
-                <button onclick="shiftWeek(-1)" class="w-7 h-7 rounded-lg border border-blush-border text-plum hover:bg-blush text-xs">‹</button>
-                <span id="week-range-label" class="text-xs font-semibold text-plum px-2">W1</span>
-                <button onclick="shiftWeek(1)" class="w-7 h-7 rounded-lg border border-blush-border text-plum hover:bg-blush text-xs">›</button>
-              </div>
-            </div>
-            <div id="week-strip" class="grid grid-cols-7 gap-1.5"></div>
-          </div>
-
-          <!-- Daily Time Audit & Download Card -->
-          <div class="bg-cream rounded-2xl p-5 border border-blush-border shadow-sm space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-serif text-lg font-semibold text-plum">Daily Time Audit</h3>
-              <button onclick="openReconcileModal()" class="text-[11px] font-semibold text-plum underline no-print">+ Log Time</button>
-            </div>
-            <div id="daily-audit-summary" class="grid grid-cols-2 gap-2 text-xs"></div>
-            <div id="daily-reconcile-list" class="space-y-1.5 text-xs max-h-40 overflow-y-auto"></div>
-            <div class="flex gap-2 pt-2 border-t border-blush-border/70 no-print">
-              <button onclick="downloadDailyReport('txt')" class="flex-1 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">⬇ Daily (.txt)</button>
-              <button onclick="downloadDailyReport('csv')" class="flex-1 py-1.5 rounded-xl text-xs font-semibold border border-plum text-plum bg-white hover:bg-blush">⬇ Daily (.csv)</button>
-            </div>
-          </div>
-
-          <!-- Category Minutes -->
-          <div class="bg-cream rounded-2xl p-5 border border-blush-border shadow-sm">
-            <h3 class="font-serif text-lg font-semibold text-plum mb-3">Minutes by Category (Today)</h3>
-            <div id="category-chart" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
-          </div>
-        </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-gold" onclick="jumpToToday()">Restart Today</button>
+        <button onclick="openBackupModal()">Backup / .ics</button>
+        <button onclick="openWorkflowModal()">GitHub Actions</button>
       </div>
-    </section>
-
-    <!-- ==================== TAB 2: 12-WEEK TIMELINE (W1–W12) ==================== -->
-    <section id="tab-timeline" class="tab-panel hidden anim-fade">
-      <div class="bg-cream rounded-2xl p-5 sm:p-6 border border-blush-border shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 class="font-serif text-2xl font-semibold text-plum">12-Week Year Timeline (W1–W12)</h2>
-            <p class="text-xs sm:text-sm text-charcoal/70">
-              W1–W3 RRB JE CBT 2 Electronics (1–19 Jan) &bull; W4–W6 GATE CSE (20 Jan–6 Feb) &amp; Roboflow Reset &bull; W7–W9 Water &amp; Local Photos &bull; W10–W12 Demo, 3 Testers, 9 Answers, Policy Brief &amp; 25 Mar Review.
-            </p>
-          </div>
-          <span class="text-xs px-3 py-1 rounded-full bg-gold-soft text-plum-deep border border-gold/40 font-semibold self-start">All 12 weeks visible</span>
-        </div>
-        <div id="timeline-weeks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: WEEKLY REPORT ==================== -->
-    <section id="tab-report" class="tab-panel hidden anim-fade space-y-5">
-      <div class="bg-cream rounded-2xl p-5 sm:p-6 border border-blush-border shadow-sm space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 id="report-week-title" class="font-serif text-2xl font-semibold text-plum">Weekly Report — Week 1</h2>
-            <p class="text-xs text-charcoal/70">Aggregated time buckets, productivity %, streaks, journal highlights &amp; Sunday review.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 no-print">
-            <select id="report-week-select" onchange="renderWeeklyReport()" class="rounded-xl border border-blush-border px-3 py-1.5 text-xs font-semibold text-plum bg-white"></select>
-            <button onclick="downloadWeeklyReport('txt')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">⬇ Weekly (.txt)</button>
-            <button onclick="downloadWeeklyReport('csv')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-plum text-plum bg-white hover:bg-blush">⬇ Weekly (.csv)</button>
-            <button onclick="openSundayReview()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gold text-white hover:bg-plum-light">✨ Sunday Review</button>
-          </div>
-        </div>
-
-        <div id="report-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="rounded-2xl border border-blush-border bg-white p-4">
-            <h3 class="font-serif text-base font-semibold text-plum mb-2.5">Reconciled "Where Time Went" Buckets</h3>
-            <div id="report-reconcile-bars" class="space-y-2 text-xs"></div>
-          </div>
-          <div class="rounded-2xl border border-blush-border bg-white p-4">
-            <h3 class="font-serif text-base font-semibold text-plum mb-2.5">Daily Wins &amp; Ritual Journal Highlights</h3>
-            <div id="report-highlights" class="space-y-2 text-xs max-h-64 overflow-y-auto"></div>
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-gold/50 bg-gold-soft/50 p-4">
-          <h3 class="font-serif text-base font-semibold text-plum mb-1">Sunday Review — Change One Thing</h3>
-          <p id="report-sunday-note" class="text-xs text-charcoal/80">No review saved for this week yet. Click "Sunday Review" to log one gentle adjustment.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: PREP VAULT ==================== -->
-    <section id="tab-vault" class="tab-panel hidden anim-fade space-y-5">
-      <div class="bg-cream rounded-2xl p-5 sm:p-6 border border-blush-border shadow-sm space-y-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <h2 class="font-serif text-2xl font-semibold text-plum">Prep Vault &amp; Watch-Later Log</h2>
-            <p class="text-xs text-charcoal/70">Prioritized: <strong>1. RRB JE CBT 2 Electronics</strong> (Ch. 1–10 + non-tech + 457 Qs book notes) → <strong>2. GATE CSE</strong> (overlap first).</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 no-print">
-            <button id="vault-track-cbt2" onclick="setVaultTrack('cbt2')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-plum text-white">1. RRB JE CBT 2 Electronics</button>
-            <button id="vault-track-gate" onclick="setVaultTrack('gate')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-blush-border text-plum bg-white">2. GATE CSE</button>
-          </div>
-        </div>
-
-        <form onsubmit="addVaultItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3.5 rounded-2xl bg-blush/50 border border-blush-border no-print">
-          <input id="vault-title" type="text" required placeholder="Resource title (e.g., Ch. 3 FM/PM YouTube lecture)" class="sm:col-span-4 rounded-xl border border-blush-border bg-white px-3 py-2 text-xs">
-          <input id="vault-url" type="url" placeholder="https://youtube.com/... or PDF link" class="sm:col-span-3 rounded-xl border border-blush-border bg-white px-3 py-2 text-xs">
-          <select id="vault-type" class="sm:col-span-2 rounded-xl border border-blush-border bg-white px-2.5 py-2 text-xs">
-            <option value="Book/Notes">Book/Notes</option>
-            <option value="YouTube">YouTube</option>
-            <option value="PDF">PDF</option>
-            <option value="Mock/PYQ">Mock/PYQ</option>
-          </select>
-          <input id="vault-notes" type="text" placeholder="Short note..." class="sm:col-span-2 rounded-xl border border-blush-border bg-white px-2.5 py-2 text-xs">
-          <button type="submit" class="sm:col-span-1 rounded-xl bg-plum text-white text-xs font-semibold py-2 hover:bg-plum-light">+ Add</button>
-        </form>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div id="vault-items-list" class="lg:col-span-8 space-y-2.5"></div>
-          <div class="lg:col-span-4 rounded-2xl border border-blush-border bg-white p-4">
-            <h3 class="font-serif text-base font-semibold text-plum mb-2">Watch-Later / Completed Log</h3>
-            <div id="vault-watch-log" class="space-y-2 text-xs max-h-96 overflow-y-auto"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 5: 9×9 MANDALA LIBRARY ==================== -->
-    <section id="tab-mandala" class="tab-panel hidden anim-fade space-y-5">
-      <div class="bg-cream rounded-2xl p-5 sm:p-6 border border-blush-border shadow-sm">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="font-serif text-2xl font-semibold text-plum">9×9 Mandala Library</h2>
-            <p class="text-xs text-charcoal/70">A calm menu—never a daily quota. Pick up to 3 small boxes and click <strong>+ Today</strong>.</p>
-          </div>
-          <input id="mandala-search" type="text" placeholder="Search 8×8 menus..." oninput="renderMandalaSubgrid()" class="px-3.5 py-1.5 rounded-xl border border-blush-border bg-white text-xs sm:text-sm w-56">
-        </div>
-        <div id="mandala-main-grid" class="grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto mb-6"></div>
-        <div class="pt-4 border-t border-blush-border">
-          <h3 id="mandala-active-title" class="font-serif text-xl font-semibold text-plum mb-3">EXAMS — 8×8 Menu</h3>
-          <div id="mandala-subgrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 6: TIASY LABS & LINKS HUB ==================== -->
-    <section id="tab-tiasy" class="tab-panel hidden anim-fade">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-cream rounded-2xl p-6 border border-blush-border shadow-sm space-y-5">
-          <div class="flex items-center justify-between">
-            <h2 class="font-serif text-2xl font-semibold text-plum">TIASY Labs Hub</h2>
-            <span class="text-xs px-2.5 py-1 rounded-full bg-gold-soft text-plum-deep font-semibold border border-gold/30">1 hr / week cap</span>
-          </div>
-          <div class="space-y-4 text-sm">
-            <div>
-              <div class="flex justify-between mb-1"><span>Outbound Clicks</span><span><input id="tiasy-clicks" type="number" min="0" onchange="updateTiasy('clicks', this.value)" class="w-16 text-right border border-blush-border rounded px-1.5 py-0.5 text-xs font-semibold bg-white"> / 200</span></div>
-              <div class="w-full h-2.5 bg-blush rounded-full overflow-hidden"><div id="tiasy-clicks-bar" class="h-full bg-plum rounded-full"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span>Free Downloads</span><span><input id="tiasy-downloads" type="number" min="0" onchange="updateTiasy('downloads', this.value)" class="w-16 text-right border border-blush-border rounded px-1.5 py-0.5 text-xs font-semibold bg-white"> / 20</span></div>
-              <div class="w-full h-2.5 bg-blush rounded-full overflow-hidden"><div id="tiasy-downloads-bar" class="h-full bg-gold rounded-full"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span>Paid Sales (~$3 Kids Puzzle Pack)</span><span><input id="tiasy-sales" type="number" min="0" onchange="updateTiasy('sales', this.value)" class="w-16 text-right border border-blush-border rounded px-1.5 py-0.5 text-xs font-semibold bg-white"> / 3</span></div>
-              <div class="w-full h-2.5 bg-blush rounded-full overflow-hidden"><div id="tiasy-sales-bar" class="h-full bg-emeraldGlow rounded-full"></div></div>
-            </div>
-          </div>
-          <div class="pt-4 border-t border-blush-border">
-            <h3 class="font-serif text-lg font-semibold text-plum mb-2">$3 Kids Puzzle Pack Checklist</h3>
-            <div id="puzzle-checklist" class="space-y-2"></div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-cream rounded-2xl p-6 border border-blush-border shadow-sm space-y-2.5">
-          <h3 class="font-serif text-lg font-semibold text-plum mb-2">Profiles &amp; Key Links</h3>
-          <a href="https://tiasylabs.gumroad.com/" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-blush-border bg-white hover:bg-blush text-sm font-semibold text-plum">Gumroad — TIASY Labs ↗</a>
-          <a href="https://in.pinterest.com/tiasylabs/" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-blush-border bg-white hover:bg-blush text-sm font-semibold text-plum">Pinterest — TIASY Labs ↗</a>
-          <a href="https://www.linkedin.com/in/stutichaurasia238/" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-blush-border bg-white hover:bg-blush text-sm font-semibold text-plum">LinkedIn — Stuti Chaurasia ↗</a>
-          <a href="https://github.com/stutichaurasia238" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-blush-border bg-white hover:bg-blush text-sm font-semibold text-plum">GitHub — stutichaurasia238 ↗</a>
-          <a href="https://worldskillsindia.co.in/downloads.php" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-gold/40 bg-gold-soft/70 hover:bg-gold-soft text-sm font-semibold text-plum-deep">WorldSkills India Downloads ↗</a>
-          <a href="tel:14416" class="block p-3 rounded-xl border border-emeraldGlow/40 bg-emeraldGlow-soft text-sm font-semibold text-emeraldGlow-deep">Tele-MANAS Support — 14416 📞</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== MODALS ==================== -->
-  <!-- Add/Edit Task Modal -->
-  <div id="task-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/40 p-4 no-print">
-    <div class="bg-cream rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-xl border border-blush-border anim-fade">
-      <div class="flex items-center justify-between mb-4">
-        <h3 id="task-modal-title" class="font-serif text-xl font-semibold text-plum">Add Task</h3>
-        <button onclick="closeModal('task-modal')" class="w-8 h-8 rounded-full hover:bg-blush text-plum">✕</button>
-      </div>
-      <form onsubmit="saveTaskFromModal(event)" class="space-y-3 text-sm">
-        <input type="hidden" id="task-id">
-        <div class="grid grid-cols-3 gap-2.5">
-          <div><label class="text-xs font-medium">Time</label><input id="task-time" type="time" required class="w-full rounded-xl border border-blush-border px-2.5 py-2 text-xs bg-white"></div>
-          <div><label class="text-xs font-medium">Minutes</label><input id="task-minutes" type="number" min="5" max="360" required class="w-full rounded-xl border border-blush-border px-2.5 py-2 text-xs bg-white"></div>
-          <div><label class="text-xs font-medium">Deadline</label><input id="task-deadline" type="date" class="w-full rounded-xl border border-blush-border px-2 py-2 text-xs bg-white"></div>
-        </div>
-        <div><label class="text-xs font-medium">Title</label><input id="task-title" type="text" required class="w-full rounded-xl border border-blush-border px-3 py-2 text-sm bg-white"></div>
-        <div class="grid grid-cols-2 gap-3">
-          <div><label class="text-xs font-medium">Category</label><select id="task-category" class="w-full rounded-xl border border-blush-border px-3 py-2 text-xs bg-white"></select></div>
-          <label class="flex items-end pb-2 gap-2 text-xs font-medium text-plum"><input id="task-minday" type="checkbox"> Minimum Day</label>
-        </div>
-        <div class="pt-2 border-t border-blush-border/70">
-          <div class="flex justify-between mb-1.5"><span class="text-xs font-medium">Links</span><button type="button" onclick="addLinkRow()" class="text-xs font-semibold text-plum">+ Add Link</button></div>
-          <div id="task-links-container" class="space-y-2"></div>
-        </div>
-        <div class="flex justify-end gap-2 pt-3">
-          <button type="button" onclick="closeModal('task-modal')" class="px-4 py-2 rounded-xl text-xs border border-blush-border bg-white">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-plum text-white">Save Task</button>
-        </div>
-      </form>
     </div>
-  </div>
 
-  <!-- Reconciliation ("Where Did My Time Go?") Modal -->
-  <div id="reconcile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/40 p-4 no-print">
-    <div class="bg-cream rounded-2xl w-full max-w-md p-6 shadow-xl border border-blush-border anim-fade">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="font-serif text-xl font-semibold text-plum">Where Did My Time Go?</h3>
-        <button onclick="closeModal('reconcile-modal')" class="w-8 h-8 rounded-full hover:bg-blush text-plum">✕</button>
-      </div>
-      <p class="text-xs text-charcoal/70 mb-4">No shame—just honest data so you can adjust gently tomorrow.</p>
-      <form onsubmit="saveReconcileEntry(event)" class="space-y-3 text-xs">
+    <div class="anchor-strip">
+      <span class="chip gold">RRB JE CBT 2 Electronics (~19 Jan)</span>
+      <span class="chip">GATE CSE (6 Feb)</span>
+      <span class="chip">Teach For India (May 2027)</span>
+      <span class="chip">WorldSkills Aichi (2028)</span>
+      <span class="chip green">“Solve real problems with proof.”</span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs no-print">
+      <button class="tab-btn active" data-tab="today" onclick="switchTab('today')">Today & Ritual</button>
+      <button class="tab-btn" data-tab="matrix" onclick="switchTab('matrix')">84-Day Glow Matrix</button>
+      <button class="tab-btn" data-tab="timeline" onclick="switchTab('timeline')">W1–W12 Timeline</button>
+      <button class="tab-btn" data-tab="vault" onclick="switchTab('vault')">Prep Vault</button>
+      <button class="tab-btn" data-tab="report" onclick="switchTab('report')">Weekly Report</button>
+      <button class="tab-btn" data-tab="mandala" onclick="switchTab('mandala')">9×9 & TIASY Labs</button>
+    </div>
+
+    <!-- TAB 1: TODAY & RITUAL -->
+    <div id="tab-today" class="panel active">
+      <div class="grid-2">
+        <!-- Left: Daily Schedule & Reconciliation -->
         <div>
-          <label class="block font-semibold text-plum mb-1">Actual Bucket</label>
-          <select id="rec-bucket" class="w-full rounded-xl border border-blush-border bg-white px-3 py-2 text-xs">
-            <option value="Exam Pivot">Exam Pivot</option>
-            <option value="B12/Fatigue">B12/Fatigue</option>
-            <option value="Rest/Recovery">Rest/Recovery</option>
-            <option value="Admin/Life">Admin/Life</option>
-            <option value="Distraction/Scroll">Distraction/Scroll</option>
-            <option value="Other">Other</option>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="todayHeading">Today’s Plan</h2>
+                <div class="muted" id="todaySub">Week 1 · CBT 2 Electronics Sprint</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input type="date" id="datePicker" min="2027-01-01" max="2027-03-25" style="width:auto;" onchange="selectDate(this.value)" />
+              </div>
+            </div>
+
+            <div class="progress-track"><div class="progress-fill" id="dayProgressFill" style="width:0%"></div></div>
+            <div class="muted" id="dayScoreText" style="margin-bottom:12px;">0 / 0 blocks completed</div>
+
+            <div id="taskList"></div>
+
+            <!-- Quick Add Task + Voice / Gemini Handoff -->
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+              <input type="text" id="newTaskInput" placeholder="Add a custom block or task..." style="flex:1;min-width:180px;" />
+              <input type="number" id="newTaskMins" value="30" min="5" max="240" style="width:74px;" title="Minutes" />
+              <button class="btn-primary" onclick="addTask()">+ Add</button>
+              <button onclick="startVoiceInput()" id="voiceBtn" title="Browser speech-to-text">🎤 Voice</button>
+              <button onclick="copyGeminiTaskPrompt()" title="Copy prompt for Gemini Tasks">Copy for Gemini</button>
+            </div>
+            <div class="muted" id="voiceStatus" style="margin-top:6px;">
+              Voice uses browser speech recognition (Chrome/Edge). Use “Copy for Gemini” for Gemini Tasks handoff.
+            </div>
+          </div>
+
+          <!-- End-of-Day "Where Did My Time Go?" Reconciliation -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Where Did My Time Go?</h2>
+              <span class="chip">End-of-Day Audit</span>
+            </div>
+            <p class="muted" style="margin-top:0;">Log any unticked time so your daily & weekly reports show where your hours actually went.</p>
+            <div style="display:grid;grid-template-columns:1fr 90px 1fr;gap:8px;margin-bottom:8px;">
+              <select id="reconBucket">
+                <option value="Exam Pivot">Exam Pivot</option>
+                <option value="B12 / Fatigue">B12 / Fatigue</option>
+                <option value="Rest / Recovery">Rest / Recovery</option>
+                <option value="Admin / Life">Admin / Life</option>
+                <option value="Distraction / Scroll">Distraction / Scroll</option>
+                <option value="Other">Other</option>
+              </select>
+              <input type="number" id="reconMins" value="30" min="5" max="600" placeholder="Min" />
+              <input type="text" id="reconNote" placeholder="Short note (optional)" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <button class="btn-primary" onclick="addReconciliation()">+ Log Time</button>
+              <button onclick="downloadDailyReport('txt')">Download Day (.txt)</button>
+              <button onclick="downloadDailyReport('csv')">Download Day (.csv)</button>
+              <button onclick="window.print()">Print Day</button>
+            </div>
+            <div id="reconList"></div>
+          </div>
+        </div>
+
+        <!-- Right: Mandatory 45-Min Mindset & Manifestation Ritual -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2>45-Min Mindset Ritual</h2>
+              <select id="ritualSlot" style="width:auto;" onchange="saveRitualSlot(this.value)">
+                <option value="Morning (07:00)">Morning (07:00)</option>
+                <option value="Night (21:30)">Night (21:30)</option>
+              </select>
+            </div>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <button class="btn-primary" onclick="setTimerPhase('Meditation', 15)">15m Meditation</button>
+              <button onclick="setTimerPhase('Goal & Gold Writing', 15)">15m Writing</button>
+              <button onclick="setTimerPhase('Visualization', 15)">15m Visuals</button>
+            </div>
+
+            <div class="muted" id="timerPhaseLabel" style="text-align:center;">Current Phase: Meditation (15 min)</div>
+            <div class="timer-display" id="timerDisplay">15:00</div>
+
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn-green" onclick="startTimer()">▶ Start</button>
+              <button onclick="pauseTimer()">⏸ Pause / Soft Cue</button>
+              <button onclick="resetTimer()">↺ Reset</button>
+            </div>
+
+            <!-- Ear-Friendly Audio Bar -->
+            <div class="audio-bar">
+              <button onclick="toggleMute()" id="muteBtn">🔔 Sound On</button>
+              <label style="display:inline-flex;align-items:center;gap:6px;">
+                Softness:
+                <input type="range" id="volSlider" min="0.05" max="0.6" step="0.05" value="0.22" oninput="setVolume(this.value)" />
+              </label>
+              <button onclick="playWarmStartChime()">♪ Test Warm Chime</button>
+              <button onclick="playKrishnaFlute()">🪈 Test Flute</button>
+            </div>
+
+            <label class="muted" style="display:block;margin-top:10px;margin-bottom:4px;">Daily Ritual Journal & Proof Note</label>
+            <textarea id="ritualJournal" placeholder="Write today's calm focus, 3 wins, or what you're releasing..." oninput="saveJournal(this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: COMPACT 84-DAY GLOW MATRIX -->
+    <div id="tab-matrix" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>84-Day Dopamine Glow Matrix</h2>
+            <div class="muted">12 weeks (1 Jan – 25 Mar 2027) · Click any compact cube to inspect or edit that day.</div>
+          </div>
+          <span class="chip green" id="matrixStreakBadge">Current Streak: 0 days</span>
+        </div>
+
+        <div class="glow-grid" id="glowGrid"></div>
+
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted);align-items:center;">
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F4ECEF;border:1px solid #E5D4DC;vertical-align:middle;"></span> Not started</span>
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#F5E1B8;vertical-align:middle;"></span> 1–49%</span>
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#B8E6C6;vertical-align:middle;"></span> 50–84%</span>
+          <span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#16A34A;vertical-align:middle;"></span> 85%+ Glow</span>
+        </div>
+
+        <div id="matrixInspector" style="margin-top:16px;padding:12px;border-radius:12px;background:#FDF6F8;border:1px solid var(--blush-line);"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: W1–W12 TIMELINE -->
+    <div id="tab-timeline" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>12-Week Year Timeline (W1–W12)</h2>
+            <div class="muted">Every week’s concrete targets in one place. Click “Load Week into Today” to pull its anchors into your active date.</div>
+          </div>
+        </div>
+        <div id="timelineContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PREP VAULT -->
+    <div id="tab-vault" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Prep Vault & Watch-Later Log</h2>
+            <div class="muted">Priority order: RRB JE CBT 2 Electronics (1–19 Jan) → GATE CSE (20 Jan–6 Feb) → Water Tech</div>
+          </div>
+          <select id="vaultFilter" style="width:auto;" onchange="renderVault()">
+            <option value="ALL">All Tracks</option>
+            <option value="RRB JE CBT 2 Electronics">RRB JE CBT 2 Electronics</option>
+            <option value="GATE CSE">GATE CSE</option>
+            <option value="Water Tech">Water Tech</option>
           </select>
         </div>
-        <div>
-          <label class="block font-semibold text-plum mb-1">Actual Minutes</label>
-          <input id="rec-minutes" type="number" min="5" max="720" value="30" required class="w-full rounded-xl border border-blush-border bg-white px-3 py-2 text-xs">
+
+        <div style="display:grid;grid-template-columns:1.2fr 0.9fr 1.2fr 0.7fr auto;gap:8px;margin-bottom:14px;">
+          <input type="text" id="vTitle" placeholder="Resource title / chapter" />
+          <select id="vTrack">
+            <option value="RRB JE CBT 2 Electronics">RRB JE CBT 2 Electronics</option>
+            <option value="GATE CSE">GATE CSE</option>
+            <option value="Water Tech">Water Tech</option>
+          </select>
+          <input type="url" id="vUrl" placeholder="https://youtube.com/... or PDF link" />
+          <select id="vStatus">
+            <option value="To Watch">To Watch</option>
+            <option value="Watching">Watching</option>
+            <option value="Done">Done</option>
+          </select>
+          <button class="btn-primary" onclick="addVaultItem()">+ Save</button>
         </div>
-        <div>
-          <label class="block font-semibold text-plum mb-1">Note (optional)</label>
-          <input id="rec-note" type="text" placeholder="e.g., Needed an afternoon nap due to low energy" class="w-full rounded-xl border border-blush-border bg-white px-3 py-2 text-xs">
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Track</th><th>Resource / Chapter</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="vaultTableBody"></tbody>
+          </table>
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('reconcile-modal')" class="px-3.5 py-2 rounded-xl border border-blush-border bg-white">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl font-semibold bg-plum text-white">Save Entry</button>
+      </div>
+    </div>
+
+    <!-- TAB 5: WEEKLY REPORT -->
+    <div id="tab-report" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Weekly Report</h2>
+            <div class="muted">Aggregated score vs. your 85% target, minutes completed, and reconciled time buckets.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="reportWeekSelect" style="width:auto;" onchange="renderWeeklyReport()"></select>
+            <button onclick="downloadWeeklyReport('csv')">Download CSV</button>
+            <button onclick="downloadWeeklyReport('txt')">Download TXT</button>
+            <button onclick="window.print()">Print Week</button>
+          </div>
         </div>
-      </form>
+        <div id="weeklyReportBody"></div>
+      </div>
+    </div>
+
+    <!-- TAB 6: 9×9 MANDALA & TIASY LABS -->
+    <div id="tab-mandala" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>9×9 Mandala Anchors</h2>
+          <p class="muted">Center: <strong>Solve real problems with proof.</strong></p>
+          <ul style="font-size:13.5px;padding-left:18px;margin:0;">
+            <li><strong>Exam Proof:</strong> RRB JE CBT 2 Electronics (~19 Jan) → GATE CSE (6 Feb)</li>
+            <li><strong>Water Tech:</strong> Roboflow dataset (13,611 images), RF-DETR Base demo, policy brief</li>
+            <li><strong>Leadership:</strong> Teach For India (May 2027), WorldSkills Aichi (2028)</li>
+            <li><strong>Health Floor:</strong> 7:00 AM wake, 45-min ritual, B12, meals, 5 walks/week</li>
+            <li><strong>Writing & Voice:</strong> 9 written answers, LinkedIn learning/AI-art stories</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>TIASY Labs Hub (1 hr/week cap until 19 Jan)</h2>
+          <p class="muted">Keep digital studio targets calm until CBT 2 clears.</p>
+          <ul style="font-size:13.5px;padding-left:18px;margin:0;">
+            <li>Storefront: <strong>tiasylabs.gumroad.com</strong></li>
+            <li>Quarter targets: 200 outbound clicks · 20 free downloads · 3 sales</li>
+            <li>Impact rule: 10% of earnings supports children’s education</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Gemini Task Handoff Modal -->
-  <div id="gemini-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/40 p-4 no-print">
-    <div class="bg-cream rounded-2xl w-full max-w-xl p-6 shadow-xl border border-blush-border anim-fade space-y-3">
-      <div class="flex justify-between items-center">
-        <h3 class="font-serif text-xl font-semibold text-plum">Gemini Tasks Handoff</h3>
-        <button onclick="closeModal('gemini-modal')" class="w-8 h-8 rounded-full hover:bg-blush text-plum">✕</button>
+  <!-- Floating Proof Toast -->
+  <div class="proof-toast" id="proofToast">+1 Proof logged</div>
+
+  <!-- Backup / .ics Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal">
+      <div class="card-header">
+        <h2>Backup, Restore & Calendar (.ics)</h2>
+        <button onclick="closeModal('backupModal')">Close</button>
       </div>
-      <p class="text-xs text-charcoal/75">
-        Copy this ready-to-paste prompt (built from your latest voice dictation or active date) and open Gemini to schedule it as a Task.
-      </p>
-      <textarea id="gemini-handoff-text" rows="5" class="w-full rounded-xl border border-blush-border bg-white p-3 text-xs font-mono"></textarea>
-      <div class="flex flex-wrap justify-between items-center gap-2">
-        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-plum text-plum bg-white hover:bg-blush">Open Gemini ↗</a>
-        <button onclick="copyGeminiHandoff()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">Copy Prompt</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <button class="btn-primary" onclick="exportJSON()">Export JSON Backup</button>
+        <button class="btn-gold" onclick="exportICS()">Export .ics (with VALARM)</button>
       </div>
+      <label class="muted">Paste JSON backup here to restore:</label>
+      <textarea id="restoreInput" placeholder='{"days":{...}}'></textarea>
+      <button class="btn-green" style="margin-top:8px;" onclick="importJSON()">Restore Backup</button>
     </div>
   </div>
 
-  <!-- Sunday Review Modal -->
-  <div id="sunday-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/40 p-4 no-print">
-    <div class="bg-cream rounded-2xl w-full max-w-lg p-6 shadow-xl border border-blush-border anim-fade">
-      <div class="flex justify-between items-center mb-3">
-        <h3 class="font-serif text-xl font-semibold text-plum">Sunday Review — Change One Thing</h3>
-        <button onclick="closeModal('sunday-modal')" class="w-8 h-8 rounded-full hover:bg-blush text-plum">✕</button>
+  <!-- GitHub Actions Workflow Modal -->
+  <div class="modal-backdrop" id="workflowModal">
+    <div class="modal">
+      <div class="card-header">
+        <h2>GitHub Actions Workflow</h2>
+        <button onclick="closeModal('workflowModal')">Close</button>
       </div>
-      <div class="space-y-3 text-xs">
-        <div><label class="font-semibold text-plum block mb-1">What went well?</label><textarea id="sr-well" rows="2" class="w-full rounded-xl border border-blush-border bg-white p-2.5"></textarea></div>
-        <div><label class="font-semibold text-plum block mb-1">What felt heavy?</label><textarea id="sr-heavy" rows="2" class="w-full rounded-xl border border-blush-border bg-white p-2.5"></textarea></div>
-        <div><label class="font-semibold text-plum block mb-1">One small thing I will change next week</label><textarea id="sr-change" rows="2" class="w-full rounded-xl border border-blush-border bg-white p-2.5"></textarea></div>
-      </div>
-      <div class="flex justify-end gap-2 mt-4">
-        <button onclick="closeModal('sunday-modal')" class="px-3.5 py-2 rounded-xl text-xs border border-blush-border bg-white">Close</button>
-        <button onclick="saveSundayReview()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-plum text-white">Save Review</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- GitHub Actions Modal -->
-  <div id="deploy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/40 p-4 no-print">
-    <div class="bg-cream rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-xl border border-blush-border anim-fade">
-      <div class="flex justify-between items-center mb-3">
-        <h3 class="font-serif text-xl font-semibold text-plum">GitHub Actions (.github/workflows/deploy-planner.yml)</h3>
-        <button onclick="closeModal('deploy-modal')" class="w-8 h-8 rounded-full hover:bg-blush text-plum">✕</button>
-      </div>
-      <pre id="workflow-code" class="bg-plum-deep text-gold-soft text-[11px] p-4 rounded-xl overflow-x-auto leading-relaxed">name: Deploy 12-Week Planner to GitHub Pages
+      <p class="muted">Save at <code>.github/workflows/deploy-planner.yml</code> in <code>stutichaurasia238/12-week-planner</code>.</p>
+      <pre>name: Deploy 12-Week Planner to GitHub Pages
 on:
   push:
     branches: ["main"]
@@ -782,9 +741,6 @@ permissions:
   contents: read
   pages: write
   id-token: write
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
 jobs:
   deploy:
     environment:
@@ -799,863 +755,545 @@ jobs:
           path: "."
       - id: deployment
         uses: actions/deploy-pages@v4</pre>
-      <div class="flex justify-between items-center mt-4">
-        <span class="text-[11px] text-charcoal/65">Repo: stutichaurasia238/12-week-planner</span>
-        <button onclick="copyWorkflow()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-plum text-white hover:bg-plum-light">Copy YAML</button>
-      </div>
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    const STORAGE_KEY = 'tiasy_12week_planner_full_v3';
-    const START_DATE = new Date('2027-01-01T00:00:00');
-    const CATEGORIES = ['Exams', 'Reading', 'Water', 'Job Search', 'Resources', 'Product Building', 'Marketing', 'Sales', 'LinkedIn', 'Networking', 'Health', 'Voice', 'Planning', 'Evaluation'];
-    const CATEGORY_COLORS = {
-      'Exams': '#4A2344', 'Reading': '#64325C', 'Water': '#0F766E', 'Job Search': '#854E7C',
-      'Resources': '#9D6B9F', 'Product Building': '#C99A3B', 'Marketing': '#D97706', 'Sales': '#B45309',
-      'LinkedIn': '#5B21B6', 'Networking': '#7C3AED', 'Health': '#16A34A', 'Voice': '#DB2777',
-      'Planning': '#2E132A', 'Evaluation': '#6B7280'
-    };
-    const HABIT_DEFS = [
-      { key: 'mindset45', label: 'Mindset 45m', icon: '🧘‍♀️' },
-      { key: 'walk', label: 'Walk', icon: '🚶‍♀️' },
-      { key: 'study1', label: 'Deep Study 1', icon: '📘' },
-      { key: 'study2', label: 'Deep Study 2', icon: '📗' },
-      { key: 'b12', label: 'B12 + Meals', icon: '💊' },
-      { key: 'water', label: 'Water 20m', icon: '💧' },
-      { key: 'voice', label: 'Voice/Outing', icon: '🎙️' }
-    ];
-    const ROTATING_FOCUS = {
-      0: { label: 'Weekly Planning & Review', cat: 'Planning', min: 45 },
-      1: { label: 'Job Search & Applications', cat: 'Job Search', min: 45 },
-      2: { label: 'Water Project / Roboflow', cat: 'Water', min: 45 },
-      3: { label: 'Camera / Voice Practice', cat: 'Voice', min: 30 },
-      4: { label: 'LinkedIn Post & Networking', cat: 'LinkedIn', min: 45 },
-      5: { label: 'Writing / Policy Brief', cat: 'Reading', min: 45 },
-      6: { label: 'TIASY Labs (1 hr max)', cat: 'Product Building', min: 60 }
-    };
+    const START_DATE = "2027-01-01";
+    const TOTAL_DAYS = 84;
+    const STORAGE_KEY = "tiasy_12wk_planner_v2";
 
-    const WEEKS_12_PLAN = [
-      { w: 1, range: '1–3 Jan', phase: 'CBT 2 Electronics', tasks: ['Baseline timed check & formula sheet', 'Ch. 1 Devices/Circuits + Ch. 2 Digital', 'Log misses for 2-day retry'] },
-      { w: 2, range: '4–10 Jan', phase: 'CBT 2 Electronics', tasks: ['Ch. 3–6 (Comm, Meas, uP/uC, Materials)', 'Verify RRB city slip; 20m/day water cap', '5 walks + 45m daily ritual'] },
-      { w: 3, range: '11–17 Jan', phase: 'CBT 2 Electronics', tasks: ['Ch. 7–10 + Physics/Chem/Env/CA top-ups', '3–4 timed 150-Q mocks & mistake log', 'Download e-call letter & check ID'] },
-      { w: 4, range: '18–24 Jan', phase: 'Cutoff & GATE Bridge', tasks: ['Sit CBT 2 (~19 Jan) & 20 Jan recovery', 'Overlap warmup: Digital, C, Networks', 'Confirm GATE admit card & travel'] },
-      { w: 5, range: '25–31 Jan', phase: 'GATE CSE Sprint', tasks: ['DSA, OS, DBMS, COA, TOC/Compiler blocks', 'Past-paper sets & error notebook', 'TIASY Labs 1 hr cap'] },
-      { w: 6, range: '1–11 Feb', phase: 'GATE & Roboflow Reset', tasks: ['Sit GATE CSE (6 Feb) + rest day', 'Secure & back up Roboflow (13,611 imgs)', 'Verify iOS QR preview'] },
-      { w: 7, range: '12–18 Feb', phase: 'Water Foundations', tasks: ['WorldSkills syllabus & age rule check', 'Pumps, valves, P&ID + local photos', '3 written answers draft'] },
-      { w: 8, range: '19–25 Feb', phase: 'Water & Data', tasks: ['Controls, sensors, treatment stages', 'Label rules & relabel new images', 'LinkedIn learning post'] },
-      { w: 9, range: '26 Feb–4 Mar', phase: 'Baseline Model', tasks: ['Bajaj lab recall & jar/pH/turbidity', 'Baseline model check & error classes', '3 written answers draft'] },
-      { w: 10, range: '5–11 Mar', phase: 'Upload Demo', tasks: ['Build photo-upload demo (phone-ready)', 'Outline town floating-waste policy brief', 'AI-art story post'] },
-      { w: 11, range: '12–18 Mar', phase: '3-User Test & Video', tasks: ['3 people test demo; fix top issue', 'Record & publish 1 public video', 'Finish policy brief & 3 answers'] },
-      { w: 12, range: '19–25 Mar', phase: 'Proof & Review', tasks: ['GitHub README + accuracy/limits', 'TIASY review (200 clicks/20 dl/3 sales)', '12-week closeout & Tele-MANAS check'] }
+    const WEEKS_DATA = [
+      { w: 1, range: "1–3 Jan", focus: "CBT 2 Electronics Baseline & Ch. 1–2", tasks: ["Timed baseline paper check (2 July 2026 Electronics)", "Hand-write formula sheet + Ch. 1 Devices & Circuits", "Ch. 2 Digital Electronics + log misses for 2-day retry"] },
+      { w: 2, range: "4–10 Jan", focus: "CBT 2 Ch. 3–6 & City Slip", tasks: ["Ch. 3 Communication Engineering", "Ch. 4 Measurements & Ch. 5 Microprocessors", "Ch. 6 Components & verify city slip (~9 Jan)"] },
+      { w: 3, range: "11–17 Jan", focus: "CBT 2 Ch. 7–10, Non-Tech & Mocks", tasks: ["Ch. 7–10 (Electrical, C/DBMS, Op-amps, Networks)", "Physics/Chem, Environment, Computers & CA", "3–4 timed 150-Q mocks + download e-call letter (~15 Jan)"] },
+      { w: 4, range: "18–24 Jan", focus: "CBT 2 Exam (19 Jan) & GATE Bridge", tasks: ["Sit RRB JE CBT 2 (tentative 19 Jan)", "Mandatory recovery day (20 Jan)", "Bridge Digital/C/Networks notes to GATE CSE"] },
+      { w: 5, range: "25–31 Jan", focus: "GATE CSE High-Yield Sprint", tasks: ["DSA, OS, DBMS, COA past-paper blocks", "TOC, Compiler, Math & General Aptitude drills", "Keep 45-min ritual & 5 outdoor walks"] },
+      { w: 6, range: "1–11 Feb", focus: "GATE CSE (6 Feb) & Dataset Reset", tasks: ["Sit GATE CSE (6 Feb) + rest day", "Back up Roboflow dataset (13,611 images, RF-DETR Base)", "Verify QR preview & project README"] },
+      { w: 7, range: "12–18 Feb", focus: "Water Skills Foundation", tasks: ["Check WorldSkills syllabus & age/round rule", "Study pumps, valves & P&ID symbols", "Collect local floating-waste photos with permissions"] },
+      { w: 8, range: "19–25 Feb", focus: "Controls, Labelling & First 3 Answers", tasks: ["Study electrical controls, sensors & water treatment", "Write labelling rules & label new images", "Draft first 3 written answers"] },
+      { w: 9, range: "26 Feb–4 Mar", focus: "Lab Recall & Error Classes", tasks: ["Review Bajaj lab recall & jar/pH/turbidity notes", "Run baseline model checks & log error classes", "Publish LinkedIn learning/AI-art story"] },
+      { w: 10, range: "5–11 Mar", focus: "Upload-a-Photo Demo & Brief Outline", tasks: ["Build upload-a-photo demo (clear boxes, phone layout)", "Draft next 3 written answers", "Outline town floating-waste policy brief"] },
+      { w: 11, range: "12–18 Mar", focus: "User Testing & Policy Brief Draft", tasks: ["Have 3 people test demo & fix top issue", "Record & publish 1 public demo video", "Finish policy brief draft & last 3 answers"] },
+      { w: 12, range: "19–25 Mar", focus: "Proof Closeout & TIASY Review", tasks: ["Update GitHub README/proof links", "Review TIASY Labs (200 clicks / 20 free / 3 sales)", "Run Sunday 12-week closeout"] }
     ];
 
-    const DEFAULT_VAULT = {
-      cbt2: [
-        { id: 'c1', title: 'Ch. 1 Electronic Devices & Circuits (457 Qs book, Days 1–3)', type: 'Book/Notes', url: 'https://testbook.com/rrb-je-electronics/previous-year-papers', status: 'To Watch', notes: 'Diodes, rectifiers, BJT, FET, SCR, amplifiers, oscillators.' },
-        { id: 'c2', title: 'Ch. 2 Digital Electronics (Days 4–5)', type: 'Book/Notes', url: 'https://akafoxfire.github.io/RRB-JE-CBT2/', status: 'To Watch', notes: 'Number systems, K-maps, flip-flops, counters, ADC/DAC.' },
-        { id: 'c3', title: 'Ch. 3 Communication Engineering (Days 6–8)', type: 'Book/Notes', url: 'https://www.adda247.com/engineering-jobs/rrb-je-previous-year-papers/', status: 'To Watch', notes: 'AM/FM, PCM, transmission lines, OFC, radar, satellite.' },
-        { id: 'c4', title: 'Ch. 4 Electronic Measurements (Days 9–10)', type: 'Book/Notes', url: '', status: 'To Watch', notes: 'PMMC/MI, bridges, CRO, transducers, CT secondary rule.' },
-        { id: 'c5', title: 'Ch. 5 Microprocessor & Microcontroller (Days 11–12)', type: 'Book/Notes', url: '', status: 'To Watch', notes: '8085 interrupts/T-states, 8086, 8051.' },
-        { id: 'c6', title: 'Ch. 6 Components & Materials (Days 13–14)', type: 'Book/Notes', url: '', status: 'To Watch', notes: 'Colour codes, OFC splicing, cells, relays, MCB/RCCB.' },
-        { id: 'c7', title: 'Ch. 7–10 Electrical, C/DBMS, LIC & Networks (Days 15–19)', type: 'Book/Notes', url: '', status: 'To Watch', notes: 'Theorems, resonance, 741/555/PLL, OSI/IP/ports.' },
-        { id: 'c8', title: 'Non-Tech Top-Ups: Physics/Chem, Env, Computers & CA', type: 'PDF', url: 'https://rrb.indianrailways.gov.in/', status: 'To Watch', notes: '50 marks; target ~30 min in mocks.' }
-      ],
-      gate: [
-        { id: 'g1', title: 'Overlap First: Digital Logic, C & Computer Networks', type: 'Book/Notes', url: 'https://www.madeeasy.in/blog/gate-cse-notes', status: 'To Watch', notes: 'Start 20 Jan after CBT 2 cutoff.' },
-        { id: 'g2', title: 'Core CS: DSA, OS, DBMS & COA', type: 'PDF', url: 'https://gate.nptel.ac.in', status: 'To Watch', notes: 'Short notes + past paper error log.' },
-        { id: 'g3', title: 'TOC, Compiler, Engg Math & Aptitude', type: 'Mock/PYQ', url: '', status: 'To Watch', notes: 'Timed 3-hour runs before 6 Feb.' }
-      ]
-    };
+    const DEFAULT_VAULT = [
+      { track: "RRB JE CBT 2 Electronics", title: "Ch. 1–2: Electronic Devices, Circuits & Digital Electronics", url: "", status: "To Watch" },
+      { track: "RRB JE CBT 2 Electronics", title: "Ch. 3–6: Communication, Measurements, 8085/8051 & Components", url: "", status: "To Watch" },
+      { track: "RRB JE CBT 2 Electronics", title: "RRB JE Electronics Syllabus, PYQs & Formula Sheet", url: "https://akafoxfire.github.io/RRB-JE-CBT2/", status: "To Watch" },
+      { track: "RRB JE CBT 2 Electronics", title: "Testbook RRB JE Electronics Previous Year Papers", url: "https://testbook.com/rrb-je-electronics/previous-year-papers", status: "To Watch" },
+      { track: "GATE CSE", title: "MADE EASY GATE CSE Short Notes PDFs", url: "https://www.madeeasy.in/blog/gate-cse-notes", status: "To Watch" },
+      { track: "GATE CSE", title: "GATE NPTEL Practice Tests Portal", url: "https://gate.nptel.ac.in", status: "To Watch" }
+    ];
 
-    const MANDALA_ORDER = ['EXAMS', 'WATER SKILLS', 'WATER PROJECT', 'HEALTH', 'CENTER', 'COURAGE', 'WRITING', 'VOICE', 'TIASY LABS'];
-    const MANDALA_DATA = {
-      'EXAMS': {
-        'Electricity': ['Circuit laws', 'AC basics', 'Theorems', 'Capacitors', 'Inductors', 'Transformers', 'Numericals', 'Formula sheet'],
-        'Electronics': ['Diodes', 'Transistors', 'Amplifiers', 'Op-amps', 'Logic gates', 'Flip-flops', 'Microprocessors', 'Comm basics'],
-        'Control': ['Open/closed loop', 'Transfer funcs', 'Stability', 'Sensors', 'Transducers', 'Meters', 'Errors', 'Practice set'],
-        'Computer': ['Hardware', 'OS', 'Office tools', 'Networking', 'Internet', 'Virus safety', 'Python rev', '20 MCQs']
-      },
-      'WATER SKILLS': {
-        'Safety': ['PPE use', 'Electrical safety', 'Chemical labels', 'Spill response', 'Lockout', 'Lifting', 'First aid', 'Tidy space'],
-        'Pumps & valves': ['Pump types', 'Pump parts', 'Priming', 'Cavitation', 'Pump curves', 'Valve types', 'Leak checks', 'Maintenance'],
-        'Treatment': ['Screening', 'Coagulation', 'Flocculation', 'Sedimentation', 'Filtration', 'Disinfection', 'Wastewater', 'Process flow'],
-        'Drawings': ['P&ID symbols', 'Read P&ID', 'Sketch loop', 'Pipe fittings', 'Tank layout', 'Flow dir', 'Tag numbers', 'Bajaj lab']
-      },
-      'WATER PROJECT': {
-        'Data': ['Find dataset', 'Back up data', 'Check licence', 'Collect photos', 'Permission', 'Vary light', 'Reflections', 'Hard cases'],
-        'Labelling': ['Label rules', 'Check classes', 'Fix boxes', 'Missed objects', 'Duplicates', 'Small items', 'Version', 'Log changes'],
-        'Demo': ['Upload photo', 'Show boxes', 'Confidence', 'Clear errors', 'Phone layout', 'Hide keys', 'Free hosting', '1-min video'],
-        'Users': ['Find 3 testers', 'Give 1 task', 'Watch quietly', 'What confused', 'What helps', 'Fix top issue', 'Quote perm', 'Thank them']
-      },
-      'HEALTH': {
-        'Sleep': ['Fixed wake', 'Fixed bed', '7–8 hours', 'Morning light', 'Phone away', 'Wind-down', 'Dark room', 'Note energy'],
-        'Food': ['Breakfast', 'Balanced lunch', 'Light dinner', 'Veggies daily', 'Protein', 'Fruit daily', 'Home meals', 'No crash diet'],
-        'Walking': ['Good shoes', '5 min', '10 min', '15 min', '20 min', '25 min', '30 min', 'Indoor backup'],
-        'Medical': ['Take B12', 'Follow dose', 'Keep reports', 'Follow-up', 'Symptoms', 'Ask doctor', 'Eye check', 'Dental check']
-      },
-      'COURAGE': {
-        'Going out': ['Stand at door', 'Walk lane', 'Visit shop', 'Buy 1 item', 'With someone', 'Short trip', 'Mall visit', 'Note win'],
-        'Support': ['Tell family', 'Tele-MANAS', 'Counsellor', 'Book session', 'Safe people', 'Check-in', 'Share worry', 'Follow up'],
-        'Camera': ['Open camera', '5s clip', '30s clip', '1m clip', 'Watch kindly', 'Fix 1 thing', 'Trusted view', 'Publish 1'],
-        'Self-trust': ['1 promise', 'Past wins', 'Certificates', 'Start early', 'Small task', 'Accept errors', 'No compare', 'Restart']
-      },
-      'WRITING': {
-        'Reading': ['Pick 1 topic', 'Primary src', 'News report', 'Key terms', 'Check date', 'Two views', 'Save links', 'Summarise'],
-        'Policy': ['Name problem', 'Who is hurt', 'Causes', '3 options', 'Cost each', 'Risks', 'Recommend 1', 'Measure']
-      },
-      'VOICE': {
-        'Profile': ['Headline', 'Summary', 'Clear photo', 'Projects', 'Experience', 'Education', 'Feature 1', 'Links'],
-        'Content': ['3 themes', 'Idea list', 'Draft weekly', 'Strong hook', '1 lesson', '1 question', 'Post once', 'Reply kindly']
-      },
-      'TIASY LABS': {
-        'Pins': ['Sunday batch', 'Clear title', 'Readable img', '2–3 a day', 'New Year', 'Wallpapers', 'Links OK', '2 designs'],
-        'Puzzle Pack': ['5 parents', 'Age group', 'Puzzle set', 'Answer key', 'Original art', 'Safety note', 'Free sample', 'Near $3']
-      }
-    };
+    const DEFAULT_TASKS = [
+      { id: "t1", title: "45-min Mindset & Manifestation Ritual", mins: 45, cat: "Ritual", done: false },
+      { id: "t2", title: "Deep Study 1 — Learn Notes & Formulas", mins: 90, cat: "Exam", done: false },
+      { id: "t3", title: "Deep Study 2 — Timed MCQs & Mistake Log", mins: 90, cat: "Exam", done: false },
+      { id: "t4", title: "Outdoor Walk (5-min minimum floor)", mins: 20, cat: "Health", done: false },
+      { id: "t5", title: "Non-Tech / Reading Slot (Sci, Env, CA)", mins: 30, cat: "Exam", done: false },
+      { id: "t6", title: "17:00 Rotating Slot (20m Water Cap / Admin)", mins: 20, cat: "Water", done: false }
+    ];
 
-    // ---------- STATE ----------
-    let state = {
-      selectedDate: '2027-01-01',
-      lastCheckInDate: '2027-01-01',
-      minimumDay: false,
-      soundEnabled: true,
-      ritualSlot: 'morning',
-      activeVaultTrack: 'cbt2',
-      activeMandalaTheme: 'EXAMS',
-      tasksByDate: {},
-      habitsByDate: {},
-      ritualNotesByDate: {},
-      winsByDate: {},
-      reconcileByDate: {},
-      sundayReviews: {},
-      vault: DEFAULT_VAULT,
-      watchLog: [],
-      lastDictation: '',
-      tiasy: {
-        clicks: 34, downloads: 0, sales: 0,
-        puzzleChecklist: [
-          { text: 'Ask 5 parents & pick age group', done: false },
-          { text: 'Create original puzzle set & check answers', done: false },
-          { text: 'Build free 1-page sample PDF with Gumroad link', done: false },
-          { text: 'List near $3 with safety note', done: false },
-          { text: 'Pin 2 designs & track outbound clicks', done: false }
-        ]
-      }
-    };
+    let state = loadState();
+    let selectedDate = clampDate(new Date().toISOString().slice(0, 10));
+    let timerInterval = null;
+    let timerSeconds = 15 * 60;
+    let timerPhase = "Meditation";
+    let audioCtx = null;
+    let muted = false;
+    let volume = 0.22;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
-          if (!state.vault || !state.vault.cbt2) state.vault = DEFAULT_VAULT;
-          if (!state.reconcileByDate) state.reconcileByDate = {};
-        }
-      } catch (e) { console.error(e); }
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { days: {}, vault: DEFAULT_VAULT, ritualSlot: "Morning (07:00)" };
     }
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.error(e); }
-    }
-    function fmtISO(d) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-    function getWeekInfo(iso) {
-      const d = new Date(iso + 'T00:00:00');
-      const diff = Math.floor((d - START_DATE) / 86400000);
-      const week = Math.max(1, Math.min(12, Math.floor(diff / 7) + 1));
-      const phase = week <= 3 ? 'CBT 2 Electronics' : week <= 6 ? 'GATE & Reset' : week <= 9 ? 'Water Foundations' : 'Demo & Proof';
-      return { week, phase };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    // ---------- WEB AUDIO API (SINGING BOWL + KRISHNA BANSURI FLUTE) ----------
-    let audioCtx = null;
-    function ensureAudio() {
-      if (!state.soundEnabled) return null;
+    function addDays(iso, n) {
+      const d = new Date(iso + "T00:00:00");
+      d.setDate(d.getDate() + n);
+      return d.toISOString().slice(0, 10);
+    }
+    function diffDays(a, b) {
+      return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
+    }
+    function clampDate(iso) {
+      const end = addDays(START_DATE, TOTAL_DAYS - 1);
+      if (iso < START_DATE) return START_DATE;
+      if (iso > end) return end;
+      return iso;
+    }
+    function getWeekNum(iso) {
+      return Math.min(12, Math.max(1, Math.floor(diffDays(START_DATE, iso) / 7) + 1));
+    }
+    function formatPretty(iso) {
+      const d = new Date(iso + "T00:00:00");
+      return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    }
+    function ensureDay(iso) {
+      if (!state.days[iso]) {
+        state.days[iso] = {
+          tasks: DEFAULT_TASKS.map(t => ({ ...t })),
+          recon: [],
+          journal: ""
+        };
+      }
+      return state.days[iso];
+    }
+
+    /* EAR-FRIENDLY WEB AUDIO (Soft Felt Chimes + Gentle Krishna Bansuri Flute) */
+    function getAudioCtx() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === "suspended") audioCtx.resume();
       return audioCtx;
     }
+    function toggleMute() {
+      muted = !muted;
+      document.getElementById("muteBtn").textContent = muted ? "🔕 Muted" : "🔔 Sound On";
+    }
+    function setVolume(v) { volume = parseFloat(v); }
 
-    function playStartBell() {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator(), g = ctx.createGain();
-      osc1.type = 'sine'; osc1.frequency.setValueAtTime(432, now);
-      osc2.type = 'sine'; osc2.frequency.setValueAtTime(864, now);
-      g.gain.setValueAtTime(0.001, now);
-      g.gain.exponentialRampToValueAtTime(0.22, now + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.0008, now + 2.4);
-      osc1.connect(g); osc2.connect(g); g.connect(ctx.destination);
-      osc1.start(now); osc2.start(now);
-      osc1.stop(now + 2.5); osc2.stop(now + 2.5);
+    function playWarmTone(freq, duration, startOffset = 0, attack = 0.14) {
+      if (muted) return;
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(680, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(volume * 0.55, now + attack);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + duration + 0.05);
     }
 
-    function playEndTwinBell() {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      [0, 0.28].forEach((offset, i) => {
-        const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(i === 0 ? 587.33 : 659.25, now + offset);
-        g.gain.setValueAtTime(0.001, now + offset);
-        g.gain.exponentialRampToValueAtTime(0.14, now + offset + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0008, now + offset + 1.1);
-        osc.connect(g); g.connect(ctx.destination);
-        osc.start(now + offset); osc.stop(now + offset + 1.15);
-      });
+    function playWarmStartChime() {
+      playWarmTone(261.63, 2.2, 0, 0.16);
+      playWarmTone(329.63, 1.9, 0.08, 0.18);
     }
-
+    function playSoftEndCue() {
+      playWarmTone(392.00, 1.4, 0, 0.14);
+      playWarmTone(329.63, 1.6, 0.25, 0.16);
+    }
     function playKrishnaFlute() {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      // Gentle bansuri-like pentatonic phrase (D5 -> E5 -> F#5 -> A5 -> F#5 -> E5 -> D5)
+      if (muted) return;
       const notes = [
-        { f: 587.33, t: 0.0, d: 0.28 },
-        { f: 659.25, t: 0.26, d: 0.25 },
-        { f: 739.99, t: 0.49, d: 0.3 },
-        { f: 880.00, t: 0.77, d: 0.42 },
-        { f: 739.99, t: 1.18, d: 0.28 },
-        { f: 659.25, t: 1.44, d: 0.28 },
-        { f: 587.33, t: 1.70, d: 0.65 }
+        { f: 392.00, d: 0.55, t: 0.0 },
+        { f: 440.00, d: 0.45, t: 0.45 },
+        { f: 523.25, d: 0.70, t: 0.85 },
+        { f: 493.88, d: 0.50, t: 1.45 },
+        { f: 440.00, d: 0.90, t: 1.90 }
       ];
-      notes.forEach(n => {
-        const osc = ctx.createOscillator();
-        const overtone = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'sine';
-        overtone.type = 'triangle';
-        // Slight breath glide
-        osc.frequency.setValueAtTime(n.f * 0.985, now + n.t);
-        osc.frequency.exponentialRampToValueAtTime(n.f, now + n.t + 0.06);
-        overtone.frequency.setValueAtTime(n.f * 2, now + n.t);
-
-        const ovGain = ctx.createGain();
-        ovGain.gain.value = 0.08;
-
-        g.gain.setValueAtTime(0.001, now + n.t);
-        g.gain.exponentialRampToValueAtTime(0.14, now + n.t + 0.07);
-        g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
-
-        osc.connect(g);
-        overtone.connect(ovGain); ovGain.connect(g);
-        g.connect(ctx.destination);
-        osc.start(now + n.t); overtone.start(now + n.t);
-        osc.stop(now + n.t + n.d + 0.05); overtone.stop(now + n.t + n.d + 0.05);
-      });
+      notes.forEach(n => playWarmTone(n.f, n.d + 0.35, n.t, 0.12));
     }
 
-    function toggleSound() {
-      state.soundEnabled = !state.soundEnabled;
-      saveState();
-      document.getElementById('btn-sound-toggle').textContent = state.soundEnabled ? '🔔 Sound On' : '🔕 Muted';
-      showToast(state.soundEnabled ? 'Audio cues enabled 🔔' : 'Audio muted 🔕');
+    function showToast(msg) {
+      const el = document.getElementById("proofToast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    function spawnFloatingProof(event) {
-      const el = document.createElement('div');
-      el.className = 'float-proof';
-      el.textContent = '+1 Proof ✨';
-      const x = event && event.clientX ? event.clientX : window.innerWidth / 2;
-      const y = event && event.clientY ? event.clientY : window.innerHeight / 2;
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1100);
+    /* TIMER */
+    function setTimerPhase(label, mins) {
+      pauseTimer(false);
+      timerPhase = label;
+      timerSeconds = mins * 60;
+      document.getElementById("timerPhaseLabel").textContent = `Current Phase: ${label} (${mins} min)`;
+      updateTimerDisplay();
     }
-
-    // ---------- TASKS & HABITS ----------
-    function getDefaultTasks(iso) {
-      const d = new Date(iso + 'T00:00:00');
-      const { week } = getWeekInfo(iso);
-      const walkMin = week === 1 ? 5 : week === 2 ? 10 : week === 3 ? 15 : week === 4 ? 20 : week === 5 ? 25 : 30;
-      const rot = ROTATING_FOCUS[d.getDay()];
-      const preCBT2 = iso <= '2027-01-19';
-      const examLabel = iso === '2027-01-20' ? 'Recovery Day (Post-CBT 2)' : preCBT2 ? 'RRB JE CBT 2 Electronics' : iso <= '2027-02-06' ? 'GATE CSE (Overlap-First)' : 'Water Skills & Roboflow';
-      const examCat = iso === '2027-01-20' ? 'Health' : iso <= '2027-02-06' ? 'Exams' : 'Water';
-      const ritualTime = state.ritualSlot === 'night' ? '21:30' : '07:00';
-      return [
-        { id: `${iso}-ritual`, time: ritualTime, title: `Mandatory 45m Mindset Ritual (${state.ritualSlot === 'night' ? 'Night' : 'Morning'})`, category: 'Health', minutes: 45, done: false, minDay: true, isRitual: true, deadline: '', links: [] },
-        { id: `${iso}-1`, time: '07:45', title: 'Water, morning light & B12 tablet', category: 'Health', minutes: 10, done: false, minDay: true, deadline: '', links: [] },
-        { id: `${iso}-2`, time: '08:00', title: `Morning Walk (${walkMin} min)`, category: 'Health', minutes: walkMin, done: false, minDay: true, deadline: '', links: [] },
-        { id: `${iso}-3`, time: '08:45', title: `Deep Study 1 — ${examLabel}`, category: examCat, minutes: 90, done: false, minDay: true, deadline: preCBT2 ? '2027-01-19' : '', links: [] },
-        { id: `${iso}-4`, time: '11:00', title: `Deep Study 2 — ${examLabel}`, category: examCat, minutes: 75, done: false, minDay: false, deadline: '', links: [] },
-        { id: `${iso}-5`, time: '13:00', title: 'Regular lunch & screen break', category: 'Health', minutes: 45, done: false, minDay: true, deadline: '', links: [] },
-        { id: `${iso}-6`, time: '14:30', title: preCBT2 ? 'Reading & Non-Tech Top-Ups (+20m Water)' : 'Reading & Policy Brief', category: 'Reading', minutes: 60, done: false, minDay: false, deadline: '', links: [{ name: 'WorldSkills', url: 'https://worldskillsindia.co.in/downloads.php' }] },
-        { id: `${iso}-7`, time: '17:00', title: `Rotating Focus: ${rot.label}`, category: rot.cat, minutes: rot.min, done: false, minDay: false, deadline: '', links: [] },
-        { id: `${iso}-8`, time: '20:30', title: 'Evening Review & Time Audit', category: 'Evaluation', minutes: 20, done: false, minDay: false, deadline: '', links: [] }
-      ];
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
     }
-    function getTasks(iso) { if (!state.tasksByDate[iso]) state.tasksByDate[iso] = getDefaultTasks(iso); return state.tasksByDate[iso]; }
-    function getHabits(iso) { if (!state.habitsByDate[iso]) state.habitsByDate[iso] = { mindset45: false, walk: false, study1: false, study2: false, b12: false, water: false, voice: false }; return state.habitsByDate[iso]; }
-    function getReconcile(iso) { if (!state.reconcileByDate[iso]) state.reconcileByDate[iso] = []; return state.reconcileByDate[iso]; }
-    function getGlowLevel(iso) {
-      const h = Object.values(getHabits(iso)).filter(Boolean).length;
-      const t = getTasks(iso).filter(x => x.done).length;
-      const score = h + Math.min(2, Math.floor(t / 3));
-      if (score === 0) return 0; if (score <= 2) return 1; if (score <= 4) return 2; if (score <= 6) return 3; return 4;
-    }
-
-    function showToast(msg, tone = 'plum') {
-      const c = document.getElementById('toast-container');
-      const d = document.createElement('div');
-      const cls = tone === 'emerald' ? 'bg-emeraldGlow text-white' : tone === 'gold' ? 'bg-gold-soft text-plum-deep border border-gold' : 'bg-plum text-white';
-      d.className = `px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium anim-fade ${cls}`;
-      d.textContent = msg; c.appendChild(d);
-      setTimeout(() => { d.style.opacity = '0'; setTimeout(() => d.remove(), 300); }, 2800);
-    }
-
-    function restartToday() {
-      state.selectedDate = '2027-01-01';
-      state.lastCheckInDate = state.selectedDate;
-      saveState();
-      switchTab('today');
-      renderAll();
-      playKrishnaFlute();
-      showToast('Fresh start — you never lost your place 💛', 'emerald');
-    }
-
-    // ---------- RENDER ALL ----------
-    function renderAll() {
-      const { week, phase } = getWeekInfo(state.selectedDate);
-      const d = new Date(state.selectedDate + 'T00:00:00');
-      const pretty = d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      const level = getGlowLevel(state.selectedDate);
-
-      document.getElementById('active-date-pill-text').textContent = `${pretty} • W${week} • Glow ${level}/4`;
-      document.getElementById('glow-inspected-date').textContent = `${state.selectedDate} (W${week}, Glow ${level}/4)`;
-      document.getElementById('phase-pill').textContent = phase;
-      document.getElementById('selected-day-title').textContent = pretty;
-      document.getElementById('print-subtitle').textContent = `Stuti Chaurasia | ${pretty} | Week ${week}: ${phase}`;
-      document.getElementById('selected-day-subtitle').innerHTML = `Week ${week} (${phase}) &bull; 5:00 PM Focus: <strong class="text-plum">${ROTATING_FOCUS[d.getDay()].label}</strong>`;
-      document.getElementById('btn-sound-toggle').textContent = state.soundEnabled ? '🔔 Sound On' : '🔕 Muted';
-
-      // Comeback pill
-      const last = new Date((state.lastCheckInDate || state.selectedDate) + 'T00:00:00');
-      const gap = Math.max(0, Math.floor((d - last) / 86400000));
-      document.getElementById('comeback-pill').textContent = gap > 1 ? `💛 ${gap} days since last check-in — zero shame, start small` : '🌿 Active check-in — steady momentum';
-
-      document.body.classList.toggle('min-day-active', state.minimumDay);
-      document.getElementById('min-day-badge').classList.toggle('hidden', !state.minimumDay);
-      document.getElementById('min-day-note').classList.toggle('hidden', !state.minimumDay);
-      document.getElementById('min-day-dot').className = `w-2 h-2 rounded-full ${state.minimumDay ? 'bg-emeraldGlow' : 'bg-blush-muted'}`;
-
-      renderGlowMatrix();
-      renderHabits();
-      renderRitualCard();
-      renderTasks();
-      renderWeekAndScore();
-      renderDailyAudit();
-      renderCategoryChart();
-      renderDailyWin();
-      renderTimelineWeeks();
-      renderVault();
-      renderMandalaMain();
-      renderMandalaSubgrid();
-      renderTiasy();
-    }
-
-    function renderGlowMatrix() {
-      let html = '', glowing = 0, streak = 0, broken = false;
-      for (let i = 0; i < 84; i++) {
-        const cur = new Date(START_DATE); cur.setDate(START_DATE.getDate() + i);
-        const iso = fmtISO(cur);
-        const level = getGlowLevel(iso);
-        if (level >= 3) glowing++;
-        if (!broken && level >= 1) streak++; else if (i > 0 && level === 0 && iso <= state.selectedDate) broken = true;
-        html += `<button onclick="selectDate('${iso}')" class="glow-tile glow-${level} ${iso === state.selectedDate ? 'glow-selected' : ''}" title="${iso} — Glow ${level}/4"></button>`;
-      }
-      document.getElementById('glow-matrix-grid').innerHTML = html;
-      document.getElementById('glow-days-lit').textContent = `${glowing} / 84 glowing`;
-      document.getElementById('streak-text').textContent = `${streak}d streak`;
-      document.getElementById('streak-shimmer-bar').style.width = `${Math.max(6, Math.min(100, (streak / 21) * 100))}%`;
-    }
-
-    function renderHabits() {
-      const habits = getHabits(state.selectedDate);
-      const done = Object.values(habits).filter(Boolean).length;
-      document.getElementById('habit-count-badge').textContent = `${done} / ${HABIT_DEFS.length}`;
-      document.getElementById('habit-tiles-grid').innerHTML = HABIT_DEFS.map(h => {
-        const active = !!habits[h.key];
-        return `<button onclick="toggleHabit('${h.key}', event)" class="habit-tile p-3 rounded-xl border text-left flex items-center gap-2.5 ${active ? 'is-done' : 'bg-white border-blush-border text-plum hover:bg-blush'}"><span class="text-lg">${h.icon}</span><div class="min-w-0"><div class="text-xs font-semibold truncate">${h.label}</div><div class="text-[10px] opacity-75">${active ? 'Glowing ✓' : 'Tap to glow'}</div></div></button>`;
-      }).join('');
-    }
-
-    function toggleHabit(key, event) {
-      const h = getHabits(state.selectedDate);
-      h[key] = !h[key];
-      state.lastCheckInDate = state.selectedDate;
-      saveState(); renderAll();
-      if (h[key]) { spawnFloatingProof(event); playStartBell(); showToast('Habit glowing emerald ✨', 'emerald'); }
-    }
-
-    // ---------- 45-MIN RITUAL TIMER ----------
-    const RITUAL_PHASES = [{ name: 'Meditation', seconds: 900 }, { name: 'Goal / Gold Writing', seconds: 900 }, { name: 'Visualization', seconds: 900 }];
-    let ritualPhaseIdx = 0, ritualRemaining = 900, ritualTimerId = null;
-
-    function renderRitualCard() {
-      const isM = state.ritualSlot !== 'night';
-      document.getElementById('slot-morning-btn').className = `px-2.5 py-1 rounded-lg text-xs font-semibold transition ${isM ? 'bg-plum text-white shadow-sm' : 'text-plum hover:bg-blush-card/70'}`;
-      document.getElementById('slot-night-btn').className = `px-2.5 py-1 rounded-lg text-xs font-semibold transition ${!isM ? 'bg-plum text-white shadow-sm' : 'text-plum hover:bg-blush-card/70'}`;
-      RITUAL_PHASES.forEach((_, idx) => {
-        document.getElementById(`ritual-phase-${idx}`).className = `rounded-xl p-2.5 border text-left transition ${idx === ritualPhaseIdx ? 'bg-gold-soft/80 border-2 border-gold shadow-sm' : 'bg-white border-blush-border'}`;
-      });
-      document.getElementById('ritual-timer-display').textContent = `${String(Math.floor(ritualRemaining / 60)).padStart(2, '0')}:${String(ritualRemaining % 60).padStart(2, '0')}`;
-      document.getElementById('ritual-phase-label').textContent = `Phase ${ritualPhaseIdx + 1} of 3 • ${RITUAL_PHASES[ritualPhaseIdx].name}`;
-      document.getElementById('ritual-start-btn').textContent = ritualTimerId ? '⏸ Pause' : '▶ Start';
-      document.getElementById('ritual-complete-btn').textContent = getHabits(state.selectedDate).mindset45 ? '✓ Completed' : '✓ Mark 45m Done';
-      const j = document.getElementById('ritual-journal-input');
-      j.value = state.ritualNotesByDate[state.selectedDate] || '';
-      j.oninput = () => { state.ritualNotesByDate[state.selectedDate] = j.value; saveState(); };
-    }
-    function setRitualSlot(slot) {
-      state.ritualSlot = slot;
-      const rt = getTasks(state.selectedDate).find(t => t.isRitual || t.id.endsWith('-ritual'));
-      if (rt) { rt.time = slot === 'night' ? '21:30' : '07:00'; rt.title = `Mandatory 45m Mindset Ritual (${slot === 'night' ? 'Night' : 'Morning'})`; }
-      saveState(); renderAll(); showToast(`Ritual synced to ${slot === 'night' ? 'Night (21:30)' : 'Morning (07:00)'}`, 'gold');
-    }
-    function selectRitualPhase(idx) {
-      if (ritualTimerId) { clearInterval(ritualTimerId); ritualTimerId = null; }
-      ritualPhaseIdx = idx; ritualRemaining = RITUAL_PHASES[idx].seconds; renderRitualCard();
-    }
-    function toggleRitualTimer() {
-      if (ritualTimerId) {
-        clearInterval(ritualTimerId); ritualTimerId = null;
-        playEndTwinBell();
-        renderRitualCard();
-        return;
-      }
-      playStartBell();
-      ritualTimerId = setInterval(() => {
-        if (ritualRemaining > 0) {
-          ritualRemaining--;
-          document.getElementById('ritual-timer-display').textContent = `${String(Math.floor(ritualRemaining / 60)).padStart(2, '0')}:${String(ritualRemaining % 60).padStart(2, '0')}`;
+    function startTimer() {
+      if (timerInterval) return;
+      playWarmStartChime();
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
         } else {
-          clearInterval(ritualTimerId); ritualTimerId = null;
-          playEndTwinBell();
-          if (ritualPhaseIdx < 2) { ritualPhaseIdx++; ritualRemaining = RITUAL_PHASES[ritualPhaseIdx].seconds; renderRitualCard(); showToast(`Starting ${RITUAL_PHASES[ritualPhaseIdx].name}`, 'gold'); }
-          else markRitualComplete();
+          clearInterval(timerInterval);
+          timerInterval = null;
+          playKrishnaFlute();
+          showToast(`Phase complete: ${timerPhase}`);
         }
       }, 1000);
-      renderRitualCard();
     }
-    function resetRitualTimer() { if (ritualTimerId) { clearInterval(ritualTimerId); ritualTimerId = null; } ritualRemaining = RITUAL_PHASES[ritualPhaseIdx].seconds; renderRitualCard(); }
-    function markRitualComplete(event) {
-      getHabits(state.selectedDate).mindset45 = true;
-      const rt = getTasks(state.selectedDate).find(t => t.isRitual || t.id.endsWith('-ritual'));
-      if (rt) rt.done = true;
-      state.lastCheckInDate = state.selectedDate;
-      saveState(); renderAll(); spawnFloatingProof(event); playKrishnaFlute();
-      showToast('45-Min Ritual Complete — Bansuri Unlocked! 🪈', 'emerald');
-    }
-
-    // ---------- TASK LIST & RECONCILIATION ----------
-    function renderTasks() {
-      const tasks = getTasks(state.selectedDate).sort((a, b) => a.time.localeCompare(b.time));
-      let total = 0, done = 0;
-      document.getElementById('today-task-list').innerHTML = tasks.map(t => {
-        total += Number(t.minutes) || 0;
-        if (t.done) done += Number(t.minutes) || 0;
-        const color = CATEGORY_COLORS[t.category] || '#4A2344';
-        const links = (t.links || []).filter(l => l.url).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] px-2 py-0.5 rounded bg-blush border border-blush-border text-plum">🔗 ${esc(l.name || 'Link')}</a>`).join('');
-        return `<div class="task-card bg-cream rounded-2xl p-3.5 border border-blush-border shadow-sm ${t.minDay ? 'is-min-day' : ''} ${t.done ? 'bg-emeraldGlow-soft/40 border-emeraldGlow/40' : ''}"><div class="flex items-start gap-3"><button onclick="toggleTask('${t.id}', event)" class="mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${t.done ? 'bg-emeraldGlow border-emeraldGlow text-white anim-pop' : 'border-blush-muted bg-white'}">${t.done ? '✓' : ''}</button><div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="text-xs font-semibold text-plum tabular-nums">${t.time}</span><span class="text-[10px] px-2 py-0.5 rounded-full text-white font-medium" style="background:${color}">${esc(t.category)}</span><span class="text-[11px] text-charcoal/65">${t.minutes} min</span>${t.minDay ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-gold-soft text-plum-deep font-semibold">Min Day</span>' : ''}</div><p class="text-sm font-medium ${t.done ? 'line-through text-charcoal/55' : 'text-charcoal'}">${esc(t.title)}</p>${links ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${links}</div>` : ''}</div><div class="flex gap-1 no-print">${!t.done ? `<button onclick="openReconcileModal()" class="p-1 text-[11px] text-gold hover:text-plum" title="Log where time went">⏱</button>` : ''}<button onclick="openTaskModal('${t.id}')" class="p-1 text-xs text-charcoal/50 hover:text-plum">✎</button><button onclick="deleteTask('${t.id}')" class="p-1 text-xs text-charcoal/40 hover:text-plum">✕</button></div></div></div>`;
-      }).join('');
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById('today-minutes-label').textContent = `${done} / ${total} min (${pct}%)`;
-      document.getElementById('today-minutes-bar').style.width = `${pct}%`;
-    }
-    function toggleTask(id, event) {
-      const t = getTasks(state.selectedDate).find(x => x.id === id);
-      if (!t) return;
-      t.done = !t.done;
-      state.lastCheckInDate = state.selectedDate;
-      saveState(); renderAll();
-      if (t.done) { spawnFloatingProof(event); playStartBell(); }
-    }
-    function deleteTask(id) { state.tasksByDate[state.selectedDate] = getTasks(state.selectedDate).filter(x => x.id !== id); saveState(); renderAll(); }
-
-    function openReconcileModal() { openModal('reconcile-modal'); }
-    function saveReconcileEntry(e) {
-      e.preventDefault();
-      getReconcile(state.selectedDate).push({
-        id: `rec-${Date.now()}`,
-        bucket: document.getElementById('rec-bucket').value,
-        minutes: Number(document.getElementById('rec-minutes').value) || 0,
-        note: document.getElementById('rec-note').value.trim()
-      });
-      document.getElementById('rec-note').value = '';
-      saveState(); closeModal('reconcile-modal'); renderAll(); showToast('Time audit logged ✓', 'gold');
-    }
-
-    function renderDailyAudit() {
-      const tasks = getTasks(state.selectedDate);
-      const planned = tasks.reduce((a, t) => a + (Number(t.minutes) || 0), 0);
-      const completed = tasks.filter(t => t.done).reduce((a, t) => a + (Number(t.minutes) || 0), 0);
-      const recs = getReconcile(state.selectedDate);
-      const reallocated = recs.reduce((a, r) => a + (Number(r.minutes) || 0), 0);
-      const unaccounted = Math.max(0, planned - completed - reallocated);
-
-      document.getElementById('daily-audit-summary').innerHTML = `
-        <div class="p-2.5 rounded-xl bg-white border border-blush-border"><div class="text-charcoal/65 text-[10px]">Planned</div><div class="font-bold text-plum text-sm">${planned} min</div></div>
-        <div class="p-2.5 rounded-xl bg-emeraldGlow-soft border border-emeraldGlow/30"><div class="text-emeraldGlow-deep text-[10px]">Completed</div><div class="font-bold text-emeraldGlow-deep text-sm">${completed} min</div></div>
-        <div class="p-2.5 rounded-xl bg-gold-soft border border-gold/40"><div class="text-plum-deep text-[10px]">Reallocated</div><div class="font-bold text-plum-deep text-sm">${reallocated} min</div></div>
-        <div class="p-2.5 rounded-xl bg-blush border border-blush-border"><div class="text-charcoal/70 text-[10px]">Unaccounted</div><div class="font-bold text-plum text-sm">${unaccounted} min</div></div>
-      `;
-      document.getElementById('daily-reconcile-list').innerHTML = recs.length
-        ? recs.map(r => `<div class="flex justify-between items-center p-2 rounded-lg bg-white border border-blush-border/70"><span><strong>${esc(r.bucket)}</strong> ${r.note ? `— ${esc(r.note)}` : ''}</span><span class="font-semibold text-plum">${r.minutes}m</span></div>`).join('')
-        : '<p class="text-[11px] text-charcoal/55 italic">No reallocated entries yet.</p>';
-    }
-
-    function downloadFile(filename, content, type) {
-      const blob = new Blob([content], { type });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
-    }
-    function downloadDailyReport(format) {
-      const iso = state.selectedDate;
-      const tasks = getTasks(iso);
-      const recs = getReconcile(iso);
-      if (format === 'csv') {
-        let csv = 'Type,Time,Title/Bucket,Category,Minutes,Status\n';
-        tasks.forEach(t => csv += `Task,${t.time},"${t.title.replace(/"/g, '""')}",${t.category},${t.minutes},${t.done ? 'Done' : 'Unticked'}\n`);
-        recs.forEach(r => csv += `Reconciled,,\"${r.bucket} ${r.note || ''}\",Audit,${r.minutes},Logged\n`);
-        downloadFile(`stuti-daily-report-${iso}.csv`, csv, 'text/csv');
-      } else {
-        let txt = `TIASY Labs Daily Report — ${iso}\n==============================\n\nTASKS:\n`;
-        tasks.forEach(t => txt += `[${t.done ? 'X' : ' '}] ${t.time} | ${t.title} (${t.category}, ${t.minutes}m)\n`);
-        txt += `\nWHERE TIME WENT (Reconciled):\n`;
-        recs.forEach(r => txt += `- ${r.bucket}: ${r.minutes}m ${r.note ? '(' + r.note + ')' : ''}\n`);
-        txt += `\nDaily Win: ${state.winsByDate[iso] || ''}\nRitual Journal: ${state.ritualNotesByDate[iso] || ''}\n`;
-        downloadFile(`stuti-daily-report-${iso}.txt`, txt, 'text/plain');
+    function pauseTimer(playCue = true) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (playCue) playSoftEndCue();
       }
-      showToast(`Daily report (.${format}) downloaded ✓`, 'emerald');
+    }
+    function resetTimer() {
+      pauseTimer(false);
+      timerSeconds = 15 * 60;
+      updateTimerDisplay();
     }
 
-    function renderWeekAndScore() {
-      const d = new Date(state.selectedDate + 'T00:00:00');
-      const monday = new Date(d); monday.setDate(d.getDate() + (d.getDay() === 0 ? -6 : 1 - d.getDay()));
-      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      let study = 0, water = 0, walk = 0, strip = '';
-      for (let i = 0; i < 7; i++) {
-        const cur = new Date(monday); cur.setDate(monday.getDate() + i);
-        const iso = fmtISO(cur);
-        getTasks(iso).forEach(t => { if (t.done && (t.category === 'Exams' || t.category === 'Reading')) study++; if (t.done && t.category === 'Water') water++; });
-        if (getHabits(iso).walk) walk++;
-        strip += `<button onclick="selectDate('${iso}')" class="flex flex-col items-center p-2 rounded-xl border ${iso === state.selectedDate ? 'bg-plum text-white border-plum' : 'bg-white text-charcoal border-blush-border'}"><span class="text-[10px] opacity-75">${days[i]}</span><span class="text-sm font-bold">${cur.getDate()}</span><span class="w-2 h-2 rounded-full mt-1 glow-${getGlowLevel(iso)}"></span></button>`;
-      }
-      document.getElementById('week-strip').innerHTML = strip;
-      document.getElementById('week-range-label').textContent = `W${getWeekInfo(state.selectedDate).week}`;
-      const total = Math.min(12, study) + Math.min(3, water) + Math.min(5, walk);
-      const pct = Math.round((total / 20) * 100);
-      document.getElementById('weekly-score-pct').textContent = `${pct}%`;
-      document.getElementById('weekly-score-frac').textContent = `${total}/20`;
-      document.getElementById('weekly-score-circle').style.strokeDashoffset = 251.2 - (pct / 100) * 251.2;
-      document.getElementById('score-study-label').textContent = `${study} / 12`;
-      document.getElementById('score-water-label').textContent = `${water} / 3`;
-      document.getElementById('score-walk-label').textContent = `${walk} / 5`;
-      document.getElementById('score-study-bar').style.width = `${(Math.min(12, study) / 12) * 100}%`;
-      document.getElementById('score-water-bar').style.width = `${(Math.min(3, water) / 3) * 100}%`;
-      document.getElementById('score-walk-bar').style.width = `${(Math.min(5, walk) / 5) * 100}%`;
-      const pill = document.getElementById('target-status-pill');
-      pill.textContent = pct >= 85 ? '85% Hit! 🪈' : 'Building';
-      pill.className = `text-[11px] px-2.5 py-1 rounded-full font-semibold ${pct >= 85 ? 'bg-emeraldGlow-soft text-emeraldGlow-deep' : 'bg-blush text-plum border border-blush-border'}`;
-    }
-
-    function renderCategoryChart() {
-      const map = {};
-      getTasks(state.selectedDate).forEach(t => { map[t.category] = (map[t.category] || 0) + (Number(t.minutes) || 0); });
-      const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
-      const max = Math.max(1, ...entries.map(e => e[1]));
-      document.getElementById('category-chart').innerHTML = entries.map(([cat, min]) => `<div class="text-xs"><div class="flex justify-between mb-0.5"><span>${cat}</span><span class="font-semibold">${min}m</span></div><div class="w-full h-2 bg-blush rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${(min / max) * 100}%;background:${CATEGORY_COLORS[cat] || '#4A2344'}"></div></div></div>`).join('');
-    }
-    function renderDailyWin() {
-      const el = document.getElementById('daily-win-input');
-      el.value = state.winsByDate[state.selectedDate] || '';
-      el.oninput = () => { state.winsByDate[state.selectedDate] = el.value; saveState(); };
-    }
-
-    // ---------- TIMELINE (W1–W12) ----------
-    function renderTimelineWeeks() {
-      const curW = getWeekInfo(state.selectedDate).week;
-      document.getElementById('timeline-weeks-grid').innerHTML = WEEKS_12_PLAN.map(wk => {
-        const wStart = new Date(START_DATE); wStart.setDate(START_DATE.getDate() + (wk.w - 1) * 7);
-        const iso = fmtISO(wStart);
-        return `<div class="rounded-2xl border p-4 flex flex-col justify-between ${wk.w === curW ? 'border-gold bg-gold-soft/45 shadow-sm' : 'border-blush-border bg-white'}"><div><div class="flex justify-between items-center mb-1"><span class="text-xs font-bold text-plum uppercase">Week ${wk.w} &bull; ${wk.range}</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-plum text-white">${wk.phase}</span></div><ul class="space-y-1 text-xs text-charcoal/85 mt-2">${wk.tasks.map(x => `<li>• ${esc(x)}</li>`).join('')}</ul></div><button onclick="loadWeekIntoToday(${wk.w}, '${iso}')" class="mt-3 w-full py-1.5 rounded-xl text-xs font-semibold border border-plum text-plum bg-cream hover:bg-plum hover:text-white transition no-print">Load Week ${wk.w} into Today</button></div>`;
-      }).join('');
-    }
-    function loadWeekIntoToday(weekNum, startISO) {
-      const wk = WEEKS_12_PLAN.find(x => x.w === weekNum);
-      state.selectedDate = startISO;
-      if (wk) {
-        wk.tasks.forEach((txt, i) => {
-          getTasks(startISO).push({ id: `${startISO}-w${weekNum}-${i}-${Date.now()}`, time: `${16 + (i % 2)}:00`, title: `[W${weekNum}] ${txt}`, category: weekNum <= 6 ? 'Exams' : 'Water', minutes: 30, done: false, minDay: false, deadline: '', links: [] });
-        });
-      }
-      saveState(); switchTab('today'); renderAll(); showToast(`Loaded Week ${weekNum} into ${startISO}`, 'gold');
-    }
-
-    // ---------- WEEKLY REPORT ----------
-    function renderWeeklyReport() {
-      const sel = document.getElementById('report-week-select');
-      const curW = getWeekInfo(state.selectedDate).week;
-      if (!sel.options.length) sel.innerHTML = WEEKS_12_PLAN.map(w => `<option value="${w.w}">Week ${w.w} (${w.range})</option>`).join('');
-      const week = Number(sel.value) || curW;
-      sel.value = String(week);
-      document.getElementById('report-week-title').textContent = `Weekly Report — Week ${week}`;
-
-      const recTotals = {};
-      let totalMin = 0, plannedMin = 0, doneTasks = 0, glowingDays = 0, highlights = '';
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(START_DATE); d.setDate(START_DATE.getDate() + (week - 1) * 7 + i);
-        const iso = fmtISO(d);
-        if (getGlowLevel(iso) >= 3) glowingDays++;
-        getTasks(iso).forEach(t => { const m = Number(t.minutes) || 0; plannedMin += m; if (t.done) { totalMin += m; doneTasks++; } });
-        getReconcile(iso).forEach(r => { recTotals[r.bucket] = (recTotals[r.bucket] || 0) + (Number(r.minutes) || 0); });
-        const win = state.winsByDate[iso] || '', j = state.ritualNotesByDate[iso] || '';
-        if (win || j) highlights += `<div class="p-2 rounded-lg bg-blush/40 border border-blush-border/70"><strong>${iso}:</strong> ${esc(win || '—')} ${j ? `<div class="text-plum-soft mt-0.5">Ritual: ${esc(j)}</div>` : ''}</div>`;
-      }
-      const prodPct = plannedMin ? Math.round((totalMin / plannedMin) * 100) : 0;
-      document.getElementById('report-summary-cards').innerHTML = `
-        <div class="p-3 rounded-xl bg-white border border-blush-border text-center"><div class="text-xl font-bold text-plum">${totalMin}m</div><div class="text-[11px]">Completed Minutes</div></div>
-        <div class="p-3 rounded-xl bg-white border border-blush-border text-center"><div class="text-xl font-bold text-plum">${prodPct}%</div><div class="text-[11px]">Productivity vs Plan</div></div>
-        <div class="p-3 rounded-xl bg-emeraldGlow-soft border border-emeraldGlow/30 text-center"><div class="text-xl font-bold text-emeraldGlow-deep">${glowingDays}/7</div><div class="text-[11px]">Emerald Glow Days</div></div>
-        <div class="p-3 rounded-xl bg-gold-soft border border-gold/40 text-center"><div class="text-xl font-bold text-plum-deep">${doneTasks}</div><div class="text-[11px]">Tasks Checked</div></div>
-      `;
-      const entries = Object.entries(recTotals).sort((a, b) => b[1] - a[1]);
-      const max = Math.max(1, ...entries.map(e => e[1]));
-      document.getElementById('report-reconcile-bars').innerHTML = entries.length
-        ? entries.map(([b, m]) => `<div><div class="flex justify-between"><span>${esc(b)}</span><strong>${m}m</strong></div><div class="w-full h-2 bg-blush rounded-full overflow-hidden"><div class="h-full bg-gold rounded-full" style="width:${(m / max) * 100}%"></div></div></div>`).join('')
-        : '<p class="text-charcoal/60">Use "Log Where Time Went" on any day to see reconciled buckets here.</p>';
-      document.getElementById('report-highlights').innerHTML = highlights || '<p class="text-charcoal/60">No wins or journal notes yet for this week.</p>';
-      const sr = state.sundayReviews[week];
-      document.getElementById('report-sunday-note').textContent = sr ? `Change one thing: "${sr.change || '—'}" (Well: ${sr.well || '—'})` : 'No review saved for this week yet. Click "Sunday Review" to log one gentle adjustment.';
-    }
-    function downloadWeeklyReport(format) {
-      const w = Number(document.getElementById('report-week-select').value) || getWeekInfo(state.selectedDate).week;
-      const cards = Array.from(document.getElementById('report-summary-cards').children).map(c => c.innerText.replace(/\n+/g, ': ')).join(' | ');
-      if (format === 'csv') {
-        downloadFile(`stuti-week-${w}-report.csv`, `Week,Summary\n${w},"${cards}"\n`, 'text/csv');
-      } else {
-        downloadFile(`stuti-week-${w}-report.txt`, `TIASY Labs Weekly Report — Week ${w}\n${cards}\n`, 'text/plain');
-      }
-      showToast(`Weekly report (.${format}) downloaded ✓`, 'emerald');
-    }
-
-    // ---------- PREP VAULT ----------
-    function setVaultTrack(track) { state.activeVaultTrack = track; saveState(); renderVault(); }
-    function addVaultItem(e) {
-      e.preventDefault();
-      const track = state.activeVaultTrack || 'cbt2';
-      state.vault[track].unshift({
-        id: `v-${Date.now()}`,
-        title: document.getElementById('vault-title').value.trim(),
-        url: document.getElementById('vault-url').value.trim(),
-        type: document.getElementById('vault-type').value,
-        notes: document.getElementById('vault-notes').value.trim(),
-        status: 'To Watch'
-      });
-      document.getElementById('vault-title').value = ''; document.getElementById('vault-url').value = ''; document.getElementById('vault-notes').value = '';
-      saveState(); renderVault(); showToast('Added to Prep Vault ✓', 'emerald');
-    }
-    function cycleVaultStatus(track, id) {
-      const item = state.vault[track].find(x => x.id === id);
-      if (!item) return;
-      item.status = item.status === 'To Watch' ? 'Watching' : item.status === 'Watching' ? 'Done' : 'To Watch';
-      if (item.status === 'Done') {
-        state.watchLog.unshift({ time: new Date().toLocaleString('en-IN'), title: item.title, track: track.toUpperCase() });
-        playStartBell();
-      }
-      saveState(); renderVault();
-    }
-    function sendVaultToToday(track, id) {
-      const item = state.vault[track].find(x => x.id === id);
-      if (!item) return;
-      getTasks(state.selectedDate).push({ id: `${state.selectedDate}-vault-${Date.now()}`, time: '15:30', title: `Prep: ${item.title}`, category: 'Exams', minutes: 35, done: false, minDay: false, deadline: '', links: item.url ? [{ name: item.type, url: item.url }] : [] });
-      saveState(); switchTab('today'); renderAll(); showToast('Sent to Today at 15:30 ✓', 'gold');
-    }
-    function renderVault() {
-      const track = state.activeVaultTrack || 'cbt2';
-      document.getElementById('vault-track-cbt2').className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold ${track === 'cbt2' ? 'bg-plum text-white' : 'border border-blush-border text-plum bg-white'}`;
-      document.getElementById('vault-track-gate').className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold ${track === 'gate' ? 'bg-plum text-white' : 'border border-blush-border text-plum bg-white'}`;
-      document.getElementById('vault-items-list').innerHTML = (state.vault[track] || []).map(it => `<div class="rounded-xl border border-blush-border bg-white p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="text-[10px] px-2 py-0.5 rounded-full bg-plum text-white font-semibold">${esc(it.type)}</span><button onclick="cycleVaultStatus('${track}','${it.id}')" class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${it.status === 'Done' ? 'bg-emeraldGlow-soft text-emeraldGlow-deep' : it.status === 'Watching' ? 'bg-gold-soft text-plum-deep' : 'bg-blush text-plum'}">${esc(it.status)} ↻</button></div><div class="text-sm font-semibold text-plum">${esc(it.title)}</div>${it.notes ? `<div class="text-xs text-charcoal/70">${esc(it.notes)}</div>` : ''}${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-plum underline">Open link ↗</a>` : ''}</div><div class="flex gap-1.5 shrink-0 no-print"><button onclick="sendVaultToToday('${track}','${it.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-gold-soft text-plum-deep border border-gold/40">+ Today</button></div></div>`).join('');
-      document.getElementById('vault-watch-log').innerHTML = state.watchLog.length
-        ? state.watchLog.slice(0, 25).map(w => `<div class="p-2 rounded-lg bg-blush/40 border border-blush-border/70"><div class="font-semibold text-plum">${esc(w.title)}</div><div class="text-[10px] text-charcoal/60">${esc(w.track)} &bull; ${esc(w.time)}</div></div>`).join('')
-        : '<p class="text-charcoal/60">Cycle any resource to "Done" to log it here.</p>';
-    }
-
-    // ---------- 9×9 MANDALA ----------
-    function renderMandalaMain() {
-      document.getElementById('mandala-main-grid').innerHTML = MANDALA_ORDER.map(t => {
-        if (t === 'CENTER') return `<div class="rounded-2xl bg-plum text-white p-3 flex flex-col items-center justify-center text-center border border-gold/50"><span class="text-[10px] uppercase text-gold-light font-semibold">Core</span><span class="font-serif text-xs sm:text-sm font-semibold mt-0.5">Solve real problems with proof</span></div>`;
-        const act = state.activeMandalaTheme === t;
-        return `<button onclick="state.activeMandalaTheme='${t}';saveState();renderMandalaMain();renderMandalaSubgrid()" class="rounded-2xl p-3 border text-center transition ${act ? 'bg-gold-soft border-gold text-plum-deep font-semibold shadow-sm' : 'bg-white border-blush-border text-plum hover:bg-blush'}"><span class="text-[11px] sm:text-xs font-semibold">${t}</span></button>`;
-      }).join('');
-    }
-    function renderMandalaSubgrid() {
-      const t = state.activeMandalaTheme || 'EXAMS';
-      document.getElementById('mandala-active-title').textContent = `${t} — 8×8 Menu`;
-      const q = (document.getElementById('mandala-search').value || '').toLowerCase();
-      const obj = MANDALA_DATA[t] || {};
-      let html = '';
-      Object.entries(obj).forEach(([grp, items]) => {
-        const list = q ? items.filter(i => i.toLowerCase().includes(q) || grp.toLowerCase().includes(q)) : items;
-        if (!list.length) return;
-        html += `<div class="rounded-2xl border border-blush-border bg-white p-3"><h4 class="text-xs font-bold text-plum uppercase mb-2">${esc(grp)}</h4><ul class="space-y-1.5">${list.map(it => `<li class="flex items-center justify-between gap-2 text-xs bg-blush/40 rounded-lg px-2 py-1"><span>${esc(it)}</span><button onclick="addMandalaItem('${escAttr(grp + ': ' + it)}')" class="text-[10px] font-semibold text-plum hover:bg-gold-soft px-1.5 py-0.5 rounded">+ Today</button></li>`).join('')}</ul></div>`;
-      });
-      document.getElementById('mandala-subgrid').innerHTML = html || '<p class="text-xs text-charcoal/60">No matching items.</p>';
-    }
-    function addMandalaItem(title) {
-      getTasks(state.selectedDate).push({ id: `${state.selectedDate}-m-${Date.now()}`, time: '16:00', title, category: 'Planning', minutes: 25, done: false, minDay: false, deadline: '', links: [] });
-      saveState(); renderAll(); showToast(`Added "${title}" to Today ✓`, 'gold');
-    }
-
-    // ---------- TIASY LABS ----------
-    function renderTiasy() {
-      const t = state.tiasy;
-      document.getElementById('tiasy-clicks').value = t.clicks;
-      document.getElementById('tiasy-downloads').value = t.downloads;
-      document.getElementById('tiasy-sales').value = t.sales;
-      document.getElementById('tiasy-clicks-bar').style.width = `${Math.min(100, (t.clicks / 200) * 100)}%`;
-      document.getElementById('tiasy-downloads-bar').style.width = `${Math.min(100, (t.downloads / 20) * 100)}%`;
-      document.getElementById('tiasy-sales-bar').style.width = `${Math.min(100, (t.sales / 3) * 100)}%`;
-      document.getElementById('puzzle-checklist').innerHTML = t.puzzleChecklist.map((p, idx) => `<label class="flex items-center gap-2 text-xs p-2 rounded-lg bg-white border border-blush-border"><input type="checkbox" ${p.done ? 'checked' : ''} onchange="state.tiasy.puzzleChecklist[${idx}].done=!state.tiasy.puzzleChecklist[${idx}].done;saveState();renderTiasy()"><span class="${p.done ? 'line-through opacity-60' : ''}">${esc(p.text)}</span></label>`).join('');
-    }
-    function updateTiasy(k, v) { state.tiasy[k] = Math.max(0, Number(v) || 0); saveState(); renderTiasy(); }
-
-    // ---------- NAVIGATION & MODALS ----------
+    /* TABS & DATE SELECTION */
     function switchTab(id) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${id}`).classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(b => b.className = `tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium ${b.dataset.tab === id ? 'bg-plum text-white shadow-sm' : 'text-plum hover:bg-blush-card/70'}`);
-      if (id === 'report') renderWeeklyReport();
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + id));
+      if (id === "matrix") renderMatrix();
+      if (id === "timeline") renderTimeline();
+      if (id === "vault") renderVault();
+      if (id === "report") renderWeeklyReport();
     }
-    function selectDate(iso) { state.selectedDate = iso; saveState(); renderAll(); }
-    function shiftWeek(delta) { const d = new Date(state.selectedDate + 'T00:00:00'); d.setDate(d.getDate() + delta * 7); state.selectedDate = fmtISO(d); saveState(); renderAll(); }
-    function toggleMinimumDay() { state.minimumDay = !state.minimumDay; saveState(); renderAll(); }
-    function rollUnfinishedForward() {
-      const tasks = getTasks(state.selectedDate), pending = tasks.filter(t => !t.done);
-      if (!pending.length) return showToast('All tasks done today!', 'emerald');
-      const next = new Date(state.selectedDate + 'T00:00:00'); next.setDate(next.getDate() + 1);
-      const nextISO = fmtISO(next);
-      pending.forEach(t => getTasks(nextISO).push({ ...t, id: `${nextISO}-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`, done: false }));
-      state.tasksByDate[state.selectedDate] = tasks.filter(t => t.done);
-      state.selectedDate = nextISO; saveState(); renderAll(); showToast('Unfinished items rolled forward gently 💛', 'gold');
+    function jumpToToday() {
+      selectedDate = clampDate(new Date().toISOString().slice(0, 10));
+      renderAll();
+      switchTab("today");
     }
-
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); document.getElementById(id).classList.add('flex'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); document.getElementById(id).classList.remove('flex'); }
-
-    function openTaskModal(id = null) {
-      document.getElementById('task-category').innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
-      const lc = document.getElementById('task-links-container'); lc.innerHTML = '';
-      if (id) {
-        const t = getTasks(state.selectedDate).find(x => x.id === id);
-        document.getElementById('task-modal-title').textContent = 'Edit Task';
-        document.getElementById('task-id').value = t.id; document.getElementById('task-time').value = t.time;
-        document.getElementById('task-minutes').value = t.minutes; document.getElementById('task-deadline').value = t.deadline || '';
-        document.getElementById('task-title').value = t.title; document.getElementById('task-category').value = t.category;
-        document.getElementById('task-minday').checked = !!t.minDay;
-        (t.links || []).forEach(l => addLinkRow(l.name, l.url));
-      } else {
-        document.getElementById('task-modal-title').textContent = 'Add Task';
-        document.getElementById('task-id').value = ''; document.getElementById('task-time').value = '16:00';
-        document.getElementById('task-minutes').value = 30; document.getElementById('task-deadline').value = '';
-        document.getElementById('task-title').value = ''; document.getElementById('task-minday').checked = false;
-        addLinkRow();
-      }
-      openModal('task-modal');
-    }
-    function addLinkRow(name = '', url = '') {
-      const r = document.createElement('div'); r.className = 'flex gap-2 link-row';
-      r.innerHTML = `<input type="text" placeholder="Label" value="${escAttr(name)}" class="link-name w-1/3 rounded-lg border border-blush-border px-2 py-1.5 text-xs bg-white"><input type="url" placeholder="https://..." value="${escAttr(url)}" class="link-url flex-1 rounded-lg border border-blush-border px-2 py-1.5 text-xs bg-white"><button type="button" onclick="this.parentElement.remove()" class="text-xs px-1">✕</button>`;
-      document.getElementById('task-links-container').appendChild(r);
-    }
-    function saveTaskFromModal(e) {
-      e.preventDefault();
-      const id = document.getElementById('task-id').value;
-      const links = Array.from(document.querySelectorAll('.link-row')).map(r => ({ name: r.querySelector('.link-name').value.trim(), url: r.querySelector('.link-url').value.trim() })).filter(l => l.url);
-      const payload = { id: id || `${state.selectedDate}-${Date.now()}`, time: document.getElementById('task-time').value, minutes: Number(document.getElementById('task-minutes').value) || 25, deadline: document.getElementById('task-deadline').value, title: document.getElementById('task-title').value.trim(), category: document.getElementById('task-category').value, minDay: document.getElementById('task-minday').checked, done: false, links };
-      const tasks = getTasks(state.selectedDate);
-      if (id) { const i = tasks.findIndex(x => x.id === id); if (i !== -1) { payload.done = tasks[i].done; tasks[i] = payload; } }
-      else tasks.push(payload);
-      saveState(); closeModal('task-modal'); renderAll(); showToast('Task saved ✓', 'emerald');
+    function selectDate(iso) {
+      if (!iso) return;
+      selectedDate = clampDate(iso);
+      renderAll();
     }
 
-    function openGeminiHandoffModal() {
-      const s = state.lastDictation || `Complete my 45m mindset ritual & RRB JE CBT 2 Electronics block on ${state.selectedDate} (7:00 AM anchor).`;
-      document.getElementById('gemini-handoff-text').value = `Schedule a Gemini Task reminder for ${state.selectedDate} at 07:00 IST: ${s}`;
-      openModal('gemini-modal');
-    }
-    function copyGeminiHandoff() { copyText(document.getElementById('gemini-handoff-text').value); showToast('Gemini Task prompt copied ✓', 'emerald'); }
-
-    function openSundayReview() {
-      const { week } = getWeekInfo(state.selectedDate);
-      const s = state.sundayReviews[week] || {};
-      document.getElementById('sr-well').value = s.well || ''; document.getElementById('sr-heavy').value = s.heavy || ''; document.getElementById('sr-change').value = s.change || '';
-      openModal('sunday-modal');
-    }
-    function saveSundayReview() {
-      const { week } = getWeekInfo(state.selectedDate);
-      state.sundayReviews[week] = { well: document.getElementById('sr-well').value, heavy: document.getElementById('sr-heavy').value, change: document.getElementById('sr-change').value };
-      saveState(); closeModal('sunday-modal'); renderWeeklyReport(); showToast('Sunday review saved 💛', 'gold');
-    }
-    function openDeployModal() { openModal('deploy-modal'); }
-    function copyWorkflow() { copyText(document.getElementById('workflow-code').textContent); showToast('Workflow YAML copied ✓', 'emerald'); }
-
-    function exportJSON() {
-      downloadFile(`stuti-planner-backup-${state.selectedDate}.json`, JSON.stringify(state, null, 2), 'application/json');
-      showToast('JSON backup saved 💾', 'gold');
-    }
-    function importJSON(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { try { state = { ...state, ...JSON.parse(r.result) }; saveState(); renderAll(); showToast('Backup restored ✓', 'emerald'); } catch { showToast('Invalid JSON file'); } };
-      r.readAsText(f);
+    function getDayStats(iso) {
+      const d = ensureDay(iso);
+      const total = d.tasks.length;
+      const done = d.tasks.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return { total, done, pct };
     }
 
-    function exportICS() {
-      const tasks = getTasks(state.selectedDate);
-      let ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TIASY Labs//12-Week Planner//EN'];
-      tasks.forEach(t => {
-        const [h, m] = (t.time || '09:00').split(':').map(Number);
-        const start = new Date(`${state.selectedDate}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00`);
-        const end = new Date(start.getTime() + (Number(t.minutes) || 30) * 60000);
-        const f = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
-        ics.push('BEGIN:VEVENT', `UID:${t.id}@tiasylabs`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`, `SUMMARY:${t.title}`, 'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', 'DESCRIPTION:Planner Reminder', 'END:VALARM', 'END:VEVENT');
+    function renderAll() {
+      const week = getWeekNum(selectedDate);
+      const stats = getDayStats(selectedDate);
+      document.getElementById("pillText").textContent = `${formatPretty(selectedDate)} · W${week} · ${stats.pct}%`;
+      document.getElementById("datePicker").value = selectedDate;
+      document.getElementById("todayHeading").textContent = formatPretty(selectedDate);
+      document.getElementById("todaySub").textContent = `Week ${week} · ${WEEKS_DATA[week - 1].focus}`;
+      document.getElementById("dayProgressFill").style.width = `${stats.pct}%`;
+      document.getElementById("dayScoreText").textContent = `${stats.done} / ${stats.total} blocks completed (${stats.pct}%)`;
+      document.getElementById("ritualSlot").value = state.ritualSlot || "Morning (07:00)";
+
+      const day = ensureDay(selectedDate);
+      document.getElementById("ritualJournal").value = day.journal || "";
+
+      const list = document.getElementById("taskList");
+      list.innerHTML = "";
+      day.tasks.forEach((t, idx) => {
+        const div = document.createElement("div");
+        div.className = "task-item" + (t.done ? " done" : "");
+        div.innerHTML = `
+          <div class="task-left">
+            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${idx})" />
+            <div>
+              <div class="task-title">${escapeHtml(t.title)}</div>
+              <div class="task-meta">${t.mins} min · ${t.cat}</div>
+            </div>
+          </div>
+          <button onclick="deleteTask(${idx})" title="Remove" style="padding:4px 8px;font-size:12px;">×</button>
+        `;
+        list.appendChild(div);
       });
-      ics.push('END:VCALENDAR');
-      downloadFile(`stuti-${state.selectedDate}.ics`, ics.join('\r\n'), 'text/calendar');
-      showToast('Exported .ics with 10-min VALARM 📅', 'gold');
+
+      const rList = document.getElementById("reconList");
+      rList.innerHTML = day.recon.length
+        ? day.recon.map((r, i) => `<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--blush-line);"><span><strong>${escapeHtml(r.bucket)}</strong> · ${r.mins}m ${r.note ? "— " + escapeHtml(r.note) : ""}</span><button onclick="deleteRecon(${i})" style="padding:2px 7px;font-size:11px;">×</button></div>`).join("")
+        : `<div class="muted">No unticked time logged yet for this day.</div>`;
+
+      renderMatrix();
     }
 
-    function startVoiceDictation() {
+    function toggleTask(idx) {
+      const day = ensureDay(selectedDate);
+      day.tasks[idx].done = !day.tasks[idx].done;
+      saveState();
+      if (day.tasks[idx].done) {
+        const stats = getDayStats(selectedDate);
+        if (stats.pct >= 85) playKrishnaFlute(); else playWarmTone(440, 0.7, 0, 0.08);
+        showToast("+1 Proof logged");
+      }
+      renderAll();
+    }
+    function addTask() {
+      const inp = document.getElementById("newTaskInput");
+      const title = inp.value.trim();
+      const mins = parseInt(document.getElementById("newTaskMins").value, 10) || 30;
+      if (!title) return;
+      ensureDay(selectedDate).tasks.push({ id: "c" + Date.now(), title, mins, cat: "Custom", done: false });
+      inp.value = "";
+      saveState();
+      renderAll();
+    }
+    function deleteTask(idx) {
+      ensureDay(selectedDate).tasks.splice(idx, 1);
+      saveState();
+      renderAll();
+    }
+    function saveJournal(val) { ensureDay(selectedDate).journal = val; saveState(); }
+    function saveRitualSlot(val) { state.ritualSlot = val; saveState(); }
+    function addReconciliation() {
+      const bucket = document.getElementById("reconBucket").value;
+      const mins = parseInt(document.getElementById("reconMins").value, 10) || 30;
+      const note = document.getElementById("reconNote").value.trim();
+      ensureDay(selectedDate).recon.push({ bucket, mins, note });
+      document.getElementById("reconNote").value = "";
+      saveState();
+      renderAll();
+      showToast("Time logged");
+    }
+    function deleteRecon(i) {
+      ensureDay(selectedDate).recon.splice(i, 1);
+      saveState();
+      renderAll();
+    }
+
+    /* COMPACT 84-DAY MATRIX */
+    function renderMatrix() {
+      const grid = document.getElementById("glowGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      let streak = 0;
+      for (let i = 0; i < TOTAL_DAYS; i++) {
+        const iso = addDays(START_DATE, i);
+        const s = getDayStats(iso);
+        let lvl = "";
+        if (s.pct >= 85) lvl = "lvl-3";
+        else if (s.pct >= 50) lvl = "lvl-2";
+        else if (s.pct > 0) lvl = "lvl-1";
+        if (s.pct >= 85) streak++;
+        const cube = document.createElement("div");
+        cube.className = `glow-cube ${lvl} ${iso === selectedDate ? "selected" : ""}`;
+        cube.title = `${formatPretty(iso)} · W${getWeekNum(iso)} · ${s.pct}%`;
+        cube.onclick = () => { selectedDate = iso; renderAll(); };
+        grid.appendChild(cube);
+      }
+      document.getElementById("matrixStreakBadge").textContent = `Glow Days (85%+): ${streak}`;
+      const sel = getDayStats(selectedDate);
+      document.getElementById("matrixInspector").innerHTML = `
+        <strong>Selected: ${formatPretty(selectedDate)} (Week ${getWeekNum(selectedDate)})</strong><br/>
+        <span class="muted">${sel.done} / ${sel.total} tasks completed (${sel.pct}%). Switch to <em>Today & Ritual</em> to edit or log time.</span>
+      `;
+    }
+
+    /* W1–W12 TIMELINE */
+    function renderTimeline() {
+      const c = document.getElementById("timelineContainer");
+      c.innerHTML = WEEKS_DATA.map(wk => `
+        <div style="border:1px solid var(--blush-line);border-radius:12px;padding:12px;margin-bottom:10px;background:#FFFDFB;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div><strong>Week ${wk.w} (${wk.range})</strong> — ${wk.focus}</div>
+            <button onclick="loadWeekIntoToday(${wk.w})">Load Week into Today</button>
+          </div>
+          <ul style="margin:8px 0 0;padding-left:18px;font-size:13px;">
+            ${wk.tasks.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+    function loadWeekIntoToday(w) {
+      const wk = WEEKS_DATA[w - 1];
+      const day = ensureDay(selectedDate);
+      wk.tasks.forEach(t => day.tasks.push({ id: "w" + Date.now() + Math.random(), title: `[W${w}] ${t}`, mins: 45, cat: "Plan", done: false }));
+      saveState();
+      switchTab("today");
+      renderAll();
+      showToast(`Loaded Week ${w} tasks`);
+    }
+
+    /* PREP VAULT */
+    function renderVault() {
+      const filter = document.getElementById("vaultFilter").value;
+      const body = document.getElementById("vaultTableBody");
+      const items = state.vault.filter(v => filter === "ALL" || v.track === filter);
+      body.innerHTML = items.map((v, i) => `
+        <tr>
+          <td><span class="chip">${escapeHtml(v.track)}</span></td>
+          <td>${v.url ? `<a href="${escapeHtml(v.url)}" target="_blank" style="color:var(--plum);font-weight:600;">${escapeHtml(v.title)}</a>` : `<strong>${escapeHtml(v.title)}</strong>`}</td>
+          <td>
+            <select onchange="updateVaultStatus(${i}, this.value)" style="width:auto;">
+              <option ${v.status === "To Watch" ? "selected" : ""}>To Watch</option>
+              <option ${v.status === "Watching" ? "selected" : ""}>Watching</option>
+              <option ${v.status === "Done" ? "selected" : ""}>Done</option>
+            </select>
+          </td>
+          <td><button onclick="sendVaultToToday(${i})" style="padding:4px 8px;font-size:12px;">+ Today</button></td>
+        </tr>
+      `).join("");
+    }
+    function addVaultItem() {
+      const title = document.getElementById("vTitle").value.trim();
+      if (!title) return;
+      state.vault.unshift({
+        track: document.getElementById("vTrack").value,
+        title,
+        url: document.getElementById("vUrl").value.trim(),
+        status: document.getElementById("vStatus").value
+      });
+      document.getElementById("vTitle").value = "";
+      document.getElementById("vUrl").value = "";
+      saveState();
+      renderVault();
+      showToast("Saved to Prep Vault");
+    }
+    function updateVaultStatus(i, val) { state.vault[i].status = val; saveState(); }
+    function sendVaultToToday(i) {
+      const v = state.vault[i];
+      ensureDay(selectedDate).tasks.push({ id: "v" + Date.now(), title: `Prep: ${v.title}`, mins: 45, cat: "Exam", done: false });
+      saveState();
+      switchTab("today");
+      renderAll();
+      showToast("Added to Today");
+    }
+
+    /* WEEKLY REPORT & DOWNLOADS */
+    function initReportSelect() {
+      const sel = document.getElementById("reportWeekSelect");
+      sel.innerHTML = WEEKS_DATA.map(w => `<option value="${w.w}">Week ${w.w} (${w.range})</option>`).join("");
+    }
+    function getWeekSummary(w) {
+      const startIdx = (w - 1) * 7;
+      let totalTasks = 0, doneTasks = 0, minsDone = 0;
+      const buckets = {};
+      for (let i = 0; i < 7; i++) {
+        const iso = addDays(START_DATE, startIdx + i);
+        const day = ensureDay(iso);
+        totalTasks += day.tasks.length;
+        day.tasks.forEach(t => { if (t.done) { doneTasks++; minsDone += t.mins; } });
+        day.recon.forEach(r => { buckets[r.bucket] = (buckets[r.bucket] || 0) + r.mins; });
+      }
+      const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      return { w, totalTasks, doneTasks, pct, minsDone, buckets };
+    }
+    function renderWeeklyReport() {
+      const w = parseInt(document.getElementById("reportWeekSelect").value || "1", 10);
+      const s = getWeekSummary(w);
+      const bucketRows = Object.keys(s.buckets).length
+        ? Object.entries(s.buckets).map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${v} min</td></tr>`).join("")
+        : `<tr><td colspan="2" class="muted">No reconciled time logged this week yet.</td></tr>`;
+      document.getElementById("weeklyReportBody").innerHTML = `
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div class="chip green">Completion: ${s.pct}% (${s.doneTasks}/${s.totalTasks}) · Target 85%</div>
+          <div class="chip gold">Completed Study/Habit Time: ${s.minsDone} min</div>
+        </div>
+        <table><thead><tr><th>Reconciled Time Bucket</th><th>Total Minutes</th></tr></thead><tbody>${bucketRows}</tbody></table>
+      `;
+    }
+
+    function downloadText(filename, content) {
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+    function downloadDailyReport(fmt) {
+      const day = ensureDay(selectedDate);
+      if (fmt === "csv") {
+        let csv = "Type,Title/Bucket,Minutes,Status/Note\n";
+        day.tasks.forEach(t => csv += `Task,"${t.title.replace(/"/g,'""')}",${t.mins},${t.done ? "Done" : "Pending"}\n`);
+        day.recon.forEach(r => csv += `Reconciled,"${r.bucket}",${r.mins},"${(r.note||"").replace(/"/g,'""')}"\n`);
+        downloadText(`daily-report-${selectedDate}.csv`, csv);
+      } else {
+        let txt = `Daily Report — ${formatPretty(selectedDate)}\n\nTASKS:\n`;
+        day.tasks.forEach(t => txt += `[${t.done ? "x" : " "}] ${t.title} (${t.mins}m)\n`);
+        txt += `\nWHERE DID MY TIME GO:\n`;
+        day.recon.forEach(r => txt += `- ${r.bucket}: ${r.mins}m ${r.note ? "(" + r.note + ")" : ""}\n`);
+        txt += `\nJOURNAL:\n${day.journal || "(empty)"}\n`;
+        downloadText(`daily-report-${selectedDate}.txt`, txt);
+      }
+    }
+    function downloadWeeklyReport(fmt) {
+      const w = parseInt(document.getElementById("reportWeekSelect").value || "1", 10);
+      const s = getWeekSummary(w);
+      if (fmt === "csv") {
+        let csv = "Metric,Value\n";
+        csv += `Week,${w}\nCompletion %,${s.pct}\nDone Tasks,${s.doneTasks}\nTotal Tasks,${s.totalTasks}\nMinutes Completed,${s.minsDone}\n`;
+        Object.entries(s.buckets).forEach(([k, v]) => csv += `Bucket: ${k},${v}\n`);
+        downloadText(`weekly-report-W${w}.csv`, csv);
+      } else {
+        let txt = `Weekly Report — Week ${w}\nCompletion: ${s.pct}% (${s.doneTasks}/${s.totalTasks})\nCompleted Minutes: ${s.minsDone}\n\nReconciled Buckets:\n`;
+        Object.entries(s.buckets).forEach(([k, v]) => txt += `- ${k}: ${v} min\n`);
+        downloadText(`weekly-report-W${w}.txt`, txt);
+      }
+    }
+
+    /* VOICE & GEMINI TASKS HANDOFF */
+    function startVoiceInput() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { showToast('Browser speech API unavailable — opening Gemini Task handoff.'); openGeminiHandoffModal(); return; }
-      const r = new SR(); r.lang = 'en-IN';
-      document.getElementById('voice-label').textContent = 'Listening...';
-      r.onresult = e => {
-        const text = e.results[0][0].transcript;
-        state.lastDictation = text;
-        getTasks(state.selectedDate).push({ id: `${state.selectedDate}-v-${Date.now()}`, time: '16:30', title: text, category: 'Planning', minutes: 25, done: false, minDay: false, deadline: '', links: [] });
-        saveState(); renderAll(); showToast(`Dictated: "${text}"`, 'gold');
+      if (!SR) {
+        document.getElementById("voiceStatus").textContent = "Speech recognition not supported in this browser. Try Chrome/Edge or type directly.";
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "en-IN";
+      document.getElementById("voiceStatus").textContent = "Listening...";
+      rec.onresult = (e) => {
+        document.getElementById("newTaskInput").value = e.results[0][0].transcript;
+        document.getElementById("voiceStatus").textContent = "Captured! Click + Add or Copy for Gemini.";
       };
-      r.onend = () => { document.getElementById('voice-label').textContent = 'Voice Add'; };
-      r.start();
+      rec.onerror = () => { document.getElementById("voiceStatus").textContent = "Mic permission denied or no speech detected."; };
+      rec.start();
+    }
+    function copyGeminiTaskPrompt() {
+      const txt = document.getElementById("newTaskInput").value.trim() || "45-min Mindset Ritual & RRB JE CBT 2 Electronics Sprint";
+      const prompt = `Add a task for ${formatPretty(selectedDate)}: ${txt}`;
+      navigator.clipboard?.writeText(prompt);
+      showToast("Copied prompt for Gemini Tasks");
     }
 
-    function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    /* BACKUP / RESTORE / ICS */
+    function openBackupModal() { document.getElementById("backupModal").classList.add("open"); }
+    function openWorkflowModal() { document.getElementById("workflowModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function exportJSON() { downloadText("tiasy-12wk-backup.json", JSON.stringify(state, null, 2)); }
+    function importJSON() {
+      try {
+        state = JSON.parse(document.getElementById("restoreInput").value);
+        saveState();
+        renderAll();
+        closeModal("backupModal");
+        showToast("Backup restored");
+      } catch (e) { alert("Invalid JSON backup."); }
     }
-    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
-    function escAttr(s) { return String(s || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+    function exportICS() {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//TIASY Labs//12-Week Planner//EN",
+        "BEGIN:VEVENT",
+        "UID:ritual-2027@tiasylabs",
+        "DTSTART:20270101T070000",
+        "DTEND:20270101T074500",
+        "RRULE:FREQ=DAILY;COUNT=84",
+        "SUMMARY:45-Min Mindset & Manifestation Ritual",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT5M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Ritual starts in 5 minutes",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      downloadText("tiasy-12wk-ritual.ics", ics);
+    }
 
-    window.addEventListener('DOMContentLoaded', () => { loadState(); renderAll(); });
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    initReportSelect();
+    renderAll();
   </script>
 </body>
 </html>
